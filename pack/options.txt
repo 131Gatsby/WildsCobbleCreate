@@ -1,2 +1,3 @@
 version:3955
 onboardAccessibility:false
+skipMultiplayerWarning:true
