@@ -1,0 +1,13 @@
+name = "WildLands"
+author = "13Gatsby"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "f707adae30f0709b2b3fc18f78ee5f5a6a1bf8804a07fa945bb338877d0d2010"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"

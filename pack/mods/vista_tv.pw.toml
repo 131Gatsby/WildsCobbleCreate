@@ -1,0 +1,13 @@
+name = "vista"
+filename = "vista-1.21.1-6.0.4-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/zuARv1N7/versions/FVQ25iWl/vista-1.21.1-6.0.4-neoforge.jar"
+hash-format = "sha1"
+hash = "544bfbaf683ff5d202786fb76d61700c60dc56d0"
+
+[update]
+[update.modrinth]
+mod-id = "zuARv1N7"
+version = "FVQ25iWl"

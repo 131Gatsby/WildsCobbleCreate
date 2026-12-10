@@ -1,0 +1,13 @@
+name = "Lexiconfig"
+filename = "lexiconfig-neoforge-1.4.22-novel.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/D157Rgyf/versions/gwSEA3qm/lexiconfig-neoforge-1.4.22-novel.jar"
+hash-format = "sha1"
+hash = "d47f6cee9957e17b3e13977cf9e535643ec34a0e"
+
+[update]
+[update.modrinth]
+mod-id = "D157Rgyf"
+version = "gwSEA3qm"

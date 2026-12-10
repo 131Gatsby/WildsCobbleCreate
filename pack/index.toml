@@ -1,0 +1,171 @@
+hash-format = "sha256"
+
+[[files]]
+file = "mods/advanced-core-info.pw.toml"
+hash = "a5dac4706094fc29a9f1bf0066170127ace89ea992173691783e519fc92a4196"
+metafile = true
+
+[[files]]
+file = "mods/advanced-loot-info.pw.toml"
+hash = "9ab44c6d74b87830a8cff9bf2c88e5cfcb403315d250e44a1db70c6581129224"
+metafile = true
+
+[[files]]
+file = "mods/almanac.pw.toml"
+hash = "86677c4a5f12c2f5052a71052766ccb60fed000efab7fe18959df5c69c5da26b"
+metafile = true
+
+[[files]]
+file = "mods/clumps.pw.toml"
+hash = "005452c475e4ade3865fd70d9f16ac372736c1c659a06586172bb4512d117995"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon.pw.toml"
+hash = "ea2bf43f4da5348f5f250d02b489f2a1c4b16ccc05a8af5dccc3a16df6769655"
+metafile = true
+
+[[files]]
+file = "mods/copycats.pw.toml"
+hash = "c82ca2da884eb9658e342bf0cba3b91f8417bb6260bb5a8b131b360416078e90"
+metafile = true
+
+[[files]]
+file = "mods/copycats-plus-aeronautics-weight.pw.toml"
+hash = "04aed9be13252e4f9fe3eba6f9b82133809c11eebb470802c5464373062f09b0"
+metafile = true
+
+[[files]]
+file = "mods/create.pw.toml"
+hash = "650bdcc1bd1e36c75ccb960453a0bf348b77a69f33ec29c7228d53df8b48921e"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics.pw.toml"
+hash = "d951278b55061106e8aa6f27594809bccf43a6974c0a7aeefe5736f3de5d45d0"
+metafile = true
+
+[[files]]
+file = "mods/create-big-cannons.pw.toml"
+hash = "bfed88fa0215f591a95820fc057a513593039b0d4010c3dbc800289feabf2ecd"
+metafile = true
+
+[[files]]
+file = "mods/create-deep-seas.pw.toml"
+hash = "17fa5eb05c398ca4df3cf0fa017076d7af314fef544c25dfaaa5f0d73d5ba0b0"
+metafile = true
+
+[[files]]
+file = "mods/create-design-n-decor.pw.toml"
+hash = "05875264a73bfcbbedeba1e491145f0c161e21232eedf184aca0d376026eb728"
+metafile = true
+
+[[files]]
+file = "mods/create-radars.pw.toml"
+hash = "66b149321934a020ccb39db67c7ab73f1e58e6aa0583764488b7f047c30a4ece"
+metafile = true
+
+[[files]]
+file = "mods/createaddition.pw.toml"
+hash = "4267e0bc66557e07cd78eeb16b6904912d0a0c65a16d938c3d4c5611a2f74956"
+metafile = true
+
+[[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "98f65feb53034de415817c5352cc1b2bcfecb3ea08e95ed7d284f49f3e5b6e57"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "66cebcf946ddbee0c87ef58f61ab34fba55992e1bdc89c81d71b9b8adb8de3dc"
+metafile = true
+
+[[files]]
+file = "mods/interiors.pw.toml"
+hash = "be0b067b18e6cac8362c40a70136adaed30048388e9eab28ae01ac6b3773a36c"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "5ef7c5732298033d11e5f28816fd6f831a7118255965f2929963ee17602c698f"
+metafile = true
+
+[[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "459ad35820154fa0af965f92f9e7f7198028e46c5484ca899bdbd267d2e4eef5"
+metafile = true
+
+[[files]]
+file = "mods/lexiconfig.pw.toml"
+hash = "64492a1a8c150ec6da986c85cbc1d9c456f48dc87cd286f35a02fe606bbe281c"
+metafile = true
+
+[[files]]
+file = "mods/lithostitched.pw.toml"
+hash = "6994d8d1c31cb7fa4add127f40ef08af407d78ad8669f0b9844d64fa7eedebae"
+metafile = true
+
+[[files]]
+file = "mods/lmd.pw.toml"
+hash = "207330846687f20093714eb0ae33c5d4c4dd49f9e4b98e9a4843f41ce7d09b8c"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "f7b401f183c475778db35117799a4bf9de879cb7be33fef052290b9ef78fc5f7"
+metafile = true
+
+[[files]]
+file = "mods/monsters-in-the-closet.pw.toml"
+hash = "deca6c4c0ff9901178dd38dac77e9120218bf14c4195154d6b51d4ee02541609"
+metafile = true
+
+[[files]]
+file = "mods/moonlight.pw.toml"
+hash = "534b0ef9c096dafaf03ddbfb315f092c40c06dabd34c6100037168997cb8d6d0"
+metafile = true
+
+[[files]]
+file = "mods/rpl.pw.toml"
+hash = "bc05c25b3ea4726eacc1b3db5db7f01b72e499d4c14da5abefc6661f0003af96"
+metafile = true
+
+[[files]]
+file = "mods/sable.pw.toml"
+hash = "c0c23372fc0279f232a2490d213c55eeffb5c548f8a04d6b95c52ddef81e3fdb"
+metafile = true
+
+[[files]]
+file = "mods/simple-radio.pw.toml"
+hash = "903b0e186795206fa81523db6b7313d3c294d0dca3f3bf5187d4fa1ac212c1b9"
+metafile = true
+
+[[files]]
+file = "mods/simple-voice-chat.pw.toml"
+hash = "7aef304aea03484521fd54096c9ead352352493fa6d201ad84b3d26b482063a3"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "704bd4e30d5023e64e2f09204b0819e52307ae3411815f89f762cd2562f91d14"
+metafile = true
+
+[[files]]
+file = "mods/tectonic.pw.toml"
+hash = "7ccc52ce7a5c244c4dc2db16db6f6a0b12730528f59a96092d6ce0a780f8998b"
+metafile = true
+
+[[files]]
+file = "mods/terralith.pw.toml"
+hash = "0700c25749fad6968f7840749dac22a8b1c8639c62e3fccd4ec5f85d924c98cf"
+metafile = true
+
+[[files]]
+file = "mods/vista_tv.pw.toml"
+hash = "aea8e2c75422e6ae6760f2bd916d413ec94b8c097ee727adaf017fc92a367b6a"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-minimap.pw.toml"
+hash = "12be6c667b9239ae537b09dfcd29cf7a1a78b66ac4af3730f33b8a129dbb9e36"
+metafile = true

@@ -1,0 +1,13 @@
+name = "Simple Radio"
+filename = "simpleradio-neoforge-1.21.1-4.6.7.10.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/S7b8mMXS/versions/L8SiUelt/simpleradio-neoforge-1.21.1-4.6.7.10.jar"
+hash-format = "sha1"
+hash = "05696145b97187c23ba42f3b403ab7f242f17fbc"
+
+[update]
+[update.modrinth]
+mod-id = "S7b8mMXS"
+version = "L8SiUelt"
