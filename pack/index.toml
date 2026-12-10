@@ -419,3 +419,8 @@ metafile = true
 file = "config/seamless-crafting.json"
 hash = "0179495a5d1ccbfef1dd1235248a0efb1332d4d449095b50de681964b200d2c9"
 preserve = true
+
+[[files]]
+file = "config/parcool-client.toml"
+hash = "fcb50dc500976015a6c74c5fa544542c6131f0d48e1180aead0d0358ca3b019b"
+preserve = true
