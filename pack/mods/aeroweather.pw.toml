@@ -1,0 +1,13 @@
+name = "AeroWeather"
+filename = "aeroweather-1.6.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/oFN6RGHX/versions/6hJ3azUI/aeroweather-1.6.4.jar"
+hash-format = "sha1"
+hash = "f019b84b9cdcb7f95755cb604d142b853de030fa"
+
+[update]
+[update.modrinth]
+mod-id = "oFN6RGHX"
+version = "6hJ3azUI"

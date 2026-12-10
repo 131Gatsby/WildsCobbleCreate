@@ -194,3 +194,13 @@ preserve = true
 file = "config/create_submarine-client.toml"
 hash = "3e2861ace4bc4b1e9823881b7892719707c3ee1a7b9df3eeacad031e3cd08d80"
 preserve = true
+
+[[files]]
+file = "mods/aeroweather.pw.toml"
+hash = "d88e3aeb7cee9be4ee6567508b5e1b240280a071fab7900f165255ea38f4935a"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "28f493de181a86736f38c2c9aae1f8b262c85094aadabb09b266124c5bfe6396"
+metafile = true
