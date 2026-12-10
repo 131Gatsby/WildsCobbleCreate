@@ -404,3 +404,13 @@ preserve = true
 file = "config/incapacitated-client.toml"
 hash = "4ebc508e9fb04e025c6ee4701ba4e573a00234fb964c892fb3119b5872a50f88"
 preserve = true
+
+[[files]]
+file = "mods/seamless-crafting.pw.toml"
+hash = "c246eb26f198d966c45de2aed0fa79aa9c7261ffd569697c58a4a3979b370c53"
+metafile = true
+
+[[files]]
+file = "mods/seamless-api.pw.toml"
+hash = "5c422db1c9dabbeddaa38edd9edb1b54b9073bf32dfca705536192a1ba60b6ba"
+metafile = true

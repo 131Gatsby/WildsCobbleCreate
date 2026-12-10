@@ -1,0 +1,13 @@
+name = "Seamless Crafting"
+filename = "seamless-crafting-2.1.1+mc1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/irEfSOdD/versions/86yVG8oR/seamless-crafting-2.1.1%2Bmc1.21.1-neoforge.jar"
+hash-format = "sha1"
+hash = "cf571c2d19721bf07ff47b2a97ff6eec9f2fe1b1"
+
+[update]
+[update.modrinth]
+mod-id = "irEfSOdD"
+version = "86yVG8oR"
