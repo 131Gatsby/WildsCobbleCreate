@@ -1,12 +1,12 @@
 name = "WildsCobbleCreate"
 author = "13Gatsby"
-version = "1.0.2"
+version = "1.0.3"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "8536ce11b1c55de12c574e081404cf95b3f7d6ec6317554915eff5f14d25bbb2"
+hash = "ad7a5eb17de426ac24059b55e77e1a1a573016cf74098d11896d3b794891600d"
 
 [versions]
 minecraft = "1.21.1"

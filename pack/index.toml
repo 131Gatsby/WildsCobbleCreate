@@ -169,3 +169,8 @@ metafile = true
 file = "mods/xaeros-minimap.pw.toml"
 hash = "12be6c667b9239ae537b09dfcd29cf7a1a78b66ac4af3730f33b8a129dbb9e36"
 metafile = true
+
+[[files]]
+file = "mods/veil-bonk.pw.toml"
+hash = "f1ea5985cf58631199ce3523ebc74337050ffa80a6d52feb11db41efe99e3cbd"
+metafile = true
