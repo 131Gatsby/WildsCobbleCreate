@@ -399,3 +399,8 @@ preserve = true
 file = "config/xaero/minimap/default_radar_categories_client.json"
 hash = "8de3455259585d6c17709bb2f8f0a613a737fe16f8d0148ab334dae14c3d898f"
 preserve = true
+
+[[files]]
+file = "config/incapacitated-client.toml"
+hash = "4ebc508e9fb04e025c6ee4701ba4e573a00234fb964c892fb3119b5872a50f88"
+preserve = true
