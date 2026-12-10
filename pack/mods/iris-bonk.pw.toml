@@ -1,0 +1,13 @@
+name = "Iris Bonk"
+filename = "iris_bonk-1.21.1-0.1.5-neoforge.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/28XrxART/versions/sWjNqN1x/iris_bonk-1.21.1-0.1.5-neoforge.jar"
+hash-format = "sha1"
+hash = "d0f5ed6b74ba54d4bb509ea6901fd8f40010b330"
+
+[update]
+[update.modrinth]
+mod-id = "28XrxART"
+version = "sWjNqN1x"
