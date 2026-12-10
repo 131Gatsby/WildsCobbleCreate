@@ -1,12 +1,12 @@
 name = "WildLands"
 author = "13Gatsby"
-version = "1.0.0"
+version = "1.0.1"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "f707adae30f0709b2b3fc18f78ee5f5a6a1bf8804a07fa945bb338877d0d2010"
+hash = "8536ce11b1c55de12c574e081404cf95b3f7d6ec6317554915eff5f14d25bbb2"
 
 [versions]
 minecraft = "1.21.1"
