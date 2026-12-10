@@ -394,3 +394,8 @@ metafile = true
 file = "config/aeroweather-client.toml"
 hash = "7bc2500737c6a018328a4935e1540a7a378f2f7d10f9464f0595bfcef96e8b85"
 preserve = true
+
+[[files]]
+file = "config/xaero/minimap/default_radar_categories_client.json"
+hash = "8de3455259585d6c17709bb2f8f0a613a737fe16f8d0148ab334dae14c3d898f"
+preserve = true
