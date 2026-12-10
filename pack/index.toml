@@ -177,7 +177,7 @@ metafile = true
 
 [[files]]
 file = "config/xaero/minimap/profiles/default.cfg"
-hash = "98efe3c6f4b954974a5df3b21a66024f2c33645905362d6634bb1cf2a1bc51ac"
+hash = "008b509b3d5b01d8512c0b9ab17cef3dcc921beab36c17f72fb6cd0c5b84c191"
 preserve = true
 
 [[files]]
