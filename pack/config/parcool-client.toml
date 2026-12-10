@@ -45,7 +45,7 @@
 [hud]
 	#Allowed Values: Light, Hide
 	stamina_hud_type = "Light"
-	show_always = true
+	show_always = false
 	hide_automatically = true
 	show_status_indicator = true
 	# Default: 0

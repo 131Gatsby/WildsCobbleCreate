@@ -422,5 +422,5 @@ preserve = true
 
 [[files]]
 file = "config/parcool-client.toml"
-hash = "fcb50dc500976015a6c74c5fa544542c6131f0d48e1180aead0d0358ca3b019b"
+hash = "65445ddd6e7c99fb649064b7654f7ecd0b3bf0482bdd9e55be2ce36b40a1835f"
 preserve = true
