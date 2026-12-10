@@ -1,0 +1,13 @@
+name = "Cobblemon Pasture Loot"
+filename = "PastureLoot-neoforge-2.0.0+1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/XP2jcAo0/versions/Cyviw40o/PastureLoot-neoforge-2.0.0%2B1.21.1.jar"
+hash-format = "sha512"
+hash = "197de70002a043118bd546b9d292ce1dfa12d65078bde1c322be5de016f119e0f4726a508a9efe43370c27ad00c7e8d23c613da7bbb90f789926e22b56725a4a"
+
+[update]
+[update.modrinth]
+mod-id = "XP2jcAo0"
+version = "Cyviw40o"

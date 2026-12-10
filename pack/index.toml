@@ -217,7 +217,7 @@ metafile = true
 
 [[files]]
 file = "mods/athena-ctm.pw.toml"
-hash = "2dc8164149c755574296d134ea58ea202cdf0b21a11c591ec4ddfaa225848336"
+hash = "bc1ee29d91f52f63be53473f1edba517c3b2cec055bd9039e939f27bf82f79c4"
 metafile = true
 
 [[files]]
@@ -424,3 +424,148 @@ preserve = true
 file = "config/parcool-client.toml"
 hash = "65445ddd6e7c99fb649064b7654f7ecd0b3bf0482bdd9e55be2ce36b40a1835f"
 preserve = true
+
+[[files]]
+file = "mods/accessories.pw.toml"
+hash = "2017362c793d95887d38b3353abb7c77f212175e82ed848296575ea0e466b7d7"
+metafile = true
+
+[[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "21347d7f9c96cebacb7238dbef2670e2906a11572606016c8184e9485947dacc"
+metafile = true
+
+[[files]]
+file = "mods/asymmetric-battles-api.pw.toml"
+hash = "18db9507adb5224e9dcdd3a888f46a53f126340920f7e81da281213b22b78044"
+metafile = true
+
+[[files]]
+file = "mods/balm.pw.toml"
+hash = "a680f13dea4ffe89f04607877ea30ed670097500ca16ecbfaa72af8b4f547ea7"
+metafile = true
+
+[[files]]
+file = "mods/catch-rate-display.pw.toml"
+hash = "253cb23020bd80ce4482f7677cc70184168d91e565b4e16eeb0fbbff4fcb7657"
+metafile = true
+
+[[files]]
+file = "mods/cloth-config.pw.toml"
+hash = "75181b55e0407d1fca1e2f346c6501f919f5109545990ddfb66db9cd1b771f8a"
+metafile = true
+
+[[files]]
+file = "mods/cobbledollars.pw.toml"
+hash = "d06294493a8ca46bac5fffdcfcd0b7e76585c2795bfa4616f2e167a623e32566"
+metafile = true
+
+[[files]]
+file = "mods/cobblefurnies.pw.toml"
+hash = "57f7ff250350f50564cd94a207449e294031feff9cd72aee948ec3846544ae8b"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon-battle-extras.pw.toml"
+hash = "51fd49d06a79439794ea8845958f5380efb8d8a193ec2b8d80f98f8a6b56ff46"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon-capture-xp.pw.toml"
+hash = "82466e3b5352b986931acaafbe2625dbe1dff2afca8010ca4f657621eb2cf1aa"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon-mega-showdown.pw.toml"
+hash = "12b3c670c0edac54c72454005459693bc1f6ca6ee540397b73c053e981046b40"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon-pasture-loot.pw.toml"
+hash = "5f499597fb5da6df9ec444634ca0d2ee989458f6e4105ceed4980fff56e873f8"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon-playerxp.pw.toml"
+hash = "616eaac2c3d19eee876bf3979144c6c444f3adef4cfca8a364fcf3eee2c2ec2b"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon-pokemon-badges.pw.toml"
+hash = "1f2cd45c3decc1215fca84fb3df356d017f17dbd130f18704fea55772a140adf"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon-pokenav.pw.toml"
+hash = "d5be678632200ab65abf2f2fb39ba46245cf8a7e797f85edec27d2506ff6d00d"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon-safepastures.pw.toml"
+hash = "52882937234e2a0f640c91295703b4af2044e3be859959ceca6d10494db02607"
+metafile = true
+
+[[files]]
+file = "mods/cobblemon-tim-core.pw.toml"
+hash = "2c090fcbff81ae1198c5b067b65b93183ec17a249f0b5f6c72ec0a8e4080b176"
+metafile = true
+
+[[files]]
+file = "mods/cobblemonraiddens.pw.toml"
+hash = "7ce5c1168ebca36eda6c27cd6d78c83aaaefddbd3c51711260deae9cfbdf47c4"
+metafile = true
+
+[[files]]
+file = "mods/cobbreeding.pw.toml"
+hash = "aa8f86c0deec2e5ff6a20360be15748c5281faaa0acf45f15044eff42f182ad9"
+metafile = true
+
+[[files]]
+file = "mods/owo-lib.pw.toml"
+hash = "bd206f6d20276b512533c79e3e40c4d9b5bef75d23c368197c867f6b967ed744"
+metafile = true
+
+[[files]]
+file = "mods/rctapi.pw.toml"
+hash = "4ac89f2474b142c47025cce9795bd459e47a2c403c1290cea4e5ac7287652815"
+metafile = true
+
+[[files]]
+file = "mods/rctmod.pw.toml"
+hash = "6e7c889a77e6b8fdee92bc90be6a2d0bd902250ea23ac9122c3d538abb6080af"
+metafile = true
+
+[[files]]
+file = "mods/repurposed-structures-forge.pw.toml"
+hash = "7bcec8357f1400fa9d637f74c669b3b41968be436a8649203908e09137bd0fde"
+metafile = true
+
+[[files]]
+file = "mods/simpletms-tms-and-trs-for-cobblemon.pw.toml"
+hash = "307a39080394cbe930be57e67fb8dae37601e8f0842da10da10977d261dac07d"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-backpacks.pw.toml"
+hash = "19f391f141a8fb1c8ad22d8e9ca54e45e08a43eed6a96c8817c28b9d4c8ce616"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-core.pw.toml"
+hash = "9f55b85749f88c4bc8ea21405812b015278ab61407226b508af63cfeaa026316"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-storage.pw.toml"
+hash = "6f316d52fbc40ac84d89c417675d65892c70a95818769d53668ed3b7255d3ffc"
+metafile = true
+
+[[files]]
+file = "mods/waystones.pw.toml"
+hash = "13cf7527bae1c7fee5228544367577fb7fc56cb85d2e02dd0d2afc30857e91f7"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-world-map.pw.toml"
+hash = "3a8e91aecdb602039ba1f7445bbf6b64cc5a46344339a3ffaf3b2e3eb2f5bcbc"
+metafile = true

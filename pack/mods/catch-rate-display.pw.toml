@@ -1,0 +1,13 @@
+name = "Cobblemon Catch Rate Display"
+filename = "catchrate-display-neoforge-2.12.11.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/vADO40xp/versions/FUbWKSvS/catchrate-display-neoforge-2.12.11.jar"
+hash-format = "sha512"
+hash = "3ba6648c05bf37c65e557d3aaa0a0386262ddeef01dc07a05072aecfcb59c55464ffe1c225ebedd64a79b48b306350bc80fb314413ecf15c39bebeab34c43efc"
+
+[update]
+[update.modrinth]
+mod-id = "vADO40xp"
+version = "FUbWKSvS"

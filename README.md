@@ -14,11 +14,13 @@ Every time you launch, the instance checks this repo and downloads any mod chang
 
 Give the game at least 6–8 GB of RAM (it's preset to 8 GB; change it in Edit → Settings → Memory if needed).
 
+**Gyms and badges:** craft a Trainer Card or find a Trainer Association NPC near a village and pick a series. Until you do, your Pokémon stop gaining XP at level 15. After that the cap is 5 levels above the next trainer you need to beat. Gym leaders award a badge the first time you beat them.
+
 **Photosensitivity note:** Create: Deep Seas' startup warning screen is turned off in this pack. Its Industrial Alarm flashes coloured light. To turn that off, open Mods → Create: Deep Seas → Config and enable **Photosensitive Mode** (or set `photosensitiveMode = true` in `config/create_submarine-client.toml`).
 
 ## One-time install (no auto-update)
 
-Download `WildsCobbleCreate-1.2.15.mrpack` and import it in Prism or the Modrinth app. You'll need to re-import a new version whenever the server's mods change.
+Download `WildsCobbleCreate-1.3.0.mrpack` and import it in Prism or the Modrinth app. You'll need to re-import a new version whenever the server's mods change.
 
 ## For the server admin
 

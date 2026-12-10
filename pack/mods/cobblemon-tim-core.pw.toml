@@ -1,0 +1,13 @@
+name = "Cobblemon Tim Core"
+filename = "timcore-neoforge-1.8.4-1.38.0.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/lVP9aUaY/versions/MVq7YYup/timcore-neoforge-1.8.4-1.38.0.jar"
+hash-format = "sha512"
+hash = "7c3858b0907302b68c2b492c7eeb3e7a5426f51f89ac663de42e27382f61b38128177e48a8870aace90f8a5c26bae8764f4bad603e7242986554a70342ae6def"
+
+[update]
+[update.modrinth]
+mod-id = "lVP9aUaY"
+version = "MVq7YYup"
