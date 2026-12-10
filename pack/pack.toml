@@ -1,6 +1,6 @@
-name = "WildLands"
+name = "WildsCobbleCreate"
 author = "13Gatsby"
-version = "1.0.1"
+version = "1.0.2"
 pack-format = "packwiz:1.1.0"
 
 [index]

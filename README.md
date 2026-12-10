@@ -1,13 +1,13 @@
-# WildLands modpack
+# WildsCobbleCreate modpack
 
-Client modpack for the WildLands server: Cobblemon + Create on Minecraft 1.21.1 (NeoForge).
+Client modpack for our WildLands server: Cobblemon + Create on Minecraft 1.21.1 (NeoForge).
 
 ## Join the server (auto-updating, recommended)
 
 1. Install [Prism Launcher](https://prismlauncher.org/) and sign in with your Minecraft account.
-2. Download **[WildLands-Prism.zip](https://github.com/131Gatsby/wildlands-pack/raw/main/WildLands-Prism.zip)**.
+2. Download **[WildsCobbleCreate-Prism.zip](https://github.com/131Gatsby/WildsCobbleCreate/raw/main/WildsCobbleCreate-Prism.zip)**.
 3. In Prism, click **Add Instance → Import**, pick the zip, and click OK.
-4. Launch **WildLands**. The first launch downloads all the mods (a minute or two).
+4. Launch **WildsCobbleCreate**. The first launch downloads all the mods (a minute or two).
 
 Every time you launch, the instance checks this repo and downloads any mod changes, so you always match the server. Nothing else to do.
 
@@ -15,7 +15,7 @@ Give the game at least 6–8 GB of RAM (it's preset to 8 GB; change it in Edit �
 
 ## One-time install (no auto-update)
 
-Download `WildLands-1.0.1.mrpack` and import it in Prism or the Modrinth app. You'll need to re-import a new version whenever the server's mods change.
+Download `WildsCobbleCreate-1.0.2.mrpack` and import it in Prism or the Modrinth app. You'll need to re-import a new version whenever the server's mods change.
 
 ## For the server admin
 
