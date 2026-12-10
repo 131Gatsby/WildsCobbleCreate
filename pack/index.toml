@@ -393,3 +393,4 @@ metafile = true
 [[files]]
 file = "config/aeroweather-client.toml"
 hash = "7bc2500737c6a018328a4935e1540a7a378f2f7d10f9464f0595bfcef96e8b85"
+preserve = true
