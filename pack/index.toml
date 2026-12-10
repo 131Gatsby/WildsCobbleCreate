@@ -174,3 +174,13 @@ metafile = true
 file = "mods/veil-bonk.pw.toml"
 hash = "f1ea5985cf58631199ce3523ebc74337050ffa80a6d52feb11db41efe99e3cbd"
 metafile = true
+
+[[files]]
+file = "config/xaero/minimap/profiles/default.cfg"
+hash = "98efe3c6f4b954974a5df3b21a66024f2c33645905362d6634bb1cf2a1bc51ac"
+preserve = true
+
+[[files]]
+file = "config/xaerohud.txt"
+hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
+preserve = true
