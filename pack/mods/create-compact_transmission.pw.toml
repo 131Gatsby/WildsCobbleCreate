@@ -1,0 +1,13 @@
+name = "Create: Compact Transmission"
+filename = "create_compact_transmission-1.0.7.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qBkvR8oH/versions/pg0UXg5T/create_compact_transmission-1.0.7.jar"
+hash-format = "sha1"
+hash = "30a695f6fb661798966f26770c9226604aae2a59"
+
+[update]
+[update.modrinth]
+mod-id = "qBkvR8oH"
+version = "pg0UXg5T"

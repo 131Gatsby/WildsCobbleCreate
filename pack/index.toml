@@ -369,3 +369,18 @@ metafile = true
 file = "mods/wakes-reforged.pw.toml"
 hash = "a2cc2b86afa3f9d2b3d974e50ab59c01bde2a8035d11d555c1ff1624cb082ac0"
 metafile = true
+
+[[files]]
+file = "mods/compact-additions.pw.toml"
+hash = "dce518e4097a0a56cec445ad214dfdc2e55a2a447b8858c5f60f458976e4bd03"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics-compact-controls.pw.toml"
+hash = "804feb15d665713e39ae2d56c4d120fd7fb2b4f547dfdb365d381b36d011643c"
+metafile = true
+
+[[files]]
+file = "mods/create-compact_transmission.pw.toml"
+hash = "8aead8480cfcde5f68865e62062176096076c8eed9ca7f5ea26d03bb00eb5b88"
+metafile = true
