@@ -1,4 +1,7 @@
 version:3955
 onboardAccessibility:false
 skipMultiplayerWarning:true
-key_iris.keybind.reload:key.keyboard.f8
+key_iris.keybind.reload:key.keyboard.unknown
+key_key.mute_microphone:key.keyboard.unknown
+key_iris.keybind.shaderPackSelection:key.keyboard.unknown
+key_key.hide_icons:key.keyboard.unknown
