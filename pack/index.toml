@@ -184,3 +184,8 @@ preserve = true
 file = "config/xaerohud.txt"
 hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
 preserve = true
+
+[[files]]
+file = "options.txt"
+hash = "8f1687369353fb7b3572eb4cc0cd4d5431476b0cf3e918326131654b221a44a1"
+preserve = true
