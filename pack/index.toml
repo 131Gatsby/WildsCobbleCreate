@@ -389,3 +389,7 @@ metafile = true
 file = "mods/iris-bonk.pw.toml"
 hash = "4470f007f95835512f7e55a61c08f3402359f7cfe37272148dbc52587ccd24b9"
 metafile = true
+
+[[files]]
+file = "config/aeroweather-client.toml"
+hash = "7bc2500737c6a018328a4935e1540a7a378f2f7d10f9464f0595bfcef96e8b85"
