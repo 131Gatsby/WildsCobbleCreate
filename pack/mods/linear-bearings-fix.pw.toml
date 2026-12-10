@@ -1,0 +1,13 @@
+name = "Linear Bearings Fix"
+filename = "linearbearingsfix-1.0.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/xLxyRluH/versions/MQ6XuOMQ/linearbearingsfix-1.0.3.jar"
+hash-format = "sha1"
+hash = "035f3e0654522796aab12ba9161fe5e7fbeb9fa3"
+
+[update]
+[update.modrinth]
+mod-id = "xLxyRluH"
+version = "MQ6XuOMQ"

@@ -1,0 +1,13 @@
+name = "Incapacitated"
+filename = "incapacitated-neoforge-1.21.1-2.0.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/CmDgNtOI/versions/cx5B4Q0k/incapacitated-neoforge-1.21.1-2.0.1.jar"
+hash-format = "sha1"
+hash = "070a60bac9ba2ae23dab8ffbbba2586f8f3f9b0a"
+
+[update]
+[update.modrinth]
+mod-id = "CmDgNtOI"
+version = "cx5B4Q0k"

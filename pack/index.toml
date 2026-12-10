@@ -204,3 +204,168 @@ metafile = true
 file = "mods/geckolib.pw.toml"
 hash = "28f493de181a86736f38c2c9aae1f8b262c85094aadabb09b266124c5bfe6396"
 metafile = true
+
+[[files]]
+file = "mods/3dskinlayers.pw.toml"
+hash = "58760f2a52388297c82476a86fbed45a23576784cbcd1b32cbc8a258cd46d637"
+metafile = true
+
+[[files]]
+file = "mods/another-furniture.pw.toml"
+hash = "8149bc255a1ecb9c6d8c97de45f0c1b21e7452553528aa291fafc55b1868031e"
+metafile = true
+
+[[files]]
+file = "mods/athena-ctm.pw.toml"
+hash = "2dc8164149c755574296d134ea58ea202cdf0b21a11c591ec4ddfaa225848336"
+metafile = true
+
+[[files]]
+file = "mods/azimuth-api.pw.toml"
+hash = "e08413985fed71e4e4ef4aa785bf4a1ebce2dc81c07570840f406d49c0739765"
+metafile = true
+
+[[files]]
+file = "mods/betterdays.pw.toml"
+hash = "3d9fbe9a742c95be334b077dd67406cc1018c70d3d5d26d812ff965814d2fa39"
+metafile = true
+
+[[files]]
+file = "mods/carry-on.pw.toml"
+hash = "5dd7ad629f1042eb48d7dbfec9a3b130c237a5f912091a73430115f6a3e9eafd"
+metafile = true
+
+[[files]]
+file = "mods/chipped.pw.toml"
+hash = "b45740bb50bb3033ca009bf22f3faa01d0b77c92a68b8a0c4954ed62d8114a3b"
+metafile = true
+
+[[files]]
+file = "mods/comforts.pw.toml"
+hash = "ed6ef7523ea13baf569490c51ab264784e7502c209e610a5fd2ac8a254848fd1"
+metafile = true
+
+[[files]]
+file = "mods/continents.pw.toml"
+hash = "2e0ed3f461a3f474251101d56d12928b6296d1606d99edd1911b22116481a62e"
+metafile = true
+
+[[files]]
+file = "mods/create-aeroworks.pw.toml"
+hash = "ba6d3507877882e21e1d9df651815f601b0cde23b7a9d64ed54b14efcf09d7ed"
+metafile = true
+
+[[files]]
+file = "mods/create-bits-n-bobs.pw.toml"
+hash = "28d12cfa02b42f54476c37d9f9f6374f70861f9a96c41cabb6b29e9f18dc608c"
+metafile = true
+
+[[files]]
+file = "mods/create-compact-flap.pw.toml"
+hash = "53601d45115a3872c9838b8167ddf9fbfae489386bd1832b480d511d7c415ab9"
+metafile = true
+
+[[files]]
+file = "mods/create-connected.pw.toml"
+hash = "d08368816cd7a1f918885266c896c04617b989b54ad4dd7b913f6da6728a6c41"
+metafile = true
+
+[[files]]
+file = "mods/dashpanels.pw.toml"
+hash = "5ab4144c1fbd8b5f721b89675464dbb3603536cbb9c5490aaa60b5957d4a2b16"
+metafile = true
+
+[[files]]
+file = "mods/exposure.pw.toml"
+hash = "b9f65c1538450eb3581cebd730c5d7b902ee48b78e130b509455fc6e13955328"
+metafile = true
+
+[[files]]
+file = "mods/farmers-delight.pw.toml"
+hash = "068ff6ae5aa205e7cea14fbb28d6cc1bda907ecc1f5f06c69afd73c0f18e1be5"
+metafile = true
+
+[[files]]
+file = "mods/glitchcore.pw.toml"
+hash = "c0c11027ed202b20e517b58d5a756099f6f8039bb99b74313755d1074091b609"
+metafile = true
+
+[[files]]
+file = "mods/grappling-hook-mod.pw.toml"
+hash = "a9476095892edf788c3a450084e83e9ade020c5cfee5fdd0c8c7917a265a413d"
+metafile = true
+
+[[files]]
+file = "mods/illager-invasion.pw.toml"
+hash = "a97e7aa07ef2d6850e61e3e55bdf68beccee117f6d4d996e5349b29924df3fcb"
+metafile = true
+
+[[files]]
+file = "mods/incapacitated.pw.toml"
+hash = "13ad1d5190bd558a94e679ff27f239964e6ec36954152464f7015e57f8db3e6d"
+metafile = true
+
+[[files]]
+file = "mods/iris.pw.toml"
+hash = "5dd7bc1d1fa636ab4b208e06d32efdb4b6c7ffecc02baa20cf6fbec85f0208a5"
+metafile = true
+
+[[files]]
+file = "mods/linear-bearing.pw.toml"
+hash = "e3202d9868feabe862eda6b6682a5ef5251ebaf6c7f438a08c020538f55f8d3f"
+metafile = true
+
+[[files]]
+file = "mods/linear-bearings-fix.pw.toml"
+hash = "8f91a8fdd90cf8affb16e1a3ddb5cd26921cb90ac461dde5c399a8b6e46c8945"
+metafile = true
+
+[[files]]
+file = "mods/modernfix.pw.toml"
+hash = "0271136b5b42872862563340c23ef2cac7259d1ed14e41eca97cc55748f35916"
+metafile = true
+
+[[files]]
+file = "mods/not-enough-animations.pw.toml"
+hash = "78278fdd2a3fbc64fd0b68a2fd98fb21f4ba39aad34d7e4b10d72cd58f71af5b"
+metafile = true
+
+[[files]]
+file = "mods/parcool.pw.toml"
+hash = "87e3a3ba3151b487d465c26333f8a852b5fdae8b1e92a3e7189e9ee01a570c86"
+metafile = true
+
+[[files]]
+file = "mods/puzzles-lib.pw.toml"
+hash = "9061d85c2122306bb47247e332463c54f6ee0643f486757f24869039f0dfc751"
+metafile = true
+
+[[files]]
+file = "mods/resourceful-lib.pw.toml"
+hash = "4c1a6e9e4d3a712ce1e1138269524caaac8acf2ba7710ef7b1cde90effae285c"
+metafile = true
+
+[[files]]
+file = "mods/sable-ragdolls.pw.toml"
+hash = "a1a77adf3d9f23ccb5b9f6dc9d43108f95de68905bb10109583d20128cb57051"
+metafile = true
+
+[[files]]
+file = "mods/serene-seasons.pw.toml"
+hash = "672cf8d134f6d61397f9e34256d3e175228dd59321b3996391127b5e3cce1f14"
+metafile = true
+
+[[files]]
+file = "mods/strut-your-stuff.pw.toml"
+hash = "f4ac5fffe89d96c14f63310b444266298a908c0f1f719af9b8ec9d03ad9f4152"
+metafile = true
+
+[[files]]
+file = "mods/supplementaries.pw.toml"
+hash = "58af4b964416aa12e15defc146d5de3d04b7cdb4e8d64c6b03b075195e2a3c86"
+metafile = true
+
+[[files]]
+file = "mods/wakes-reforged.pw.toml"
+hash = "a2cc2b86afa3f9d2b3d974e50ab59c01bde2a8035d11d555c1ff1624cb082ac0"
+metafile = true
