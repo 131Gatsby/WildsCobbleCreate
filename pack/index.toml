@@ -414,3 +414,8 @@ metafile = true
 file = "mods/seamless-api.pw.toml"
 hash = "5c422db1c9dabbeddaa38edd9edb1b54b9073bf32dfca705536192a1ba60b6ba"
 metafile = true
+
+[[files]]
+file = "config/seamless-crafting.json"
+hash = "0179495a5d1ccbfef1dd1235248a0efb1332d4d449095b50de681964b200d2c9"
+preserve = true
