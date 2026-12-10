@@ -397,7 +397,7 @@ preserve = true
 
 [[files]]
 file = "config/xaero/minimap/default_radar_categories_client.json"
-hash = "8de3455259585d6c17709bb2f8f0a613a737fe16f8d0148ab334dae14c3d898f"
+hash = "154f166681ba440e8d90c523780b11e70fadc89e4f52946ac3204781f4d99439"
 preserve = true
 
 [[files]]

@@ -173,7 +173,8 @@
       "protection": true,
       "settingOverrides": {
         "renderOrder": 1.0,
-        "color": 12.0
+        "color": 12.0,
+        "displayed": false
       },
       "subCategories": []
     },
@@ -186,7 +187,8 @@
       "name": "gui.xaero_entity_category_other_entities",
       "protection": true,
       "settingOverrides": {
-        "color": 5.0
+        "color": 5.0,
+        "displayed": false
       },
       "subCategories": []
     }
