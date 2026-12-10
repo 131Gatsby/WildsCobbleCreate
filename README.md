@@ -8,6 +8,7 @@ Client modpack for our WildLands server: Cobblemon + Create on Minecraft 1.21.1 
 2. Download **[WildsCobbleCreate-Prism.zip](https://github.com/131Gatsby/WildsCobbleCreate/raw/main/WildsCobbleCreate-Prism.zip)**.
 3. In Prism, click **Add Instance → Import**, pick the zip, and click OK.
 4. Launch **WildsCobbleCreate**. The first launch downloads all the mods (a minute or two).
+5. In Multiplayer, add the address the host gives you, ending in `:25575` (the server uses port 25575, not the Minecraft default).
 
 Every time you launch, the instance checks this repo and downloads any mod changes, so you always match the server. Nothing else to do.
 
