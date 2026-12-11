@@ -246,11 +246,6 @@ hash = "ed6ef7523ea13baf569490c51ab264784e7502c209e610a5fd2ac8a254848fd1"
 metafile = true
 
 [[files]]
-file = "mods/continents.pw.toml"
-hash = "2e0ed3f461a3f474251101d56d12928b6296d1606d99edd1911b22116481a62e"
-metafile = true
-
-[[files]]
 file = "mods/create-aeroworks.pw.toml"
 hash = "ba6d3507877882e21e1d9df651815f601b0cde23b7a9d64ed54b14efcf09d7ed"
 metafile = true
