@@ -569,3 +569,8 @@ metafile = true
 file = "mods/xaeros-world-map.pw.toml"
 hash = "3a8e91aecdb602039ba1f7445bbf6b64cc5a46344339a3ffaf3b2e3eb2f5bcbc"
 metafile = true
+
+[[files]]
+file = "servers.dat"
+hash = "c8b5432be0fc14059624db99beaeb633f398640e4e5f16e6ca68ec1fafa65b58"
+preserve = true

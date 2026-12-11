@@ -8,7 +8,9 @@ Client modpack for our WildLands server: Cobblemon + Create on Minecraft 1.21.1 
 2. Download **[WildsCobbleCreate-Prism.zip](https://github.com/131Gatsby/WildsCobbleCreate/raw/main/WildsCobbleCreate-Prism.zip)**.
 3. In Prism, click **Add Instance → Import**, pick the zip, and click OK.
 4. Launch **WildsCobbleCreate**. The first launch downloads all the mods (a minute or two).
-5. In Multiplayer, add the address the host gives you, ending in `:25575` (the server uses port 25575, not the Minecraft default).
+5. The game joins our server, **WildLands Cobble-Create** (`REDACTED`), as soon as it opens. If the server is offline you get a "Failed to connect" screen; click back to reach the menu. To turn auto-join off, edit the instance's settings and untick joining a server on launch.
+
+Imported the instance before version 1.4.0? To get auto-join, right-click the instance, choose **Edit → Settings**, and set it to join the server `REDACTED` on launch. If the server isn't in your Multiplayer list, add it with that address.
 
 Every time you launch, the instance checks this repo and downloads any mod changes, so you always match the server. Nothing else to do.
 
@@ -20,7 +22,9 @@ Give the game at least 6–8 GB of RAM (it's preset to 8 GB; change it in Edit �
 
 ## One-time install (no auto-update)
 
-Download `WildsCobbleCreate-1.3.0.mrpack` and import it in Prism or the Modrinth app. You'll need to re-import a new version whenever the server's mods change.
+This version has the server in its Multiplayer list but opens to the main menu.
+
+Download `WildsCobbleCreate-1.4.0.mrpack` and import it in Prism or the Modrinth app. You'll need to re-import a new version whenever the server's mods change.
 
 ## For the server admin
 
