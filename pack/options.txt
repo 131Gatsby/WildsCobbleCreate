@@ -15,3 +15,5 @@ biomeBlendRadius:1
 entityShadows:false
 maxFps:120
 enableVsync:false
+graphicsMode:0
+resourcePacks:["vanilla","mod_resources","file/Midnighttigger's Default Connected Textures.zip"]

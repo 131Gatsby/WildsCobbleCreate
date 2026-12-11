@@ -187,7 +187,7 @@ preserve = true
 
 [[files]]
 file = "options.txt"
-hash = "30ce37525e1858aa45ad53121908eafbc57f958136d4fd326031c8053204737b"
+hash = "a8878b0e18ace7ee22233080fa0b59616a16b369c5967176cebaaeb1c0a98d1b"
 preserve = true
 
 [[files]]
@@ -709,3 +709,13 @@ preserve = true
 file = "config/particlerain/config.json"
 hash = "5adec289d22b06d4f86cafd0dc1622e6aa35dac6fe7c5ea6b28f908631cc6f2a"
 preserve = true
+
+[[files]]
+file = "mods/fusion-connected-textures.pw.toml"
+hash = "ed3ea4a28a0e9c706c4d69a9cec0211caa51883068a9df631c53176fc06a4096"
+metafile = true
+
+[[files]]
+file = "resourcepacks/connected-textures.pw.toml"
+hash = "11a9456fa3215051929bd16a272d95733ef5ad1c077fd6ff32d7f7d29183773b"
+metafile = true
