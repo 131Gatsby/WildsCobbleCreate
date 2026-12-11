@@ -1,0 +1,13 @@
+name = "Cobblemon Counter"
+filename = "counter-neoforge-1.8.4-1.9.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rj8uLYP4/versions/VGfT8Xyk/counter-neoforge-1.8.4-1.9.5.jar"
+hash-format = "sha512"
+hash = "d8503df8f899bb0db59b70f6337c08fe2fcacead6052beb66f6a05c859a5484c0144c8c9630d1a0f0287e6f7a012a8b9443c5ff4f68df86a421561306795ff38"
+
+[update]
+[update.modrinth]
+mod-id = "rj8uLYP4"
+version = "VGfT8Xyk"

@@ -7,3 +7,11 @@ key_iris.keybind.shaderPackSelection:key.keyboard.unknown
 key_key.hide_icons:key.keyboard.unknown
 key_key.cobblemon.throwpartypokemon:key.keyboard.grave.accent
 tutorialStep:none
+renderDistance:10
+simulationDistance:8
+entityDistanceScaling:0.75
+particles:1
+biomeBlendRadius:1
+entityShadows:false
+maxFps:120
+enableVsync:false
