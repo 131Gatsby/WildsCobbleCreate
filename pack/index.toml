@@ -187,7 +187,7 @@ preserve = true
 
 [[files]]
 file = "options.txt"
-hash = "d24c98091553243387dd40125b77b09f737fe9ed810d061deb675350f85178c5"
+hash = "adad17ca5ce8757980a9d7dfd66dca4c043e7b5de77021e239e48a73ecf77dff"
 preserve = true
 
 [[files]]
@@ -568,4 +568,9 @@ metafile = true
 [[files]]
 file = "servers.dat"
 hash = "c8b5432be0fc14059624db99beaeb633f398640e4e5f16e6ca68ec1fafa65b58"
+preserve = true
+
+[[files]]
+file = "config/sable_player_ragdoll-client.toml"
+hash = "06eff492ac1f2ef9c75243ce9c9c393160dd3ce6324be58253dc4dc13cb01c6f"
 preserve = true
