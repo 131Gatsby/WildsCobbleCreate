@@ -569,3 +569,13 @@ metafile = true
 file = "servers.dat"
 hash = "c8b5432be0fc14059624db99beaeb633f398640e4e5f16e6ca68ec1fafa65b58"
 preserve = true
+
+[[files]]
+file = "mods/no-chat-reports.pw.toml"
+hash = "3e86a1a80bf53b25d6533cd1e1d5f9bdfd6fc288ffb826b2d27389181c799f99"
+metafile = true
+
+[[files]]
+file = "config/NoChatReports/NCR-Client.json"
+hash = "77842f6d070d71abccbd954fe686cd1be948d05ca474b02a4acead7b666460a8"
+preserve = true
