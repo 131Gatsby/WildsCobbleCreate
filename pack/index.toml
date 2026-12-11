@@ -507,7 +507,7 @@ metafile = true
 
 [[files]]
 file = "mods/cobblemon-tim-core.pw.toml"
-hash = "2c090fcbff81ae1198c5b067b65b93183ec17a249f0b5f6c72ec0a8e4080b176"
+hash = "25dc4e422a396f3971930cec19a6bc16e2bb734e31a45f22f50887967c79eb0a"
 metafile = true
 
 [[files]]
