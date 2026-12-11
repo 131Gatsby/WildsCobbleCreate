@@ -24,7 +24,7 @@ Give the game at least 6â€“8 GB of RAM (it's preset to 8 GB; change it in Edit â
 
 This version has the server in its Multiplayer list but opens to the main menu.
 
-Download `WildsCobbleCreate-1.6.2.mrpack` and import it in Prism or the Modrinth app. You'll need to re-import a new version whenever the server's mods change.
+Download `WildsCobbleCreate-1.6.3.mrpack` and import it in Prism or the Modrinth app. You'll need to re-import a new version whenever the server's mods change.
 
 ## For the server admin
 
