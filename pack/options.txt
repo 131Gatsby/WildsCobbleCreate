@@ -7,4 +7,3 @@ key_iris.keybind.shaderPackSelection:key.keyboard.unknown
 key_key.hide_icons:key.keyboard.unknown
 key_key.cobblemon.throwpartypokemon:key.keyboard.grave.accent
 tutorialStep:none
-joinedFirstServer:true
