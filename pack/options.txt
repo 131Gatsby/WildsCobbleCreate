@@ -24,3 +24,8 @@ key_gui.xaero_new_waypoint:key.keyboard.unknown
 key_gui.xaero_enlarge_map:key.keyboard.unknown
 key_gui.xaero_waypoints_key:key.keyboard.m
 key_key.voice_chat_group:key.keyboard.unknown
+key_key.cobblemon-battle-extras.battle_logs:key.keyboard.j
+key_key.deeperdarker.boost:key.keyboard.period
+key_iris.keybind.toggleShaders:key.keyboard.f6
+key_supplementaries.keybind.quiver:key.keyboard.i
+key_key.deeperdarker.transmit:key.keyboard.comma
