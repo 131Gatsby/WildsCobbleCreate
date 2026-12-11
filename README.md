@@ -2,7 +2,11 @@
 
 Client modpack for our WildLands server: Cobblemon + Create on Minecraft 1.21.1 (NeoForge).
 
-## Join the server (auto-updating, recommended)
+## Windows: one-file installer
+
+Download **[Install-WildsCobbleCreate.bat](https://github.com/131Gatsby/WildsCobbleCreate/raw/main/install/Install-WildsCobbleCreate.bat)** and double-click it. It installs Prism Launcher (no admin rights needed), adds the auto-updating modpack, creates a desktop shortcut, and opens Prism so you can add your Microsoft account. Windows may show a "Windows protected your PC" or security warning because the file is not code-signed: choose **More info → Run anyway**. The installer script is [here](install/Install-WildsCobbleCreate.ps1) if you want to read it first. To remove everything, delete `%LOCALAPPDATA%\WildsCobbleCreate` and the two shortcuts.
+
+## Join the server (auto-updating, manual steps)
 
 1. Install [Prism Launcher](https://prismlauncher.org/) and sign in with your Minecraft account.
 2. Download **[WildsCobbleCreate-Prism.zip](https://github.com/131Gatsby/WildsCobbleCreate/raw/main/WildsCobbleCreate-Prism.zip)**.
