@@ -748,3 +748,8 @@ metafile = true
 file = "mods/create-cobblemon-integrations.pw.toml"
 hash = "22e1f7281e97969161ccd109405ceb075621e5d83da90799291d476fd1b40b27"
 metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "d7f360ebb9f009d6dc0b368cd8fa399bdff70c0f6ef931687b2a35137f72715d"
+metafile = true
