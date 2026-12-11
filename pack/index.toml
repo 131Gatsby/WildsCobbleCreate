@@ -753,3 +753,7 @@ metafile = true
 file = "mods/patchouli.pw.toml"
 hash = "d7f360ebb9f009d6dc0b368cd8fa399bdff70c0f6ef931687b2a35137f72715d"
 metafile = true
+
+[[files]]
+file = "mods/wildsguide-1.0.0.jar"
+hash = "4b95950dba388cc705d5af95fc3288ee43dec0c6d379553d0c702cb76c5f0821"
