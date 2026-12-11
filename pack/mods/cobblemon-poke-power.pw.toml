@@ -1,0 +1,13 @@
+name = "Cobblemon Poke Power"
+filename = "poke-power-neoforge-1.4.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/lIn7oRFm/versions/Sg1fkgZb/poke-power-neoforge-1.4.2.jar"
+hash-format = "sha512"
+hash = "c095fa521b476bff31dd87863a206b44c1725b347cf932ca01a2c2d38f65530f86ff293735575fb6acac61e50972e5ae9e396cd55915997d4ab59880a04d0461"
+
+[update]
+[update.modrinth]
+mod-id = "lIn7oRFm"
+version = "Sg1fkgZb"

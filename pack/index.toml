@@ -733,3 +733,18 @@ metafile = true
 [[files]]
 file = "resourcepacks/WildsCobbleCreate-Textures.zip"
 hash = "0f1d0c884de2f57fcd34f103a39da4e3be93c2d1754fccbc328527ab12234322"
+
+[[files]]
+file = "mods/cobblemon-poke-power.pw.toml"
+hash = "ea9a27b48657d7894c4037745b0d84fb05f976d811efde5de905b7bc79bf516a"
+metafile = true
+
+[[files]]
+file = "mods/matthiesen-core.pw.toml"
+hash = "a7f8572555f13c294f5b04e5865d596efc9236f81911bf19f445ca0f1425138a"
+metafile = true
+
+[[files]]
+file = "mods/create-cobblemon-integrations.pw.toml"
+hash = "22e1f7281e97969161ccd109405ceb075621e5d83da90799291d476fd1b40b27"
+metafile = true
