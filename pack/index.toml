@@ -187,7 +187,7 @@ preserve = true
 
 [[files]]
 file = "options.txt"
-hash = "72f84a60a7e0c7dda43afe290263b62c38a4f3ab1c33d97bd81f11c15c58b857"
+hash = "9d3712d4e2568aad30b5ea93c0a5a371d75cb1a116fd98f534f3125d213bf7bb"
 preserve = true
 
 [[files]]
@@ -732,4 +732,4 @@ metafile = true
 
 [[files]]
 file = "resourcepacks/WildsCobbleCreate-Textures.zip"
-hash = "ea1ade8d241aed98e21f38299647edba2057988d64a7a3376bb86bac4e1496dd"
+hash = "0f1d0c884de2f57fcd34f103a39da4e3be93c2d1754fccbc328527ab12234322"
