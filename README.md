@@ -24,10 +24,14 @@ Give the game at least 6â€“8 GB of RAM (it's preset to 8 GB; change it in Edit â
 
 This version has the server in its Multiplayer list but opens to the main menu.
 
-Download `WildsCobbleCreate-1.8.0.mrpack` and import it in Prism or the Modrinth app. You'll need to re-import a new version whenever the server's mods change.
+Download `WildsCobbleCreate-1.9.0.mrpack` and import it in Prism or the Modrinth app. You'll need to re-import a new version whenever the server's mods change.
 
 ## For the server admin
 
 - `pack/` is a [packwiz](https://packwiz.infra.link/) pack. Each mod is a `pack/mods/*.pw.toml` file pointing at Modrinth.
 - To change mods: edit the `pack/mods` files (or use `packwiz modrinth add/update`), run `packwiz refresh`, and push. Friends get the change on their next launch.
 - Mods marked `side = "server"` stay off clients, `side = "client"` stay off the server.
+
+## Textures
+
+The included texture pack uses textures from [Faithful 32x](https://faithfulpack.net/) and pumpkin blur removal from NoPumpkinBlur by Maethoredhel. Credits and the Faithful licence are inside the zip.

@@ -187,7 +187,7 @@ preserve = true
 
 [[files]]
 file = "options.txt"
-hash = "a8878b0e18ace7ee22233080fa0b59616a16b369c5967176cebaaeb1c0a98d1b"
+hash = "72f84a60a7e0c7dda43afe290263b62c38a4f3ab1c33d97bd81f11c15c58b857"
 preserve = true
 
 [[files]]
@@ -729,3 +729,7 @@ metafile = true
 file = "mods/forgified-fabric-api.pw.toml"
 hash = "0aa7d07cd287890eabee0a1d0e998f2bf320f67c30a74d6756ef3791c52967c8"
 metafile = true
+
+[[files]]
+file = "resourcepacks/WildsCobbleCreate-Textures.zip"
+hash = "ea1ade8d241aed98e21f38299647edba2057988d64a7a3376bb86bac4e1496dd"
