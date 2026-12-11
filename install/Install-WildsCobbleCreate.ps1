@@ -89,14 +89,20 @@ try {
     $startMenu = Join-Path ([Environment]::GetFolderPath('Programs')) 'WildLands Cobble-Create.lnk'
     $play = $shell.CreateShortcut((Join-Path $desktop 'WildLands Cobble-Create.lnk'))
     $play.TargetPath = $prismExe
+    # --launch starts the modpack directly. Before the game opens, the instance
+    # pre-launch step updates the mods from this repo, and the instance is set to
+    # join the server as soon as the game loads.
     $play.Arguments = "--launch $InstanceId"
     $play.WorkingDirectory = $PrismDir
-    $play.Description = 'Play on the WildLands Cobble-Create server'
+    $play.Description = 'Updates the WildLands modpack, then joins the server'
+    $play.IconLocation = "$prismExe,0"
     $play.Save()
     $menu = $shell.CreateShortcut($startMenu)
     $menu.TargetPath = $prismExe
     $menu.Arguments = "--launch $InstanceId"
     $menu.WorkingDirectory = $PrismDir
+    $menu.Description = 'Updates the WildLands modpack, then joins the server'
+    $menu.IconLocation = "$prismExe,0"
     $menu.Save()
 
     Remove-Item -Recurse -Force $Temp
@@ -110,7 +116,7 @@ try {
     Write-Host '     "Add Microsoft Account". If you own Minecraft Java Edition, sign in with'
     Write-Host '     that account. The server recognises it and logs you in by itself.'
     Write-Host '  3. No Microsoft account that owns the game? Ask the server admin how to join.'
-    Write-Host '  4. Double-click "WildLands Cobble-Create" on your desktop. The first launch'
+    Write-Host '  4. Double-click "WildLands Cobble-Create" on your desktop. It updates the mods, then joins the server. The first launch'
     Write-Host '     downloads all the mods (a few minutes). Later launches update them automatically.'
     Write-Host ''
     Start-Process -FilePath $prismExe -WorkingDirectory $PrismDir
