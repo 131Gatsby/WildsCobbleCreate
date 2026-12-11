@@ -23,3 +23,4 @@ key_gui.xaero_minimap_settings:key.keyboard.unknown
 key_gui.xaero_new_waypoint:key.keyboard.unknown
 key_gui.xaero_enlarge_map:key.keyboard.unknown
 key_gui.xaero_waypoints_key:key.keyboard.m
+key_key.voice_chat_group:key.keyboard.unknown
