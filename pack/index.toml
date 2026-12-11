@@ -709,3 +709,8 @@ metafile = true
 file = "config/lambdynlights.toml"
 hash = "83b8c0bbd7c92d6e668155d49f5266a1537988d76866e16ff310e2faa07ad2e3"
 preserve = true
+
+[[files]]
+file = "config/particlerain/config.json"
+hash = "5adec289d22b06d4f86cafd0dc1622e6aa35dac6fe7c5ea6b28f908631cc6f2a"
+preserve = true
