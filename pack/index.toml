@@ -699,3 +699,13 @@ preserve = true
 file = "config/sound_physics_remastered/soundphysics.properties"
 hash = "b5162c58bdc8a85e6a7124c6a0b6d849528e24defb99d6080671992e7f879290"
 preserve = true
+
+[[files]]
+file = "mods/lambdynamiclights.pw.toml"
+hash = "c7d45f1a6d26b76545e535c639b9b20981715c0a0a6275063353c9d25e12ef9f"
+metafile = true
+
+[[files]]
+file = "config/lambdynlights.toml"
+hash = "83b8c0bbd7c92d6e668155d49f5266a1537988d76866e16ff310e2faa07ad2e3"
+preserve = true
