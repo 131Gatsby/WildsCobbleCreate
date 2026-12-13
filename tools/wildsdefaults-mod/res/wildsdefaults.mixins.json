@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.wilds.defaults.mixin",
+  "plugin": "dev.wilds.defaults.EarlyPlugin",
+  "compatibilityLevel": "JAVA_21"
+}

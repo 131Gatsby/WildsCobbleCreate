@@ -4,6 +4,10 @@
 
 With the installer or the Prism zip, every launch from Prism (shortcut or Play button) checks for a new pack version before the game starts. With no internet, the game starts with the mods already installed. Installs made before this change: run the installer once more. The .mrpack file does not update itself.
 
+## Default settings
+
+A changed default (keybind or setting) reaches every player who had not changed that setting. Edit `pack/options.txt` or a file under `pack/config/`, run `python3 tools/defaults.py`, then commit and push. The mod that does this is in `tools/wildsdefaults-mod/`.
+
 ## Linux and Mac
 
 In Prism Launcher choose Add Instance, then Import, and paste:

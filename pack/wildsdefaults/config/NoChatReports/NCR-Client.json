@@ -1,0 +1,11 @@
+{
+  "hideWarningToast": true,
+  "hideInsecureMessageIndicators": false,
+  "hideModifiedMessageIndicators": false,
+  "hideSystemMessageIndicators": false,
+  "verifiedIconEnabled": false,
+  "showServerSafety": false,
+  "showNCRButton": false,
+  "disableTelemetry": false,
+  "removeTelemetryButton": false
+}

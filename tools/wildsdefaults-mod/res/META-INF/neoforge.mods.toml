@@ -1,0 +1,12 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildsdefaults"
+version="1.0.0"
+displayName="WildLands Default Settings"
+description="Passes changed pack defaults on to players who never changed that setting."
+
+[[mixins]]
+config="wildsdefaults.mixins.json"
