@@ -1,7 +1,7 @@
 # WildLands Cobble-Create installer for Windows.
 # Installs Prism Launcher (portable, no admin needed) and the auto-updating
 # WildsCobbleCreate modpack instance, then opens Prism so you can sign in.
-# Safe to run again: it updates Prism and leaves your instance and settings alone.
+# Safe to run again: it updates Prism and the update step, and leaves your settings alone.
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'   # much faster downloads in Windows PowerShell
@@ -75,7 +75,34 @@ try {
     # 2. The modpack instance
     $instanceDir = Join-Path $PrismDir "instances\$InstanceId"
     if (Test-Path (Join-Path $instanceDir 'instance.cfg')) {
-        Step 'WildsCobbleCreate is already installed, leaving it as it is'
+        # Keep the player's instance and settings; only refresh the update step that runs
+        # before every launch, so older installs get the current one.
+        Step 'Updating how WildsCobbleCreate checks for new versions'
+        $packZip = Join-Path $Temp 'WildsCobbleCreate-Prism.zip'
+        Download $InstanceZip $packZip
+        $zip = [System.IO.Compression.ZipFile]::OpenRead($packZip)
+        try {
+            $reader = New-Object System.IO.StreamReader($zip.GetEntry('instance.cfg').Open())
+            $newCfg = $reader.ReadToEnd(); $reader.Dispose()
+            $line = ($newCfg -split "`r?`n") | Where-Object { $_ -like 'PreLaunchCommand=*' } | Select-Object -First 1
+            if (-not $line) { throw 'The modpack download is missing its update step.' }
+            $gameDir = Join-Path $instanceDir '.minecraft'
+            if (-not (Test-Path $gameDir)) { $gameDir = Join-Path $instanceDir 'minecraft' }
+            New-Item -ItemType Directory -Force -Path $gameDir | Out-Null
+            foreach ($name in 'wilds-update.jar', 'packwiz-installer-bootstrap.jar') {
+                [System.IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry(".minecraft/$name"), (Join-Path $gameDir $name), $true)
+            }
+        } finally { $zip.Dispose() }
+        $cfgPath = Join-Path $instanceDir 'instance.cfg'
+        $lines = @(Get-Content -Path $cfgPath -Encoding UTF8 | Where-Object { $_ -notlike 'PreLaunchCommand=*' -and $_ -notlike 'OverrideCommands=*' })
+        $out = @()
+        foreach ($l in $lines) {
+            $out += $l
+            if ($l.Trim() -eq '[General]') { $out += 'OverrideCommands=true'; $out += $line }
+        }
+        if ($out -notcontains $line) { $out = @('[General]', 'OverrideCommands=true', $line) + $out }
+        # no byte order mark: Prism would not read the first line
+        [System.IO.File]::WriteAllLines($cfgPath, [string[]]$out, (New-Object System.Text.UTF8Encoding($false)))
     } else {
         Step 'Downloading the WildsCobbleCreate modpack'
         $packZip = Join-Path $Temp 'WildsCobbleCreate-Prism.zip'

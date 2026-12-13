@@ -1,5 +1,9 @@
 
 
+## Updates are automatic
+
+With the installer or the Prism zip, every launch from Prism (shortcut or Play button) checks for a new pack version before the game starts. With no internet, the game starts with the mods already installed. Installs made before this change: run the installer once more. The .mrpack file does not update itself.
+
 ## Windows installer
 
 Download [WildLands-Installer.exe](https://github.com/131Gatsby/WildsCobbleCreate/releases/download/installer/WildLands-Installer.exe) and double-click it. No admin rights are needed.
