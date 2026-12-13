@@ -35,8 +35,11 @@ try {
     # 1. Prism Launcher (latest official portable build)
     Step 'Finding the latest Prism Launcher'
     $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/PrismLauncher/PrismLauncher/releases/latest' -UserAgent $UserAgent
+    # The MinGW build carries its own runtime, so it starts on a fresh Windows
+    # without the Visual C++ Redistributable (the MSVC build fails there with
+    # "MSVCP140.dll was not found" and installing that needs admin rights).
     if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { $pattern = 'PrismLauncher-Windows-MSVC-arm64-Portable-*.zip' }
-    else { $pattern = 'PrismLauncher-Windows-MSVC-Portable-*.zip' }
+    else { $pattern = 'PrismLauncher-Windows-MinGW-w64-Portable-*.zip' }
     $asset = $release.assets | Where-Object { $_.name -like $pattern } | Select-Object -First 1
     if (-not $asset) { throw 'Could not find a Windows download in the latest Prism release.' }
 
