@@ -11,6 +11,16 @@ hash = "77842f6d070d71abccbd954fe686cd1be948d05ca474b02a4acead7b666460a8"
 preserve = true
 
 [[files]]
+file = "config/aero_cam_sync-client.toml"
+hash = "43c766c084c6919984fbc5975c47e8565297781dd7f661503f59829cd3fc00fb"
+preserve = true
+
+[[files]]
+file = "config/aero_player_tilt-client.toml"
+hash = "e1d3833b58e208529418502b478b81c1c95602dc11a859222eea0ce532316c20"
+preserve = true
+
+[[files]]
 file = "config/aeroweather-client.toml"
 hash = "7bc2500737c6a018328a4935e1540a7a378f2f7d10f9464f0595bfcef96e8b85"
 preserve = true
@@ -83,6 +93,16 @@ metafile = true
 [[files]]
 file = "mods/advanced-loot-info.pw.toml"
 hash = "9ab44c6d74b87830a8cff9bf2c88e5cfcb403315d250e44a1db70c6581129224"
+metafile = true
+
+[[files]]
+file = "mods/aero-player-tilt.pw.toml"
+hash = "da6c2d3c0cde5da56984a6ff0dccbcc886bca4692cb4d66937aa517d407d704a"
+metafile = true
+
+[[files]]
+file = "mods/aero_cam_sync.pw.toml"
+hash = "d7282de7bcc9e010dd13a6b57764f9a57d5ca0de737863a55d24a25a904e9f8d"
 metafile = true
 
 [[files]]
@@ -281,8 +301,27 @@ hash = "c82ca2da884eb9658e342bf0cba3b91f8417bb6260bb5a8b131b360416078e90"
 metafile = true
 
 [[files]]
+file = "mods/cr_aero_structures-1.0.0.jar"
+hash = "1444fb3a14fca0b05dc04358a9d94bc9f6f3503534bbd45e9150f1f2ee050384"
+
+[[files]]
+file = "mods/create-aeronautics-climbable-rope.pw.toml"
+hash = "c73ce549af38d330204d65ee56ab8967a52985bb1a91bb1b53ed9abf37a61051"
+metafile = true
+
+[[files]]
 file = "mods/create-aeronautics-compact-controls.pw.toml"
 hash = "804feb15d665713e39ae2d56c4d120fd7fb2b4f547dfdb365d381b36d011643c"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics-throwable-rope-connector.pw.toml"
+hash = "1283aeb6a6a1c29a5918929e0865f02b21a05bd082977b48bfb8c2f599e1f62b"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics-transmission-linkage.pw.toml"
+hash = "0444cab2b465f9a1ed5fff83edfe5453efe75a0b1257492e10302465897b3a93"
 metafile = true
 
 [[files]]
@@ -353,6 +392,11 @@ metafile = true
 [[files]]
 file = "mods/create-radars.pw.toml"
 hash = "66b149321934a020ccb39db67c7ab73f1e58e6aa0583764488b7f047c30a4ece"
+metafile = true
+
+[[files]]
+file = "mods/create-tracks.pw.toml"
+hash = "c79dfdac7e2df5cc4026e6ead964d698b609a374701cd012a344a5735f40d4f5"
 metafile = true
 
 [[files]]
@@ -463,6 +507,16 @@ metafile = true
 [[files]]
 file = "mods/jei.pw.toml"
 hash = "5ef7c5732298033d11e5f28816fd6f831a7118255965f2929963ee17602c698f"
+metafile = true
+
+[[files]]
+file = "mods/just-zoom.pw.toml"
+hash = "4c64dc39ebe1d44d39b5876848695d3f8d4670be71019509bf74905309ac2791"
+metafile = true
+
+[[files]]
+file = "mods/konkrete.pw.toml"
+hash = "5707b722541648df013644f3b4d50083c77965d536f219df9fac5026f6103777"
 metafile = true
 
 [[files]]
@@ -701,6 +755,11 @@ hash = "aea8e2c75422e6ae6760f2bd916d413ec94b8c097ee727adaf017fc92a367b6a"
 metafile = true
 
 [[files]]
+file = "mods/vs-hose-connectors.pw.toml"
+hash = "52c86942f80b262807611743be5991c4dfe2df66041a6503a46266d9e7ed4b96"
+metafile = true
+
+[[files]]
 file = "mods/wakes-reforged.pw.toml"
 hash = "a2cc2b86afa3f9d2b3d974e50ab59c01bde2a8035d11d555c1ff1624cb082ac0"
 metafile = true
@@ -715,8 +774,8 @@ file = "mods/wildsclick-1.0.0.jar"
 hash = "454f13f94d02a03eaf8ec327e279dae4c6d833d5ddaf6b00f47a7cef175aab2e"
 
 [[files]]
-file = "mods/wildsdefaults-1.0.0.jar"
-hash = "240780d38fb5330c436e7ebbbac45454bb2fe37ecbc3a6fec458e12c0ab3922b"
+file = "mods/wildsdefaults-1.0.1.jar"
+hash = "d4c7603bd523060fb601e65a6e96b090cdb8aae04199f70355a7b80a9f46fff3"
 
 [[files]]
 file = "mods/wildsguide-1.0.1.jar"
@@ -749,7 +808,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "9773ca7a9f8bb9516054e838613baa72be077a0cf7fea1d90d04efe371873439"
+hash = "d1a17dddd99e047c8c6c1a46b99855b9266c800ba31248f49874f95e14bcfc1b"
 preserve = true
 
 [[files]]
@@ -773,6 +832,14 @@ hash = "c97da0968af7f6d6b929a0405dbeaab75f153c2980003c44639d582c0fd4c172"
 [[files]]
 file = "wildsdefaults/config/NoChatReports/NCR-Client.json"
 hash = "77842f6d070d71abccbd954fe686cd1be948d05ca474b02a4acead7b666460a8"
+
+[[files]]
+file = "wildsdefaults/config/aero_cam_sync-client.toml"
+hash = "43c766c084c6919984fbc5975c47e8565297781dd7f661503f59829cd3fc00fb"
+
+[[files]]
+file = "wildsdefaults/config/aero_player_tilt-client.toml"
+hash = "e1d3833b58e208529418502b478b81c1c95602dc11a859222eea0ce532316c20"
 
 [[files]]
 file = "wildsdefaults/config/aeroweather-client.toml"
@@ -820,4 +887,4 @@ hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
 
 [[files]]
 file = "wildsdefaults/options.txt"
-hash = "9773ca7a9f8bb9516054e838613baa72be077a0cf7fea1d90d04efe371873439"
+hash = "d1a17dddd99e047c8c6c1a46b99855b9266c800ba31248f49874f95e14bcfc1b"

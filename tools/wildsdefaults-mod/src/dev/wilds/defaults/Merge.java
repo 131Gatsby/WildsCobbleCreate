@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
@@ -34,6 +35,15 @@ public final class Merge {
             Path rel = shipped.relativize(next);
             Path previous = state.resolve(rel), current = game.resolve(rel);
             try {
+                // Players who never ran an earlier version of this mod: compare against the defaults of pack 1.16.0.
+                if (!Files.exists(previous) && Files.exists(current) && rel.toString().equals("options.txt")) {
+                    try (InputStream in = Merge.class.getResourceAsStream("/baseline/options.txt")) {
+                        if (in != null) {
+                            Files.createDirectories(previous.getParent());
+                            Files.copy(in, previous);
+                        }
+                    }
+                }
                 // No record yet (first run): remember today's defaults and change nothing.
                 if (Files.exists(previous) && Files.exists(current) && Files.mismatch(previous, next) >= 0) {
                     apply(previous, next, current, rel.toString().replace('\\', '/'));

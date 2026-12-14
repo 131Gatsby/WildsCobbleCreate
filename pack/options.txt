@@ -124,7 +124,7 @@ key_key.smoothCamera:key.keyboard.unknown
 key_key.fullscreen:key.keyboard.f11
 key_key.spectatorOutlines:key.keyboard.unknown
 key_key.swapOffhand:key.keyboard.f
-key_key.saveToolbarActivator:key.keyboard.c
+key_key.saveToolbarActivator:key.keyboard.unknown
 key_key.loadToolbarActivator:key.keyboard.x
 key_key.advancements:key.keyboard.l
 key_key.hotbar.1:key.keyboard.1
@@ -145,7 +145,7 @@ key_key.cobblemon.downshiftparty:key.keyboard.down
 key_key.cobblemon.upshiftparty:key.keyboard.up
 key_key.cobblemon.ridingfreelook:key.keyboard.left.alt
 key_accessories.key.open_accessories_screen:key.keyboard.h
-key_key.createbigcannons.pitch_mode:key.keyboard.c
+key_key.createbigcannons.pitch_mode:key.keyboard.apostrophe
 key_key.createbigcannons.fire_controlled_cannon:key.mouse.left
 key_key.incapacitated.giveup:key.keyboard.delete:CONTROL
 key_key.jei.toggleOverlay:key.keyboard.o:CONTROL
@@ -284,13 +284,13 @@ key_key.jade.narrate:key.keyboard.keypad.5
 key_key.jade.show_details:key.keyboard.left.shift
 key_key.sable_player_ragdoll.ragdoll:key.keyboard.h
 key_key.parcool.fast_move:key.keyboard.left.control
-key_key.parcool.crawl:key.keyboard.c
+key_key.parcool.crawl:key.keyboard.caps.lock
 key_key.parcool.hang:key.mouse.right
 key_key.parcool.slide_down:key.mouse.right
 key_key.parcool.dodge:key.keyboard.r
 key_key.parcool.breakfall:key.keyboard.r
 key_key.parcool.horizontal_wall_run:key.keyboard.r
-key_key.parcool.hide_in_block:key.keyboard.c
+key_key.parcool.hide_in_block:key.keyboard.semicolon
 key_key.parcool.open_setting_skilltree:key.keyboard.p:ALT
 key_key.parcool.enable:key.keyboard.p:CONTROL
 key_create_radar.key.binocular.use:key.keyboard.v
@@ -315,3 +315,9 @@ modelPart_right_sleeve:true
 modelPart_left_pants_leg:true
 modelPart_right_pants_leg:true
 modelPart_hat:true
+key_justzoom.keybinds.keybind.zoom:key.keyboard.c
+key_justzoom.keybinds.keybind.zoom_in:key.mouse.9
+key_justzoom.keybinds.keybind.zoom_out:key.mouse.10
+key_justzoom.keybinds.keybind.open_options:key.keyboard.unknown
+key_key.aero_cam_sync.toggle:key.keyboard.unknown
+key_key.aero_player_tilt.toggle:key.keyboard.unknown
