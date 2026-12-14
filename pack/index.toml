@@ -774,8 +774,8 @@ file = "mods/wildsclick-1.0.0.jar"
 hash = "454f13f94d02a03eaf8ec327e279dae4c6d833d5ddaf6b00f47a7cef175aab2e"
 
 [[files]]
-file = "mods/wildsdefaults-1.0.1.jar"
-hash = "d4c7603bd523060fb601e65a6e96b090cdb8aae04199f70355a7b80a9f46fff3"
+file = "mods/wildsdefaults-1.0.2.jar"
+hash = "5fb84bf7e43a0d88e96b560c5c80f337659b6ce5f42ecc53627b4df57aaaa782"
 
 [[files]]
 file = "mods/wildsguide-1.0.1.jar"
@@ -808,7 +808,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "d1a17dddd99e047c8c6c1a46b99855b9266c800ba31248f49874f95e14bcfc1b"
+hash = "973412c43ea952e53f89c6235fe1f2d9f31d937976a27c5522b79fc5f75a1131"
 preserve = true
 
 [[files]]
@@ -887,4 +887,4 @@ hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
 
 [[files]]
 file = "wildsdefaults/options.txt"
-hash = "d1a17dddd99e047c8c6c1a46b99855b9266c800ba31248f49874f95e14bcfc1b"
+hash = "973412c43ea952e53f89c6235fe1f2d9f31d937976a27c5522b79fc5f75a1131"

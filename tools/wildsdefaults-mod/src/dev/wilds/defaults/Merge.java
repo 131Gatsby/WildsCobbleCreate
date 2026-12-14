@@ -60,7 +60,7 @@ public final class Merge {
     private static void apply(Path previous, Path next, Path current, String name) throws IOException {
         String p = Files.readString(previous), n = Files.readString(next), c = Files.readString(current);
         String result;
-        if (name.equals("options.txt")) result = lines(p, n, c, ':', true, name);
+        if (name.equals("options.txt")) result = lines(withModDefaults(p), n, c, ':', true, name);
         else if (name.endsWith(".toml") || name.endsWith(".properties") || name.endsWith(".cfg")) result = lines(p, n, c, '=', false, name);
         else if (name.endsWith(".json")) result = json(p, n, c, name);
         else if (normal(c).equals(normal(p))) result = n; // unknown format: all or nothing
@@ -70,6 +70,18 @@ public final class Merge {
             Files.writeString(tmp, result, StandardCharsets.UTF_8);
             Files.move(tmp, current, StandardCopyOption.REPLACE_EXISTING);
             System.out.println("[wildsdefaults] Updated " + name);
+        }
+    }
+
+    /** Settings shipped for the first time: an untouched mod default also counts as not changed by the player. */
+    private static String withModDefaults(String previous) throws IOException {
+        try (InputStream in = Merge.class.getResourceAsStream("/baseline/mod-defaults.txt")) {
+            if (in == null) return previous;
+            StringBuilder out = new StringBuilder(previous.stripTrailing()).append('\n');
+            for (String line : new String(in.readAllBytes(), StandardCharsets.UTF_8).split("\n")) {
+                if (!previous.contains(line.substring(0, line.indexOf(':') + 1))) out.append(line).append('\n');
+            }
+            return out.toString();
         }
     }
 
