@@ -31,6 +31,10 @@ hash = "3e2861ace4bc4b1e9823881b7892719707c3ee1a7b9df3eeacad031e3cd08d80"
 preserve = true
 
 [[files]]
+file = "config/fml.toml"
+hash = "7e79c658ce584a820859031f4b2c728bc81253f529d6fb2829a71c26fd23199d"
+
+[[files]]
 file = "config/incapacitated-client.toml"
 hash = "4ebc508e9fb04e025c6ee4701ba4e573a00234fb964c892fb3119b5872a50f88"
 preserve = true
@@ -770,8 +774,8 @@ hash = "13cf7527bae1c7fee5228544367577fb7fc56cb85d2e02dd0d2afc30857e91f7"
 metafile = true
 
 [[files]]
-file = "mods/wildsclick-1.0.0.jar"
-hash = "454f13f94d02a03eaf8ec327e279dae4c6d833d5ddaf6b00f47a7cef175aab2e"
+file = "mods/wildsclick-1.0.1.jar"
+hash = "efd04b43f537231ef8baa9b1e94ded3f0c84d8fabc14b225ff3b713d0a333a00"
 
 [[files]]
 file = "mods/wildsdefaults-1.0.2.jar"
