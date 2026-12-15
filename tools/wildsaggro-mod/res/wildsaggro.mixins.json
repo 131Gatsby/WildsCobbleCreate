@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.wilds.aggro.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["NearestGoalMixin", "WildProactiveSensorMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

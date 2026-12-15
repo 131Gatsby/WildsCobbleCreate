@@ -774,6 +774,10 @@ hash = "13cf7527bae1c7fee5228544367577fb7fc56cb85d2e02dd0d2afc30857e91f7"
 metafile = true
 
 [[files]]
+file = "mods/wildsaggro-1.0.0.jar"
+hash = "e04ede1e232e3b1be079ca397dc4b4a9b57acc6fda67f925288bf5e93ff939b9"
+
+[[files]]
 file = "mods/wildscannon-1.0.0.jar"
 hash = "4f49057b82edecb5ebb7b89cb120704be08b826c3515ebe78f24b3e578b95d75"
 

@@ -8,6 +8,10 @@ With the installer or the Prism zip, every launch from Prism (shortcut or Play b
 
 A changed default (keybind or setting) reaches every player who had not changed that setting. Edit `pack/options.txt` or a file under `pack/config/`, run `python3 tools/defaults.py`, then commit and push. The mod that does this is in `tools/wildsdefaults-mod/`.
 
+## Wild Pokemon aggression
+
+A wild Pokemon may attack a player unprovoked only if its level is at least `minimumAggressiveLevel` (default 15) and more than `levelMargin` (default 5) above the average level of that player's party. An empty party counts as an average of 0, so only the level 15 floor and the margin decide. Provoked fights (hitting it, a failed capture) are unchanged. Settings are in `config/wildsaggro.json` (created on first use, re-read within seconds of a change): `levelMargin`, `minimumAggressiveLevel`, `exemptAlphas` (default false; true lets alphas ignore the rule) and `logDecisions` (default false; logs every check). The mod is in `tools/wildsaggro-mod/` and has to be in the server's `mods/` folder too; players get it with the pack.
+
 ## Linux and Mac
 
 In Prism Launcher choose Add Instance, then Import, and paste:

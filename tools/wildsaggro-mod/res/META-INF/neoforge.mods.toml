@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildsaggro"
+version="1.0.0"
+displayName="WildLands Wild Aggression"
+description="Wild Pokemon attack a player unprovoked only when they are well above the level of that player's party."
+
+[[mixins]]
+config="wildsaggro.mixins.json"
+
+[[dependencies.wildsaggro]]
+modId="fightorflight"
+type="required"
+versionRange="[0.11.4,0.12)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.wildsaggro]]
+modId="cobblemon"
+type="required"
+versionRange="[1.8,)"
+ordering="AFTER"
+side="BOTH"
