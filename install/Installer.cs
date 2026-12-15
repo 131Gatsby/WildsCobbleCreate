@@ -17,9 +17,12 @@ static class Installer
         Console.WriteLine("Installing Prism Launcher and the WildLands Cobble-Create modpack...");
 
         int code = 1;
+        string script = null;
         try
         {
-            string script = Path.Combine(Path.GetTempPath(), "Install-WildsCobbleCreate.ps1");
+            // A fresh name every run: a fixed name in Temp stays locked while another
+            // installer window (or a virus scanner) still has the file open.
+            script = Path.Combine(Path.GetTempPath(), "Install-WildsCobbleCreate-" + Guid.NewGuid().ToString("N") + ".ps1");
             using (Stream source = Assembly.GetExecutingAssembly().GetManifestResourceStream("install.ps1"))
             using (FileStream target = File.Create(script))
                 source.CopyTo(target);
@@ -39,6 +42,10 @@ static class Installer
         catch (Exception error)
         {
             Console.WriteLine(error.Message);
+        }
+        finally
+        {
+            try { if (script != null) File.Delete(script); } catch { }
         }
 
         if (code != 0)
