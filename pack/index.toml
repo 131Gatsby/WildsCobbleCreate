@@ -778,6 +778,10 @@ file = "mods/wildsaggro-1.0.0.jar"
 hash = "e04ede1e232e3b1be079ca397dc4b4a9b57acc6fda67f925288bf5e93ff939b9"
 
 [[files]]
+file = "mods/wildsbedrevive-1.0.0.jar"
+hash = "d6c64a0ee20501c195425a3f9dc976a3e52989071b10819f940d0bf3b4ba39c8"
+
+[[files]]
 file = "mods/wildscannon-1.0.0.jar"
 hash = "4f49057b82edecb5ebb7b89cb120704be08b826c3515ebe78f24b3e578b95d75"
 

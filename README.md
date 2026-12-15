@@ -12,6 +12,10 @@ A changed default (keybind or setting) reaches every player who had not changed 
 
 A wild Pokemon may attack a player unprovoked only if its level is at least `minimumAggressiveLevel` (default 15) and more than `levelMargin` (default 5) above the average level of that player's party. An empty party counts as an average of 0, so only the level 15 floor and the margin decide. Provoked fights (hitting it, a failed capture) are unchanged. Settings are in `config/wildsaggro.json` (created on first use, re-read within seconds of a change): `levelMargin`, `minimumAggressiveLevel`, `exemptAlphas` (default false; true lets alphas ignore the rule) and `logDecisions` (default false; logs every check). The mod is in `tools/wildsaggro-mod/` and has to be in the server's `mods/` folder too; players get it with the pack.
 
+## Bed self-revive
+
+A downed player (Incapacitated mod) can right-click any bed to get back up, once every `cooldownSeconds` (default 600, set in `config/wildsbedrevive.json`, re-read within seconds). The mod is in `tools/wildsbedrevive-mod/` and has to be in the server's `mods/` folder too; players get it with the pack.
+
 ## Linux and Mac
 
 In Prism Launcher choose Add Instance, then Import, and paste:
