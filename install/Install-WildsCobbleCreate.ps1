@@ -28,8 +28,8 @@ try {
     }
 
     New-Item -ItemType Directory -Force -Path $Root | Out-Null
-    $Temp = Join-Path $Root 'download'
-    if (Test-Path $Temp) { Remove-Item -Recurse -Force $Temp }
+    # One folder per run, so two installers running at once do not fight over files.
+    $Temp = Join-Path $Root ('download-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Force -Path $Temp | Out-Null
 
     # 1. Prism Launcher (latest official portable build)
