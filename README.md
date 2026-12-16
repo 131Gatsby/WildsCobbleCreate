@@ -16,6 +16,10 @@ A wild Pokemon may attack a player unprovoked only if its level is at least `min
 
 A downed player (Incapacitated mod) can right-click any bed to get back up, once every `cooldownSeconds` (default 600, set in `config/wildsbedrevive.json`, re-read within seconds). The mod is in `tools/wildsbedrevive-mod/` and has to be in the server's `mods/` folder too; players get it with the pack.
 
+## Owner names
+
+The server runs in offline mode, so Mojang cannot look player names up and tooltips on tamed animals said `Owner: ???`. The client mod in `tools/wildsnames-mod/` remembers the names of players it sees in the player list.
+
 ## Linux and Mac
 
 In Prism Launcher choose Add Instance, then Import, and paste:

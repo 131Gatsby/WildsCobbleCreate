@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildsnames"
+version="1.0.0"
+displayName="WildLands Owner Names"
+description="Shows the owner's name instead of ??? on tamed animals and Pokemon."
+displayTest="IGNORE_ALL_VERSION"

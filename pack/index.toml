@@ -794,8 +794,12 @@ file = "mods/wildsdefaults-1.0.2.jar"
 hash = "5fb84bf7e43a0d88e96b560c5c80f337659b6ce5f42ecc53627b4df57aaaa782"
 
 [[files]]
-file = "mods/wildsguide-1.0.2.jar"
-hash = "0e9f3252289a27d49b1ae293bd8a4d316defc02a691409d9bf09c4add37c7020"
+file = "mods/wildsguide-1.1.0.jar"
+hash = "24d7fa6a6f42bec12313234d7950f6eac6707965e61609c2a6fd7360cfc5f284"
+
+[[files]]
+file = "mods/wildsnames-1.0.0.jar"
+hash = "7fa3205795608cb2d6107baf8b1ecc491e9301acdf95faa08e057d90fb65d4c4"
 
 [[files]]
 file = "mods/xaeros-minimap.pw.toml"
