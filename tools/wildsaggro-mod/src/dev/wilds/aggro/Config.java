@@ -25,6 +25,11 @@ public final class Config {
     /** When true, alpha Pokemon ignore the level rule (they use Fight or Flight's own rules). */
     public boolean exemptAlphas = false;
 
+    /** Players in a Cobblemon battle cannot be targeted by mobs or wild Pokemon, and mobs already after them stop. */
+    public boolean protectBattlingPlayers = true;
+    /** Mobs (and their arrows, explosions, ...) cannot hurt a player while that player is in a Cobblemon battle. */
+    public boolean protectFromMobDamage = true;
+
     private static volatile Config current = new Config();
     private static volatile long checkedAt;
     private static long loadedModified = Long.MIN_VALUE;
