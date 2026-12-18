@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildssoultorch"
+version="1.0.0"
+displayName="WildLands Soul Torch Ward"
+description="Soul torches (and other soul light sources) stop wild Pokemon from spawning around them, the way torches stop monsters."
+
+[[dependencies.wildssoultorch]]
+modId="cobblemon"
+type="required"
+versionRange="[1.8,)"
+ordering="AFTER"
+side="BOTH"
