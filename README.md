@@ -28,6 +28,10 @@ A downed player (Incapacitated mod) can right-click any bed to get back up, once
 
 The server runs in offline mode, so Mojang cannot look player names up and tooltips on tamed animals said `Owner: ???`. The client mod in `tools/wildsnames-mod/` remembers the names of players it sees in the player list.
 
+## Veinminer
+
+Veinminer 2.14.1 (NeoForge) lets a player mine a whole ore vein with a pickaxe by breaking one block, and Veinminer Enchantment adds a Veinmine enchantment (found in the enchanting table, loot and villager trades) so tools can carry it. KotlinLangForge is the Kotlin library they need. The server has the same three jars and `config/Veinminer/`. The optional Veinminer hotkey client add-on is not part of the pack.
+
 ## Linux and Mac
 
 In Prism Launcher choose Add Instance, then Import, and paste:

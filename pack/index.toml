@@ -544,6 +544,11 @@ hash = "459ad35820154fa0af965f92f9e7f7198028e46c5484ca899bdbd267d2e4eef5"
 metafile = true
 
 [[files]]
+file = "mods/kotlinlangforge.pw.toml"
+hash = "3cddf2b69c7e1c1eaa5b4d46c791cb994a43a42eea46a0805c84aa47bbcf4e55"
+metafile = true
+
+[[files]]
 file = "mods/lambdynamiclights.pw.toml"
 hash = "c7d45f1a6d26b76545e535c639b9b20981715c0a0a6275063353c9d25e12ef9f"
 metafile = true
@@ -766,6 +771,16 @@ metafile = true
 [[files]]
 file = "mods/veil-bonk.pw.toml"
 hash = "f1ea5985cf58631199ce3523ebc74337050ffa80a6d52feb11db41efe99e3cbd"
+metafile = true
+
+[[files]]
+file = "mods/veinminer-enchant.pw.toml"
+hash = "61c5162d1de931c2d0781ee55e86cbdf9f338bfec7ca50b9308c79873ddbccbb"
+metafile = true
+
+[[files]]
+file = "mods/veinminer.pw.toml"
+hash = "d8004b58b8bee4833db309c7b79d12fcd0541238f3ace9b9df74fc958ac7d286"
 metafile = true
 
 [[files]]
