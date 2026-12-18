@@ -847,7 +847,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "973412c43ea952e53f89c6235fe1f2d9f31d937976a27c5522b79fc5f75a1131"
+hash = "0ed1c54bf9cf6acc16cece8cef1933ca2430518aeeced51bd9e55fcd8c667ea4"
 preserve = true
 
 [[files]]
@@ -930,4 +930,4 @@ hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
 
 [[files]]
 file = "wildsdefaults/options.txt"
-hash = "973412c43ea952e53f89c6235fe1f2d9f31d937976a27c5522b79fc5f75a1131"
+hash = "0ed1c54bf9cf6acc16cece8cef1933ca2430518aeeced51bd9e55fcd8c667ea4"
