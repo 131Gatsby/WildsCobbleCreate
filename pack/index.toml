@@ -12,12 +12,12 @@ preserve = true
 
 [[files]]
 file = "config/aero_cam_sync-client.toml"
-hash = "67bcf7c65b296a1470dfd498a4ae436b86c0495d8df859bd8566ddaadeb3f11a"
+hash = "43c766c084c6919984fbc5975c47e8565297781dd7f661503f59829cd3fc00fb"
 preserve = true
 
 [[files]]
 file = "config/aero_player_tilt-client.toml"
-hash = "5826e4c5eb79c6bb638e049d35dded8754cb1fd39bf898124da0a99e23ad2bde"
+hash = "29a6c2edd2b77754f6c9347886e00122d36e413cacdef618843a8dcbc8c757bd"
 preserve = true
 
 [[files]]
@@ -879,11 +879,11 @@ hash = "77842f6d070d71abccbd954fe686cd1be948d05ca474b02a4acead7b666460a8"
 
 [[files]]
 file = "wildsdefaults/config/aero_cam_sync-client.toml"
-hash = "67bcf7c65b296a1470dfd498a4ae436b86c0495d8df859bd8566ddaadeb3f11a"
+hash = "43c766c084c6919984fbc5975c47e8565297781dd7f661503f59829cd3fc00fb"
 
 [[files]]
 file = "wildsdefaults/config/aero_player_tilt-client.toml"
-hash = "5826e4c5eb79c6bb638e049d35dded8754cb1fd39bf898124da0a99e23ad2bde"
+hash = "29a6c2edd2b77754f6c9347886e00122d36e413cacdef618843a8dcbc8c757bd"
 
 [[files]]
 file = "wildsdefaults/config/aeroweather-client.toml"

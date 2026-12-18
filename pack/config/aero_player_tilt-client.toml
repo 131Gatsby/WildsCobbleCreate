@@ -12,7 +12,7 @@ configSchemaVersion = 7
 	playerTilt = true
 	#Rotate Camera. Tilts the camera with the body. Off keeps the camera
 	#aligned with the world.
-	rotateCamera = true
+	rotateCamera = false
 	#Max Tilt Threshold. The steepest floor you can still stand on.
 	#
 	#Past 37° you slide off. Turn on "Sticky tilt" below.
@@ -111,11 +111,11 @@ configSchemaVersion = 7
 	# Range: 0.0 ~ 1.0E8
 	gateMassMin = 10.0
 	#Block Count. Tilt only on sub-levels with at least this many blocks.
-	gateBlocksEnabled = true
+	gateBlocksEnabled = false
 	#Block Count. Tilt only on sub-levels with at least this many blocks.
 	# Default: 10
 	# Range: 0 ~ 100000000
-	gateBlocksMin = 6
+	gateBlocksMin = 10
 	#Length (X). Tilt only on sub-levels at least this long.
 	gateLengthEnabled = false
 	#Length (X). Tilt only on sub-levels at least this long.
