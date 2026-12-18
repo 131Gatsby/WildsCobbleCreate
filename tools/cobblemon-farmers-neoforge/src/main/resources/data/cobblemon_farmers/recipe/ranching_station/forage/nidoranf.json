@@ -1,0 +1,19 @@
+{
+  "type": "cobblemon_farmers:ranching_station/forage",
+  "pokemon": "nidoranf",
+  "forages": [
+    {
+      "item": "cobblemon:poison_gem",
+      "count": 1,
+      "chance": 0.46,
+      "has_quality": true,
+      "min_hearts": 6
+    },
+    {
+      "item": "cobblemon:lum_berry",
+      "count": 1,
+      "chance": 0.1,
+      "min_hearts": 7
+    }
+  ]
+}

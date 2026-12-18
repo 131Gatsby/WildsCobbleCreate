@@ -1,0 +1,27 @@
+{
+  "type": "cobblemon_farmers:craft_station",
+  "elemental_type": "steel",
+  "crafting_time": 2000,
+  "speed_stat": "SPECIAL_ATTACK",
+  "mult_stat": "ATTACK",
+  "ingredient": {
+    "tag": "c:raw_materials/zinc"
+  },
+  "result": {
+    "item": "create:crushed_raw_zinc",
+    "count": 2
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "zinc"
+      }
+    }
+  ]
+}

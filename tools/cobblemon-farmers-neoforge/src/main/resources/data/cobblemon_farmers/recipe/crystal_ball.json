@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "wdw",
+    "bbb",
+    "bBb"
+  ],
+  "key": {
+    "b": {
+      "tag": "c:stones"
+    },
+    "B": {
+      "item": "cobblemon:ultra_ball"
+    },
+    "d": {
+      "item": "minecraft:diamond_block"
+    },
+    "w": {
+      "item": "minecraft:purple_carpet"
+    }
+  },
+  "result": {
+    "id": "cobblemon_farmers:crystal_ball"
+  }
+}

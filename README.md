@@ -35,3 +35,7 @@ The program is not code-signed, so Windows may warn you. If Edge holds the downl
 The older [Install-WildsCobbleCreate.bat](https://raw.githubusercontent.com/131Gatsby/WildsCobbleCreate/main/install/Install-WildsCobbleCreate.bat) (right-click, "Save link as") does the same thing. To rebuild the .exe after changing the installer script, run `install\build-exe.bat` on Windows.
 
 If Windows refuses to run it, install [Prism Launcher](https://prismlauncher.org/download/) yourself, choose Add Instance, then Import, and paste `https://github.com/131Gatsby/WildsCobbleCreate/raw/main/WildsCobbleCreate-Prism.zip`.
+
+## Cobblemon Farmers
+
+Workstations that put Pokemon to work (craft station, gardening station, mystery mine, ranching station, crystal ball, energy pylon). This is a NeoForge 1.21.1 port of the Forge 1.20.1 mod by Chakyl (MIT, see `tools/cobblemon-farmers-neoforge/LICENSE`). The jar is attached to the GitHub release `cobblemon-farmers-2.5.0-nf1`, the pack downloads it from there, and it has to be in the server's `mods/` folder too. Differences from the original are in `tools/cobblemon-farmers-neoforge/README.md`.

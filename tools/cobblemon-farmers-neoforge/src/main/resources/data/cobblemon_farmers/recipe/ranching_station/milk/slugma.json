@@ -1,0 +1,11 @@
+{
+  "type": "cobblemon_farmers:ranching_station/milk",
+  "pokemon": "slugma",
+  "consume_bucket": true,
+  "milk": {
+    "sm": {
+      "item": "minecraft:lava_bucket",
+      "count": 1
+    }
+  }
+}

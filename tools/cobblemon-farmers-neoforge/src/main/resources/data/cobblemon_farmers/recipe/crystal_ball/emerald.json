@@ -1,0 +1,13 @@
+{
+  "type": "cobblemon_farmers:crystal_ball",
+  "affected_types": [
+    "dark",
+    "dragon",
+    "fighting"
+  ],
+  "consume_chance": 1,
+  "bonus_chance": 0.12,
+  "ingredient": {
+    "item": "minecraft:emerald"
+  }
+}

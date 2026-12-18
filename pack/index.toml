@@ -220,6 +220,11 @@ hash = "337a272116a762346b0a0076c0a1a96ddfb22c02fc7b91506c3441cb1867b265"
 metafile = true
 
 [[files]]
+file = "mods/cobblemon-farmers.pw.toml"
+hash = "d2ae14946ee47131bab320026d9fc81b0ab5a134794e27144f693fec7df45973"
+metafile = true
+
+[[files]]
 file = "mods/cobblemon-fight-or-flight-reborn.pw.toml"
 hash = "6630bf4cf4b30783d109260e329e7245b79cafe336955cff20ae0a9304819fab"
 metafile = true

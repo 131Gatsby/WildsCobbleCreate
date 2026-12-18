@@ -1,0 +1,11 @@
+{
+  "type": "cobblemon_farmers:crystal_ball",
+  "affected_types": [
+    "flying"
+  ],
+  "consume_chance": 0.5,
+  "bonus_chance": 0.25,
+  "ingredient": {
+    "item": "cobblemon:flying_gem"
+  }
+}

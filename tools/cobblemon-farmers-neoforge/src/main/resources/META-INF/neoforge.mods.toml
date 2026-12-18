@@ -1,0 +1,36 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "cobblemon_farmers"
+version = "2.5.0-nf1"
+displayName = "Cobblemon Farmers (NeoForge 1.21.1 port)"
+logoFile = "logo.png"
+authors = "Chakyl (original mod), NeoForge 1.21.1 port by the WildLands server"
+credits = "Original Forge 1.20.1 mod by Chakyl, MIT licensed: https://github.com/Chakyl/cobblemon-farmers"
+description = '''
+Put those mons to work! A Cobblemon addon adding different type of workstations for farming integration.
+Port of Cobblemon Farmers 2.5 (Forge 1.20.1) to NeoForge 1.21.1. Not an official release.
+'''
+
+[[dependencies.cobblemon_farmers]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.cobblemon_farmers]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.cobblemon_farmers]]
+modId = "cobblemon"
+type = "required"
+versionRange = "[1.7,)"
+ordering = "AFTER"
+side = "BOTH"

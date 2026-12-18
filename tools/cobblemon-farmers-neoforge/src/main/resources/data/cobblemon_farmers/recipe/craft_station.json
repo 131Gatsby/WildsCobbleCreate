@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ppp",
+    "bBb",
+    "bib"
+  ],
+  "key": {
+    "p": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "cobblemon:poke_ball"
+    },
+    "b": {
+      "item": "minecraft:bricks"
+    },
+    "i": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "cobblemon_farmers:craft_station"
+  }
+}

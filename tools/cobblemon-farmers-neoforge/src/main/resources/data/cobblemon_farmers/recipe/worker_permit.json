@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "dsd",
+    "sms",
+    "dsd"
+  ],
+  "key": {
+    "m": {
+      "item": "cobblemon:master_ball"
+    },
+    "d": {
+      "item": "minecraft:diamond_block"
+    },
+    "s": {
+      "item": "cobblemon:relic_coin_sack"
+    }
+  },
+  "result": {
+    "id": "cobblemon_farmers:worker_permit"
+  }
+}

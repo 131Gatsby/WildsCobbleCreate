@@ -1,0 +1,48 @@
+{
+  "type": "cobblemon_farmers:mystery_mine",
+  "elemental_type": "ghost",
+  "crafting_time": 750,
+  "speed_stat": "SPECIAL_ATTACK",
+  "mult_stat": "SPECIAL_DEFENCE",
+  "consume_chance": 0.25,
+  "ingredient": {
+    "tag": "cobblemon_farmers:legendary_berries"
+  },
+  "results": [
+    {
+      "item": "minecraft:rotten_flesh",
+      "count": 1,
+      "weight": 64
+    },
+    {
+      "item": "minecraft:bone",
+      "count": 1,
+      "weight": 48
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "count": 1,
+      "weight": 24
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 1,
+      "weight": 12
+    },
+    {
+      "item": "minecraft:phantom_membrane",
+      "count": 1,
+      "weight": 4
+    },
+    {
+      "item": "minecraft:shulker_shell",
+      "count": 1,
+      "weight": 4
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 1,
+      "weight": 4
+    }
+  ]
+}

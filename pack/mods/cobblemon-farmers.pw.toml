@@ -1,0 +1,8 @@
+name = "Cobblemon Farmers (NeoForge port)"
+filename = "cobblemon_farmers-2.5.0-nf1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/131Gatsby/WildsCobbleCreate/releases/download/cobblemon-farmers-2.5.0-nf1/cobblemon_farmers-2.5.0-nf1.jar"
+hash-format = "sha256"
+hash = "0799c95f6841faa849f8d6946e283c75158d8ccc523a8779a15b3f989e04b5dd"
