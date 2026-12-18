@@ -39,3 +39,7 @@ If Windows refuses to run it, install [Prism Launcher](https://prismlauncher.org
 ## Cobblemon Farmers
 
 Workstations that put Pokemon to work (craft station, gardening station, mystery mine, ranching station, crystal ball, energy pylon). This is a NeoForge 1.21.1 port of the Forge 1.20.1 mod by Chakyl (MIT, see `tools/cobblemon-farmers-neoforge/LICENSE`). The jar is attached to the GitHub release `cobblemon-farmers-2.5.0-nf1`, the pack downloads it from there, and it has to be in the server's `mods/` folder too. Differences from the original are in `tools/cobblemon-farmers-neoforge/README.md`.
+
+## Grave fixes
+
+GraveStone only remembered dropped items, so a backpack (or anything in an accessory slot) came back as a loose item, and the grave head asked Mojang for the skin by name, which fails on an offline-mode server. `wildsgraves` (source in `tools/wildsgraves-mod/`, jar on the GitHub release `wildsgraves-1.0.0`) records the accessory slots and the SkinsRestorer skin with each death, puts accessories back in their slots when the grave is collected, and draws the grave head with that skin. It has to be in the server's `mods/` folder too. Graves made before it was installed behave as before.

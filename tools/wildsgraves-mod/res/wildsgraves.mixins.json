@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.wilds.graves.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["DeathMixin", "GraveBlockMixin", "PlayerSkinsMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

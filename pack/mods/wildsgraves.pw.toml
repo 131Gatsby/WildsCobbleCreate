@@ -1,0 +1,8 @@
+name = "WildLands Grave Fixes"
+filename = "wildsgraves-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/131Gatsby/WildsCobbleCreate/releases/download/wildsgraves-1.0.0/wildsgraves-1.0.0.jar"
+hash-format = "sha256"
+hash = "bae2a83dc3ae1b2d7d1d456dddb035eca47af8c4c0672183a9e9fe4710e7402e"

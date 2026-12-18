@@ -799,6 +799,11 @@ file = "mods/wildsdefaults-1.0.2.jar"
 hash = "5fb84bf7e43a0d88e96b560c5c80f337659b6ce5f42ecc53627b4df57aaaa782"
 
 [[files]]
+file = "mods/wildsgraves.pw.toml"
+hash = "2279da8b0ca769d7f00f294a49800e47325555b19536d760c6cf6af5a10629a9"
+metafile = true
+
+[[files]]
 file = "mods/wildsguide-1.1.0.jar"
 hash = "24d7fa6a6f42bec12313234d7950f6eac6707965e61609c2a6fd7360cfc5f284"
 

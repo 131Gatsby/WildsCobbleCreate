@@ -1,0 +1,12 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildsgraves"
+version="1.0.0"
+displayName="WildLands Grave Fixes"
+description="Graves put accessory-slot items (backpack etc.) back into their slots, and show the dead player's SkinsRestorer skin on the grave head."
+
+[[mixins]]
+config="wildsgraves.mixins.json"
