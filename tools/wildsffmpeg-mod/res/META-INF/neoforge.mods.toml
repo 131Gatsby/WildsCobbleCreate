@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildsffmpeg"
+version="1.0.0"
+displayName="WildLands FFmpeg Setup"
+description="Answers Vista's FFmpeg welcome prompt with 'Install defaults' automatically, so players are never asked."
+displayTest="IGNORE_ALL_VERSION"

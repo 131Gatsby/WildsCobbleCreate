@@ -43,3 +43,7 @@ Workstations that put Pokemon to work (craft station, gardening station, mystery
 ## Grave fixes
 
 GraveStone only remembered dropped items, so a backpack (or anything in an accessory slot) came back as a loose item, and the grave head asked Mojang for the skin by name, which fails on an offline-mode server. `wildsgraves` (source in `tools/wildsgraves-mod/`, jar on the GitHub release `wildsgraves-1.0.0`) records the accessory slots and the SkinsRestorer skin with each death, puts accessories back in their slots when the grave is collected, and draws the grave head with that skin. It has to be in the server's `mods/` folder too. Graves made before it was installed behave as before.
+
+## FFmpeg for Vista
+
+Vista asks each player on the first menu screen whether to download FFmpeg (only its Wave Gate needs it, and the pack does not use that). `wildsffmpeg` (source in `tools/wildsffmpeg-mod/`, client-side) does what the "Install defaults" button does at startup, so nobody is asked: it downloads FFmpeg once into `vista_ffmpeg_bin/` in the instance, unless FFmpeg is already there or on the PATH. A player who picks "Don't install" in Vista's config (`ffmpeg_enabled = false`) is left alone.
