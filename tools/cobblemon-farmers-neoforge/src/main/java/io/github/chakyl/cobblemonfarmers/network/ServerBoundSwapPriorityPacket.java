@@ -16,6 +16,17 @@ public class ServerBoundSwapPriorityPacket implements CustomPacketPayload {
     public ServerBoundSwapPriorityPacket() {
     }
 
+    // StreamCodec.unit() encode requires value equality with its single instance
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof ServerBoundSwapPriorityPacket;
+    }
+
+    @Override
+    public int hashCode() {
+        return 1;
+    }
+
     @Override
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
