@@ -31,6 +31,11 @@ hash = "3e2861ace4bc4b1e9823881b7892719707c3ee1a7b9df3eeacad031e3cd08d80"
 preserve = true
 
 [[files]]
+file = "config/entityculling.json"
+hash = "f6b4719950a6bb25c736a200715c9623fe703804c0014f9678155b473f17e3bb"
+preserve = true
+
+[[files]]
 file = "config/fml.toml"
 hash = "7e79c658ce584a820859031f4b2c728bc81253f529d6fb2829a71c26fd23199d"
 
@@ -795,8 +800,8 @@ file = "mods/wildsclick-1.0.1.jar"
 hash = "efd04b43f537231ef8baa9b1e94ded3f0c84d8fabc14b225ff3b713d0a333a00"
 
 [[files]]
-file = "mods/wildsdefaults-1.0.2.jar"
-hash = "5fb84bf7e43a0d88e96b560c5c80f337659b6ce5f42ecc53627b4df57aaaa782"
+file = "mods/wildsdefaults-1.0.3.jar"
+hash = "f032b486a4d208c72eb2743b023ded4012d5f66f29784ffdfa2c0926936e069b"
 
 [[files]]
 file = "mods/wildsffmpeg-1.0.0.jar"
@@ -882,6 +887,10 @@ hash = "7bc2500737c6a018328a4935e1540a7a378f2f7d10f9464f0595bfcef96e8b85"
 [[files]]
 file = "wildsdefaults/config/create_submarine-client.toml"
 hash = "3e2861ace4bc4b1e9823881b7892719707c3ee1a7b9df3eeacad031e3cd08d80"
+
+[[files]]
+file = "wildsdefaults/config/entityculling.json"
+hash = "f6b4719950a6bb25c736a200715c9623fe703804c0014f9678155b473f17e3bb"
 
 [[files]]
 file = "wildsdefaults/config/incapacitated-client.toml"

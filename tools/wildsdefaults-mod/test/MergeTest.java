@@ -36,5 +36,20 @@ public class MergeTest {
         put("options.txt", "key_a:key.keyboard.h\n");
         Merge.run(game);
         check("options.txt", "key_a:key.keyboard.h");
+        // a file shipped for the first time, with the mod's own untouched defaults as baseline: the untouched value updates
+        game = Files.createTempDirectory("merge2");
+        put("config/entityculling.json", Merge.class.getResourceAsStream("/baseline/config/entityculling.json") == null ? "{}" : new String(Merge.class.getResourceAsStream("/baseline/config/entityculling.json").readAllBytes()));
+        put("wildsdefaults/config/entityculling.json", new String(Merge.class.getResourceAsStream("/baseline/config/entityculling.json").readAllBytes()).replace("\"tickCulling\": true", "\"tickCulling\": false"));
+        Merge.run(game);
+        if (!Files.readString(game.resolve("config/entityculling.json")).contains("\"tickCulling\": false")) throw new AssertionError("baseline not used");
+        System.out.println("ok baseline");
+        // same, but the player changed tickCulling's neighbour setting: only the untouched one updates
+        game = Files.createTempDirectory("merge3");
+        put("config/entityculling.json", new String(Merge.class.getResourceAsStream("/baseline/config/entityculling.json").readAllBytes()).replace("\"tracingDistance\": 128", "\"tracingDistance\": 64"));
+        put("wildsdefaults/config/entityculling.json", new String(Merge.class.getResourceAsStream("/baseline/config/entityculling.json").readAllBytes()).replace("\"tickCulling\": true", "\"tickCulling\": false"));
+        Merge.run(game);
+        String got = Files.readString(game.resolve("config/entityculling.json"));
+        if (!got.contains("\"tickCulling\": false") || !got.contains("\"tracingDistance\": 64")) throw new AssertionError("player value lost");
+        System.out.println("ok baseline keeps player changes");
     }
 }

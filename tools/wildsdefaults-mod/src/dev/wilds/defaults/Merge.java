@@ -35,9 +35,10 @@ public final class Merge {
             Path rel = shipped.relativize(next);
             Path previous = state.resolve(rel), current = game.resolve(rel);
             try {
-                // Players who never ran an earlier version of this mod: compare against the defaults of pack 1.16.0.
-                if (!Files.exists(previous) && Files.exists(current) && rel.toString().equals("options.txt")) {
-                    try (InputStream in = Merge.class.getResourceAsStream("/baseline/options.txt")) {
+                // Players who never ran an earlier version of this mod: compare against the stock defaults shipped as
+                // /baseline/<file> (options.txt: pack 1.16.0; other files: the mod's own untouched defaults).
+                if (!Files.exists(previous) && Files.exists(current)) {
+                    try (InputStream in = Merge.class.getResourceAsStream("/baseline/" + rel.toString().replace('\\', '/'))) {
                         if (in != null) {
                             Files.createDirectories(previous.getParent());
                             Files.copy(in, previous);

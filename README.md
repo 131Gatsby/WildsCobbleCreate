@@ -47,3 +47,7 @@ GraveStone only remembered dropped items, so a backpack (or anything in an acces
 ## FFmpeg for Vista
 
 Vista asks each player on the first menu screen whether to download FFmpeg (only its Wave Gate needs it, and the pack does not use that). `wildsffmpeg` (source in `tools/wildsffmpeg-mod/`, client-side) does what the "Install defaults" button does at startup, so nobody is asked: it downloads FFmpeg once into `vista_ffmpeg_bin/` in the instance, unless FFmpeg is already there or on the PATH. A player who picks "Don't install" in Vista's config (`ffmpeg_enabled = false`) is left alone.
+
+## Entity Culling and airships
+
+Entity Culling hid players who ride a Sable airship together: after the ship moved while you looked away, the other rider stayed invisible on your screen until a relog (upstream issue tr7zw/EntityCulling#299, no Sable support in 1.12.3). Reproduced on staging with two clients; with tick culling off and `minecraft:player` on both skip lists the other rider stayed visible. The pack ships `config/entityculling.json` with that change. `wildsdefaults` 1.0.3 can now compare a file that was never shipped before with a stock baseline (`res/baseline/` in the mod), so players who never touched their Entity Culling config get it too; changed values are left alone.
