@@ -8,6 +8,10 @@ With the installer or the Prism zip, every launch from Prism (shortcut or Play b
 
 A changed default (keybind or setting) reaches every player who had not changed that setting. Edit `pack/options.txt` or a file under `pack/config/`, run `python3 tools/defaults.py`, then commit and push. The mod that does this is in `tools/wildsdefaults-mod/`.
 
+## Voice chat defaults
+
+Simple Voice Chat is set up before the first launch, so nobody sees its setup screen: the microphone and speaker are left on the system default devices (empty names in `config/voicechat/voicechat-client.properties`), and push to talk is the activation mode. Push to talk is V and the Voice Chat Menu key is N (Options > Controls > Simple Voice Chat); to stop V from clashing, the Hold to open wiki key (Dash Panels) is now unbound by default. Players who already changed their voice chat settings keep them, and players who had never finished the setup screen get these defaults. The server's voice chat config is unchanged.
+
 ## ParCool toggle key
 
 The Enable/Disable ParCool key is unbound by default, so ParCool cannot be switched off by accident. Set a key in Options > Controls > ParCool if you want one.

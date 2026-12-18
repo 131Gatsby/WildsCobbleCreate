@@ -70,6 +70,11 @@ hash = "b5162c58bdc8a85e6a7124c6a0b6d849528e24defb99d6080671992e7f879290"
 preserve = true
 
 [[files]]
+file = "config/voicechat/voicechat-client.properties"
+hash = "bf5926af7e8950d27c76a4882d17aa93a35c7e3a8ffad7872068e58c838e0599"
+preserve = true
+
+[[files]]
 file = "config/xaero/minimap/default_radar_categories_client.json"
 hash = "154f166681ba440e8d90c523780b11e70fadc89e4f52946ac3204781f4d99439"
 preserve = true
@@ -800,8 +805,8 @@ file = "mods/wildsclick-1.0.1.jar"
 hash = "efd04b43f537231ef8baa9b1e94ded3f0c84d8fabc14b225ff3b713d0a333a00"
 
 [[files]]
-file = "mods/wildsdefaults-1.0.3.jar"
-hash = "f032b486a4d208c72eb2743b023ded4012d5f66f29784ffdfa2c0926936e069b"
+file = "mods/wildsdefaults-1.0.4.jar"
+hash = "90e04cf1be9a463e95da8e35a07d971a6132a08ec0c65eecbd6d7e0f7806e3b7"
 
 [[files]]
 file = "mods/wildsffmpeg-1.0.0.jar"
@@ -847,7 +852,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "0ed1c54bf9cf6acc16cece8cef1933ca2430518aeeced51bd9e55fcd8c667ea4"
+hash = "9e1b187b3f5e5f149845703a407bfc06bd8fcf1f70dc743a27d4817d4e97e305"
 preserve = true
 
 [[files]]
@@ -917,6 +922,10 @@ file = "wildsdefaults/config/sound_physics_remastered/soundphysics.properties"
 hash = "b5162c58bdc8a85e6a7124c6a0b6d849528e24defb99d6080671992e7f879290"
 
 [[files]]
+file = "wildsdefaults/config/voicechat/voicechat-client.properties"
+hash = "bf5926af7e8950d27c76a4882d17aa93a35c7e3a8ffad7872068e58c838e0599"
+
+[[files]]
 file = "wildsdefaults/config/xaero/minimap/default_radar_categories_client.json"
 hash = "154f166681ba440e8d90c523780b11e70fadc89e4f52946ac3204781f4d99439"
 
@@ -930,4 +939,4 @@ hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
 
 [[files]]
 file = "wildsdefaults/options.txt"
-hash = "0ed1c54bf9cf6acc16cece8cef1933ca2430518aeeced51bd9e55fcd8c667ea4"
+hash = "9e1b187b3f5e5f149845703a407bfc06bd8fcf1f70dc743a27d4817d4e97e305"

@@ -295,7 +295,7 @@ key_key.parcool.open_setting_skilltree:key.keyboard.p:ALT
 key_key.parcool.enable:key.keyboard.unknown
 key_create_radar.key.binocular.use:key.keyboard.right.bracket
 key_create_radar.key.binocular.fire:key.mouse.left
-key_key.dashpanels.hold_to_open_wiki:key.keyboard.v
+key_key.dashpanels.hold_to_open_wiki:key.keyboard.unknown
 key_key.dashpanels.hold_move_camera:key.keyboard.r
 key_key.entityculling.toggle:key.keyboard.unknown
 soundCategory_master:1.0

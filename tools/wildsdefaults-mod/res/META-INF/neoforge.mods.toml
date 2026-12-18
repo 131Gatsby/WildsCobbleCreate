@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="wildsdefaults"
-version="1.0.3"
+version="1.0.4"
 displayName="WildLands Default Settings"
 description="Passes changed pack defaults on to players who never changed that setting."
 
