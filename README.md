@@ -63,3 +63,7 @@ Entity Culling hid players who ride a Sable airship together: after the ship mov
 ## Unchained messages
 
 Cobblemon Unchained is server-side in the pack, so clients had no lang file and its hidden-ability message showed as the raw key `unchained.notification.hidden.spawn`. `assets/unchained/lang/en_us.json` (all `unchained.*` keys, copied from the mod jar) is now inside `resourcepacks/WildsCobbleCreate-Textures.zip`. Re-copy it from the jar when Unchained is updated.
+
+## Ragdoll corpses and the camera
+
+A killed mob leaves a temporary Sable Ragdolls corpse; standing on its parts could swing the camera, because Aeronautics Camera Sync and Aeronautics Player Tilt tilt to any physics body underfoot. Both now only tilt on bodies of at least 6 blocks (`gateBlocksEnabled = true`, `gateBlocksMin = 6` in `config/aero_cam_sync-client.toml` and `config/aero_player_tilt-client.toml`), so a one-block ragdoll part is ignored while airships still tilt. Not reproduced in testing on staging, so this is unconfirmed; if the spin persists, set `rotateCamera = false` in both files.

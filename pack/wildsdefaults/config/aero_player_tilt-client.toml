@@ -111,11 +111,11 @@ configSchemaVersion = 7
 	# Range: 0.0 ~ 1.0E8
 	gateMassMin = 10.0
 	#Block Count. Tilt only on sub-levels with at least this many blocks.
-	gateBlocksEnabled = false
+	gateBlocksEnabled = true
 	#Block Count. Tilt only on sub-levels with at least this many blocks.
 	# Default: 10
 	# Range: 0 ~ 100000000
-	gateBlocksMin = 10
+	gateBlocksMin = 6
 	#Length (X). Tilt only on sub-levels at least this long.
 	gateLengthEnabled = false
 	#Length (X). Tilt only on sub-levels at least this long.

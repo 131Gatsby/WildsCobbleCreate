@@ -33,11 +33,11 @@ gateMassEnabled = false
 # Range: 0.0 ~ 1.0E8
 gateMassMin = 10.0
 #Only tilt when the sub-level block count is at least the threshold
-gateBlocksEnabled = false
+gateBlocksEnabled = true
 #Minimum sub-level block count to allow tilt
 # Default: 10
 # Range: 0 ~ 100000000
-gateBlocksMin = 10
+gateBlocksMin = 6
 #Only tilt when the sub-level length (X) is at least the threshold
 gateLengthEnabled = false
 #Minimum sub-level length in blocks (X) to allow tilt
