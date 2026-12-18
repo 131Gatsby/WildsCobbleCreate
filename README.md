@@ -51,3 +51,7 @@ Vista asks each player on the first menu screen whether to download FFmpeg (only
 ## Entity Culling and airships
 
 Entity Culling hid players who ride a Sable airship together: after the ship moved while you looked away, the other rider stayed invisible on your screen until a relog (upstream issue tr7zw/EntityCulling#299, no Sable support in 1.12.3). Reproduced on staging with two clients; with tick culling off and `minecraft:player` on both skip lists the other rider stayed visible. The pack ships `config/entityculling.json` with that change. `wildsdefaults` 1.0.3 can now compare a file that was never shipped before with a stock baseline (`res/baseline/` in the mod), so players who never touched their Entity Culling config get it too; changed values are left alone.
+
+## Unchained messages
+
+Cobblemon Unchained is server-side in the pack, so clients had no lang file and its hidden-ability message showed as the raw key `unchained.notification.hidden.spawn`. `assets/unchained/lang/en_us.json` (all `unchained.*` keys, copied from the mod jar) is now inside `resourcepacks/WildsCobbleCreate-Textures.zip`. Re-copy it from the jar when Unchained is updated.
