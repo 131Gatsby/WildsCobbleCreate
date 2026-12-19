@@ -21,7 +21,7 @@
 	#Particles spawned per client tick at strength 100 (scales linearly down to 0 at strength 0).
 	# Default: 0.5
 	# Range: 0.0 ~ 20.0
-	maxParticlesPerTick = 0.5
+	maxParticlesPerTick = 0.25
 	#Particle drift speed, in blocks/tick, at strength just above 0.
 	# Default: 0.05
 	# Range: 0.0 ~ 5.0
@@ -29,7 +29,7 @@
 	#Particle drift speed, in blocks/tick, at strength 100.
 	# Default: 0.4
 	# Range: 0.0 ~ 5.0
-	maxSpeed = 0.4
+	maxSpeed = 0.2
 	#Random per-particle deviation from the wind's exact direction, in degrees.
 	# Default: 15.0
 	# Range: 0.0 ~ 180.0
@@ -52,7 +52,7 @@
 	#Target extra drift speed, in blocks/tick, eased into these particles at strength 100 (scales linearly down to 0 at strength 0). 0 disables the effect.
 	# Default: 0.2
 	# Range: 0.0 ~ 2.0
-	ambientWindParticleIntensity = 0.2
+	ambientWindParticleIntensity = 0.1
 
 #Looping wind ambience. Two layers: a lighter one that fades in first and stays up,
 #and a heavier one laid over it in strong wind, so the two blend rather than swap.
@@ -63,23 +63,23 @@
 	#Overall volume of both layers, on top of Minecraft's own Ambient/Environment slider. 0 is silent, 1 is full.
 	# Default: 1.0
 	# Range: 0.0 ~ 1.0
-	windSoundVolume = 0.5
+	windSoundVolume = 0.25
 	#Elevation-adjusted wind strength at which the light layer becomes audible. Below this there is no wind sound at all.
 	# Default: 10.0
 	# Range: 0.0 ~ 300.0
-	windSoundLightStartStrength = 10.0
+	windSoundLightStartStrength = 5.0
 	#Strength at which the light layer reaches full volume. It stays there for any stronger wind, so the heavy layer adds to it rather than replacing it.
 	# Default: 50.0
 	# Range: 0.0 ~ 300.0
-	windSoundLightFullStrength = 50.0
+	windSoundLightFullStrength = 25.0
 	#Strength at which the heavy layer starts fading in over the light one.
 	# Default: 50.0
 	# Range: 0.0 ~ 300.0
-	windSoundHeavyStartStrength = 50.0
+	windSoundHeavyStartStrength = 25.0
 	#Strength at which the heavy layer reaches full volume.
 	# Default: 100.0
 	# Range: 0.0 ~ 300.0
-	windSoundHeavyFullStrength = 100.0
+	windSoundHeavyFullStrength = 55.0
 	#How quickly volume chases the wind, as a fraction of the remaining difference per tick. 0.02 takes a couple of seconds to settle; higher is snappier, lower is more gradual.
 	# Default: 0.02
 	# Range: 0.001 ~ 1.0

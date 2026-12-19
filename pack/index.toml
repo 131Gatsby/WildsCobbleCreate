@@ -22,7 +22,7 @@ preserve = true
 
 [[files]]
 file = "config/aeroweather-client.toml"
-hash = "7bc2500737c6a018328a4935e1540a7a378f2f7d10f9464f0595bfcef96e8b85"
+hash = "fd2de949cd9b7ce573c25248f3527f2aeb94ffc0de5ee4e16254aec1fab1118b"
 preserve = true
 
 [[files]]
@@ -902,7 +902,7 @@ hash = "29a6c2edd2b77754f6c9347886e00122d36e413cacdef618843a8dcbc8c757bd"
 
 [[files]]
 file = "wildsdefaults/config/aeroweather-client.toml"
-hash = "7bc2500737c6a018328a4935e1540a7a378f2f7d10f9464f0595bfcef96e8b85"
+hash = "fd2de949cd9b7ce573c25248f3527f2aeb94ffc0de5ee4e16254aec1fab1118b"
 
 [[files]]
 file = "wildsdefaults/config/create_submarine-client.toml"
