@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildsnaturaltrees"
+version="1.0.0"
+displayName="WildLands Natural Trees Only"
+description="Axe Veinminer only fells natural trees (logs touching leaves that nobody placed). Player-placed log builds are left alone."
+
+[[dependencies.wildsnaturaltrees]]
+modId="veinminer"
+type="required"
+versionRange="[2.14,)"
+ordering="AFTER"
+side="BOTH"
