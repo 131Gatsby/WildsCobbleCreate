@@ -825,6 +825,10 @@ file = "mods/wildsaggro-1.0.0.jar"
 hash = "e04ede1e232e3b1be079ca397dc4b4a9b57acc6fda67f925288bf5e93ff939b9"
 
 [[files]]
+file = "mods/wildsautopack-1.0.0.jar"
+hash = "77a45064979c96fe9817899d6a9b9e64078ff45194f9260358efbe7907e6e816"
+
+[[files]]
 file = "mods/wildsbedrevive-1.0.0.jar"
 hash = "d6c64a0ee20501c195425a3f9dc976a3e52989071b10819f940d0bf3b4ba39c8"
 
@@ -892,17 +896,8 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "9e1b187b3f5e5f149845703a407bfc06bd8fcf1f70dc743a27d4817d4e97e305"
+hash = "44a9ceab07d6de69b6600f8572a00bb9778171dccb1a6873789c2ad9d046331a"
 preserve = true
-
-[[files]]
-file = "resourcepacks/WildsCobbleCreate-Textures.zip"
-hash = "a64e8104ad6130b248dc6ae77b6d9b67089020506f02ddc134d016f7b6ef6d76"
-
-[[files]]
-file = "resourcepacks/connected-textures.pw.toml"
-hash = "11a9456fa3215051929bd16a272d95733ef5ad1c077fd6ff32d7f7d29183773b"
-metafile = true
 
 [[files]]
 file = "servers.dat"
@@ -979,4 +974,4 @@ hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
 
 [[files]]
 file = "wildsdefaults/options.txt"
-hash = "9e1b187b3f5e5f149845703a407bfc06bd8fcf1f70dc743a27d4817d4e97e305"
+hash = "44a9ceab07d6de69b6600f8572a00bb9778171dccb1a6873789c2ad9d046331a"

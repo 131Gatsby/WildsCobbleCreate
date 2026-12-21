@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildsautopack"
+version="1.0.0"
+displayName="WildLands Auto Resource Pack"
+description="Accepts the WildLands server resource pack automatically, without the download prompt."
+displayTest="IGNORE_ALL_VERSION"
