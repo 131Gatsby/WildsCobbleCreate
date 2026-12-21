@@ -71,3 +71,7 @@ Cobblemon Unchained is server-side in the pack, so clients had no lang file and 
 ## Ragdoll corpses and the camera
 
 A killed mob leaves a temporary Sable Ragdolls corpse; walking on its parts swung the camera, because Aeronautics Player Tilt tilts body and camera to any physics body underfoot (turning the player tilt mod off stopped it; the size gates on both camera mods, tried in 1.32.0, did not). `rotateCamera = false` in `config/aero_player_tilt-client.toml` keeps the camera aligned with the world; the body still tilts. Aeronautics Camera Sync is unchanged. If ship camera tilt feels worse, tell the host.
+
+## Inventory Profiles Next
+
+Client-side inventory management (Inventory Profiles Next 2.2.5 and its library libIPN 6.6.3; Kotlin for Forge was already in the pack). The server does not need it. Buttons near the top right of the inventory and of every chest GUI sort the container: one sorts in rows, one in columns. Sorting is by Creative Menu order by default; open Mods > Inventory Profiles Next > Config > Sort Settings and set Sort Order to Item Name or Item Count Descending/Ascending (tested: both work). Auto Refill is on by default: when a hotbar stack runs out or is thrown (eggs, blocks, food) or a tool is about to break, a matching stack from the inventory moves into that hotbar slot. Purple arrows over a slot show that refill is on for it. Settings are under Auto Refill in the same config.

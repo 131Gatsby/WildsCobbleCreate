@@ -509,6 +509,11 @@ hash = "be0b067b18e6cac8362c40a70136adaed30048388e9eab28ae01ac6b3773a36c"
 metafile = true
 
 [[files]]
+file = "mods/inventory-profiles-next.pw.toml"
+hash = "ab503e89461dff879ee793253e173625b6ab868f570a371323ef725e567cf5ea"
+metafile = true
+
+[[files]]
 file = "mods/iris-bonk.pw.toml"
 hash = "4470f007f95835512f7e55a61c08f3402359f7cfe37272148dbc52587ccd24b9"
 metafile = true
@@ -556,6 +561,11 @@ metafile = true
 [[files]]
 file = "mods/lexiconfig.pw.toml"
 hash = "64492a1a8c150ec6da986c85cbc1d9c456f48dc87cd286f35a02fe606bbe281c"
+metafile = true
+
+[[files]]
+file = "mods/libipn.pw.toml"
+hash = "0d2a00252d64ed7d2d9b19994f7accb780304be61f3903d36e810714b414c6cb"
 metafile = true
 
 [[files]]
