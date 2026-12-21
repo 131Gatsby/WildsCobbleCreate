@@ -32,6 +32,10 @@ The server runs in offline mode, so Mojang cannot look player names up and toolt
 
 Veinminer 2.14.1 (NeoForge) lets a player mine a whole ore vein with a pickaxe by breaking one block, and Veinminer Enchantment adds a Veinmine enchantment (found in the enchanting table, loot and villager trades) so tools can carry it. KotlinLangForge is the Kotlin library they need. The server has the same three jars and `config/Veinminer/`. The optional Veinminer hotkey client add-on is not part of the pack.
 
+## Video intro
+
+While the game loads, a short WildLands video plays with its music. Players can switch it off in game: Esc menu, Mods, WildLands Intro, Config, "Video intro". The change applies the next time the game starts. The pieces: `mods/wildsintro-1.0.0.jar` (the Mods-list entry and switch, source in `tools/wildsintro-mod/`), `mods/wildsloadsound-1.1.0.jar` (the music, source in `tools/wildsloadsound-mod/`), `mods/SimpleCustomEarlyLoading-2.2-neoforge-wildsfix2.jar` (the loading screen mod, a patched copy, LGPL-2.1: see `licenses/SimpleCustomEarlyLoading/`) with `config/simple-custom-early-loading.json` and `config/simple-custom-early-loading/wilds_loading.apng`. `config/fml.toml` selects the loading screen (`earlyWindowProvider`); the switch keeps that line in step with the player's choice (`config/wildsintro-client.toml`, not part of the pack), so do not mark `fml.toml` as preserve.
+
 ## Linux and Mac
 
 In Prism Launcher choose Add Instance, then Import, and paste:

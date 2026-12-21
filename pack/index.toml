@@ -37,7 +37,7 @@ preserve = true
 
 [[files]]
 file = "config/fml.toml"
-hash = "7e79c658ce584a820859031f4b2c728bc81253f529d6fb2829a71c26fd23199d"
+hash = "7703071d0ad3a3ac0b2d897bf19d172912414a1df99c9967971c952c5e78edbc"
 
 [[files]]
 file = "config/incapacitated-client.toml"
@@ -63,6 +63,14 @@ preserve = true
 file = "config/seamless-crafting.json"
 hash = "0179495a5d1ccbfef1dd1235248a0efb1332d4d449095b50de681964b200d2c9"
 preserve = true
+
+[[files]]
+file = "config/simple-custom-early-loading.json"
+hash = "d4909d9f90cbcd0c3eb927e1fa701317a42afb9cab4c92952a612a73c1aacd72"
+
+[[files]]
+file = "config/simple-custom-early-loading/wilds_loading.apng"
+hash = "153fba2618810c8c3904c68b06f9d73170d2a5826f86b53e3d308c26769e92bc"
 
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
@@ -93,6 +101,10 @@ preserve = true
 file = "mods/3dskinlayers.pw.toml"
 hash = "58760f2a52388297c82476a86fbed45a23576784cbcd1b32cbc8a258cd46d637"
 metafile = true
+
+[[files]]
+file = "mods/SimpleCustomEarlyLoading-2.2-neoforge-wildsfix2.jar"
+hash = "70f614c38d132865dd447f692178760aec835d0d07088091b8f0ee4ef99f8e8b"
 
 [[files]]
 file = "mods/accessories.pw.toml"
@@ -845,6 +857,14 @@ metafile = true
 [[files]]
 file = "mods/wildsguide-1.1.0.jar"
 hash = "24d7fa6a6f42bec12313234d7950f6eac6707965e61609c2a6fd7360cfc5f284"
+
+[[files]]
+file = "mods/wildsintro-1.0.0.jar"
+hash = "2954833199a92cf176e398ca4ec6213832f4681325cee4b945249243d64c3cea"
+
+[[files]]
+file = "mods/wildsloadsound-1.1.0.jar"
+hash = "7b77fed09a90ea3a7fc735832a00654f3012074c69d421c857505c7c80b4e45c"
 
 [[files]]
 file = "mods/wildsnames-1.0.0.jar"

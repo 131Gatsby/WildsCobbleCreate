@@ -1,0 +1,7 @@
+{
+  "wildsintro.configuration.title": "WildLands Intro",
+  "wildsintro.configuration.section.wildsintro.client.toml": "WildLands Intro Settings",
+  "wildsintro.configuration.section.wildsintro.client.toml.title": "WildLands Intro Settings",
+  "wildsintro.configuration.enableIntro": "Video intro (restart needed)",
+  "wildsintro.configuration.enableIntro.tooltip": "ON: the WildLands video and music play while the game loads. OFF: the normal loading screen. Takes effect the next time you start the game."
+}
