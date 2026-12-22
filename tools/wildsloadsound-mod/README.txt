@@ -1,1 +1,5 @@
-res/loading.wav (22.05 kHz stereo 16-bit WAV of the clip's audio) is not kept here; it is inside pack/mods/wildsloadsound-1.1.0.jar. Put it back in res/ to rebuild with build.sh.
+wildsloadsound 2.0.0: early library (GraphicsBootstrapper, runs before the loading window opens).
+Every start it decides the loading screen: the video/music scene is used only if the player has it on (config/wildsintro-client.toml enableIntro)
+and the scene folder wildscenes/<scene>/ is complete and every file matches the sha256 in its scene.lock. Otherwise the normal fox screen is used.
+It writes config/simple-custom-early-loading.json for the scene and plays the scene's audio until the main menu is reached.
+Build: build.sh PRISM_LIBRARIES_DIR. No audio or video is inside the jar; the server supplies them (see README.md, "Scenes").

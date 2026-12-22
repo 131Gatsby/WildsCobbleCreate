@@ -3,5 +3,7 @@
   "wildsintro.configuration.section.wildsintro.client.toml": "WildLands Intro Settings",
   "wildsintro.configuration.section.wildsintro.client.toml.title": "WildLands Intro Settings",
   "wildsintro.configuration.enableIntro": "Video intro (restart needed)",
-  "wildsintro.configuration.enableIntro.tooltip": "ON: the WildLands video and music play while the game loads. OFF: the normal loading screen. Takes effect the next time you start the game."
+  "wildsintro.configuration.enableIntro.tooltip": "ON: the WildLands video and music play while the game loads (after the server has supplied them once). OFF: the normal loading screen. Takes effect the next time you start the game.",
+  "wildsintro.configuration.scene": "Scene (set by the server)",
+  "wildsintro.configuration.scene.tooltip": "Which downloaded scene is used for the loading screen. Leave as loading-intro."
 }

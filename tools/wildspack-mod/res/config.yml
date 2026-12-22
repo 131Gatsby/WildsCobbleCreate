@@ -1,0 +1,17 @@
+# Packs are read from plugins/WildsPack/packs/*.zip. Earlier entries in `order` win file conflicts;
+# any zip not listed is appended after them in alphabetical order.
+order: []
+http:
+  # TCP port players download the pack from. Same number as Simple Voice Chat (UDP) on live, so no new port is needed. Must be reachable from the internet (publish it as TCP in Docker and forward TCP on the router).
+  port: 25576
+  # Address players use to reach that port, e.g. cobble.wilds.dev
+  public-host: "cobble.wilds.dev"
+  # Bind address (0.0.0.0 = all)
+  bind: "0.0.0.0"
+send:
+  on-join: true
+  # Players still get the pack even if the client declines when false; true kicks players who decline.
+  required: false
+  prompt: "WildLands resource pack"
+  # Ticks to wait after join before sending
+  delay-ticks: 20

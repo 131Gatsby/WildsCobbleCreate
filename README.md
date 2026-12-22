@@ -32,9 +32,22 @@ The server runs in offline mode, so Mojang cannot look player names up and toolt
 
 Veinminer 2.14.1 (NeoForge) lets a player mine a whole ore vein with a pickaxe by breaking one block, and Veinminer Enchantment adds a Veinmine enchantment (found in the enchanting table, loot and villager trades) so tools can carry it. KotlinLangForge is the Kotlin library they need. The server has the same three jars and `config/Veinminer/`. The optional Veinminer hotkey client add-on is not part of the pack.
 
-## Video intro
+## Scenes (video intro and future cutscenes)
 
-While the game loads, a short WildLands video plays with its music. Players can switch it off in game: Esc menu, Mods, WildLands Intro, Config, "Video intro". The change applies the next time the game starts. The pieces: `mods/wildsintro-1.0.0.jar` (the Mods-list entry and switch, source in `tools/wildsintro-mod/`), `mods/wildsloadsound-1.1.0.jar` (the music, source in `tools/wildsloadsound-mod/`), `mods/SimpleCustomEarlyLoading-2.2-neoforge-wildsfix2.jar` (the loading screen mod, a patched copy, LGPL-2.1: see `licenses/SimpleCustomEarlyLoading/`) with `config/simple-custom-early-loading.json` and `config/simple-custom-early-loading/wilds_loading.apng`. `config/fml.toml` selects the loading screen (`earlyWindowProvider`); the switch keeps that line in step with the player's choice (`config/wildsintro-client.toml`, not part of the pack), so do not mark `fml.toml` as preserve.
+While the game loads, a short WildLands video plays with its music. The video and audio are **not in this pack**: the WildLands server hosts them (WildsPack plugin, same port as the resource pack: `/scenes/index.json` and `/scenes/<name>/<file>`), so the pack stays small. A new player first sees the normal fox loading screen. When they join the server, the client mod downloads the scene, checks every file's sha256 and stores it under `wildscenes/<name>/`; from the next start the video and music play. If the files are missing or damaged, or the player turned the intro off (Esc, Mods, WildLands Intro, Config), the normal loading screen is used.
+
+Pieces: `mods/wildsintro-2.0.0.jar` (Mods-list entry, switch, scene download; source `tools/wildsintro-mod/`), `mods/wildsloadsound-2.0.0.jar` (early library that picks the loading screen and plays the audio; source `tools/wildsloadsound-mod/`), `mods/SimpleCustomEarlyLoading-2.2-neoforge-wildsfix2.jar` (draws the video; patched copy, LGPL-2.1, see `licenses/SimpleCustomEarlyLoading/`). `config/fml.toml` ships with the normal `fmlearlywindow`; wildsloadsound sets the provider itself at every start, so a pack update cannot break it. The server plugin source is in `tools/wildspack-mod/`.
+
+Layout, the same on the server (`plugins/WildsPack/scenes/<name>/`) and in the game folder (`wildscenes/<name>/`):
+
+```
+<name>/scene.json   {"format":1,"name":"loading-intro","type":"loading-screen","title":"...","video":"video.apng","audio":"audio.wav"}
+<name>/video.apng   animation (APNG, any size; drawn full window)
+<name>/audio.wav    music (16-bit PCM WAV)
+<name>/scene.lock   client only: sha256 of every file, written after a verified download
+```
+
+To add a scene: make `plugins/WildsPack/scenes/<new-name>/` on the server with a `scene.json` and its files, run `/wildspack rebuild`. `type` is `loading-screen` today (the only type that is played); other types (for example `cutscene`) can be added later with extra fields in `scene.json` without changing the folder layout, because the client only reads the fields it knows. A player uses the scene named in `config/wildsintro-client.toml` (`scene`, default `loading-intro`) and downloads that one when they join. The source files are kept in `/home/billy/wl-assets/scenes/` on the server PC.
 
 ## Linux and Mac
 

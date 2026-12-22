@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="wildsintro"
-version="1.0.0"
+version="2.0.0"
 displayName="WildLands Intro"
 description='''The WildLands video loading screen with music.
 Open this mod's Config to turn the intro off or on. The change applies the next time you start the game.'''

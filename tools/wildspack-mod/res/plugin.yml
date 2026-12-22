@@ -1,0 +1,15 @@
+name: WildsPack
+version: 1.0.0
+main: dev.wilds.wildspack.WildsPack
+api-version: '1.21'
+author: WildLands
+description: Merges the resource packs in plugins/WildsPack/packs into one zip, hosts it on its own HTTP port and sends it to players on join.
+commands:
+  wildspack:
+    description: WildsPack admin command
+    usage: /wildspack <status|rebuild>
+    permission: wildspack.admin
+permissions:
+  wildspack.admin:
+    description: Use /wildspack
+    default: op
