@@ -95,3 +95,6 @@ A killed mob leaves a temporary Sable Ragdolls corpse; walking on its parts swun
 ## Inventory Tweaks: ReFoxed
 
 Client-side inventory help (Inventory Tweaks: ReFoxed 1.4.0, no library needed; it also works on the server, which does not have it). A sort button sits beside the inventory and each chest GUI (one for the chest, one for your inventory); clicking it sorts that container, in Creative Menu order by default. It also puts a replacement into the hotbar slot when a tool is about to break or a hotbar stack is used up or thrown (eggs, blocks, food), taking a matching stack from the inventory. There are no in-game menus: `config/invtweaks-client.toml` has `sortOrder` (CREATIVE, NAME or MOD), and the sort keys are under Options > Controls > Inventory Tweaks ReFoxed.
+
+## Next battle marker (pack 1.41.0)
+Client-only mod `wildstargetmarker` (source in `tools/wildstargetmarker-mod/`, needs Radical Cobblemon Trainers and Xaero's Minimap). Once a second it looks for the nearest loaded trainer that is a key trainer for your series and that you can battle now, and shows it on the minimap as a red "!" waypoint named "Next battle: <trainer>". It is session-only (nothing is saved in your waypoints) and disappears when no such trainer is nearby, or when you have beaten it. No server part.

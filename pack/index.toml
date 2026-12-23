@@ -862,6 +862,10 @@ file = "mods/wildsnames-1.0.0.jar"
 hash = "7fa3205795608cb2d6107baf8b1ecc491e9301acdf95faa08e057d90fb65d4c4"
 
 [[files]]
+file = "mods/wildstargetmarker-1.0.0.jar"
+hash = "90ff9017acfa74141a1fc2cb6be58df642354b780a8af9061ab56da62ede8085"
+
+[[files]]
 file = "mods/xaeros-minimap.pw.toml"
 hash = "12be6c667b9239ae537b09dfcd29cf7a1a78b66ac4af3730f33b8a129dbb9e36"
 metafile = true
