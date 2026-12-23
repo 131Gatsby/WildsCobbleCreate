@@ -846,8 +846,8 @@ hash = "2279da8b0ca769d7f00f294a49800e47325555b19536d760c6cf6af5a10629a9"
 metafile = true
 
 [[files]]
-file = "mods/wildsguide-1.2.0.jar"
-hash = "98572bd43ddb7943f0b9b6821a485f3309d69146eb83b8c6da1cc9c77c61f985"
+file = "mods/wildsguide-1.3.0.jar"
+hash = "6714f076548c2c195a730a06e3d6c2cf44751c2310f2ba12a735f4dcd820d11d"
 
 [[files]]
 file = "mods/wildsintro-2.1.0.jar"
@@ -862,8 +862,8 @@ file = "mods/wildsnames-1.0.0.jar"
 hash = "7fa3205795608cb2d6107baf8b1ecc491e9301acdf95faa08e057d90fb65d4c4"
 
 [[files]]
-file = "mods/wildstargetmarker-1.0.0.jar"
-hash = "90ff9017acfa74141a1fc2cb6be58df642354b780a8af9061ab56da62ede8085"
+file = "mods/wildstargetmarker-1.1.0.jar"
+hash = "6dfe3bba6c88071933ec1bd0eee973d251430d7b7ec1c477b52cac65ca30e89d"
 
 [[files]]
 file = "mods/xaeros-minimap.pw.toml"

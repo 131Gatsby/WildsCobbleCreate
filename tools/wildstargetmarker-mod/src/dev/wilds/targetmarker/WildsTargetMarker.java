@@ -2,7 +2,20 @@ package dev.wilds.targetmarker;
 
 import com.gitlab.srcmc.rctmod.api.data.sync.PlayerState;
 import com.gitlab.srcmc.rctmod.world.entities.TrainerMob;
+import com.gitlab.srcmc.rctmod.api.RCTMod;
+import com.gitlab.srcmc.rctmod.api.data.pack.TrainerMobData;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentContents;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
@@ -36,6 +49,139 @@ public class WildsTargetMarker {
 
     public WildsTargetMarker() {
         NeoForge.EVENT_BUS.addListener(this::onTick);
+        NeoForge.EVENT_BUS.addListener(this::onChat);
+    }
+
+    private int hintCooldown = 20;
+
+    private static String pretty(String tag) {
+        String t = tag.contains(":") ? tag.substring(tag.indexOf(':') + 1) : tag;
+        if (t.startsWith("is_")) {
+            t = t.substring(3);
+        }
+        return t.replace('_', ' ');
+    }
+
+    private static String describe(TrainerMobData d, String id) {
+        String name = d.getTrainerTeam() != null && d.getTrainerTeam().getIdentity() != null ? d.getTrainerTeam().getIdentity() : id;
+        Set<String> biomes = new LinkedHashSet<>();
+        for (String b : d.getBiomeTagWhitelist()) {
+            biomes.add(pretty(b));
+        }
+        return biomes.isEmpty() ? name : name + " (" + String.join(", ", biomes) + ")";
+    }
+
+    /** Names (with biomes) of key trainers the player can battle right now, lowest level first, one entry per name. */
+    private List<String> nextTrainers(LocalPlayer player, PlayerState state) {
+        RCTMod mod = RCTMod.getInstance();
+        Map<String, String> byName = new LinkedHashMap<>();
+        String series = state.getCurrentSeries();
+        if (series == null) {
+            return List.of();
+        }
+        List<Map.Entry<String, TrainerMobData>> list = new ArrayList<>();
+        mod.getTrainerManager().getAllData(series).forEach(list::add);
+        list.removeIf(e -> !state.isKeyTrainer(e.getKey()) || e.getValue().getMissingRequirements(state.getDefeatedTrainerIds()).findAny().isPresent());
+        list.sort((a, b) -> Integer.compare(a.getValue().getRequiredLevelCap(player), b.getValue().getRequiredLevelCap(player)));
+        for (Map.Entry<String, TrainerMobData> e : list) {
+            String text = describe(e.getValue(), e.getKey());
+            byName.putIfAbsent(text.contains(" (") ? text.substring(0, text.indexOf(" (")) : text, text);
+        }
+        return new ArrayList<>(byName.values());
+    }
+
+    private static boolean hasKey(Component c, String part) {
+        ComponentContents k = c.getContents();
+        if (k instanceof TranslatableContents tc) {
+            if (tc.getKey().contains(part)) {
+                return true;
+            }
+            for (Object a : tc.getArgs()) {
+                if (a instanceof Component ac && hasKey(ac, part)) {
+                    return true;
+                }
+            }
+        }
+        for (Component sib : c.getSiblings()) {
+            if (hasKey(sib, part)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** When a trainer refuses because another trainer is still unbeaten, say which one and where to find them. */
+    private void onChat(ClientChatReceivedEvent event) {
+        try {
+            if (!hasKey(event.getMessage(), "missing_required_trainer")) {
+                return;
+            }
+            Minecraft mc = Minecraft.getInstance();
+            LocalPlayer player = mc.player;
+            if (player == null || mc.level == null) {
+                return;
+            }
+            PlayerState state = PlayerState.get(player);
+            if (state == null || state.isLoading()) {
+                return;
+            }
+            TrainerMob speaker = null;
+            double best = 256;
+            for (Entity e : mc.level.entitiesForRendering()) {
+                if (e instanceof TrainerMob t && t.distanceToSqr(player) < best) {
+                    best = t.distanceToSqr(player);
+                    speaker = t;
+                }
+            }
+            List<String> need = new ArrayList<>();
+            if (speaker != null) {
+                TrainerMobData d = RCTMod.getInstance().getTrainerManager().getData(speaker.getTrainerId());
+                if (d != null) {
+                    d.getMissingRequirements(state.getDefeatedTrainerIds()).forEach(id -> {
+                        String cur = id;
+                        TrainerMobData rd = RCTMod.getInstance().getTrainerManager().getData(cur);
+                        // follow the chain back to the first trainer the player can actually battle now
+                        for (int depth = 0; rd != null && depth < 30; depth++) {
+                            String prev = rd.getMissingRequirements(state.getDefeatedTrainerIds()).findFirst().orElse(null);
+                            if (prev == null) {
+                                break;
+                            }
+                            cur = prev;
+                            rd = RCTMod.getInstance().getTrainerManager().getData(cur);
+                        }
+                        if (rd != null) {
+                            need.add(describe(rd, cur));
+                        }
+                    });
+                }
+            }
+            List<String> names = new ArrayList<>(new LinkedHashSet<>(need));
+            if (names.isEmpty()) {
+                names = nextTrainers(player, state);
+            }
+            if (names.isEmpty()) {
+                return;
+            }
+            String shown = String.join(" or ", names.subList(0, Math.min(2, names.size())));
+            event.setMessage(event.getMessage().copy().append(Component.literal(" Beat first: " + shown + ".").withStyle(ChatFormatting.GOLD)));
+        } catch (Throwable t) {
+            LOG.error("Required trainer hint failed", t);
+        }
+    }
+
+    /** Every few minutes with no key trainer nearby, tell the player which one to look for next and in which biomes. */
+    private void maybeHint(LocalPlayer player, PlayerState state) {
+        if (--hintCooldown > 0) {
+            return;
+        }
+        hintCooldown = 300;
+        List<String> next = nextTrainers(player, state);
+        LOG.info("Next trainer hint candidates (series {}): {}", state.getCurrentSeries(), next);
+        if (next.isEmpty()) {
+            return;
+        }
+        String shown = String.join("  |  ", next.subList(0, Math.min(2, next.size())));
+        Minecraft.getInstance().gui.setOverlayMessage(Component.literal("Next trainer to find: " + shown).withStyle(ChatFormatting.GOLD), false);
     }
 
     private void onTick(ClientTickEvent.Post event) {
@@ -87,6 +233,17 @@ public class WildsTargetMarker {
         }
         ThirdPartyWaypoints waypoints = manager.get(ORIGIN);
         if (best == null) {
+            if (player != null && level != null) {
+                PlayerState hs = PlayerState.get(player);
+                if (hs != null && !hs.isLoading()) {
+                    try {
+                        maybeHint(player, hs);
+                    } catch (Throwable t) {
+                        hintCooldown = 6000;
+                        LOG.error("Next trainer hint failed", t);
+                    }
+                }
+            }
             if (shown) {
                 LOG.info("Next battle marker cleared");
                 shown = false;
