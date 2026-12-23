@@ -194,8 +194,11 @@ public class GardeningStationBlockEntity extends StationBaseBlockEntity implemen
         boolean ateBerry = this.level.getRandom().nextDouble() < 1 - (radius * 0.1);
         for (BlockPos pos : getBetween(centerPos, radius, MAX_Y_RADIUS)) {
             if (this.level.getBlockEntity(pos) instanceof BerryBlockEntity berryBlockEntity) {
-                if (this.level.getBlockState(pos).getBlock() instanceof BerryBlock berryBlock && level.getBlockState(pos).hasProperty(BlockStateProperties.AGE_5)) {
-                    if (level.getBlockState(pos).getValue(BlockStateProperties.AGE_5) == BerryBlock.FRUIT_AGE) {
+                BlockState berryState = this.level.getBlockState(pos);
+                // Cobblemon declares its own private "age" property. On 1.21 block states look properties up by
+                // identity, so BlockStateProperties.AGE_5 never matches: fetch the block's own property by name.
+                if (berryState.getBlock() instanceof BerryBlock && berryState.getBlock().getStateDefinition().getProperty("age") instanceof net.minecraft.world.level.block.state.properties.IntegerProperty ageProperty) {
+                    if (berryState.getValue(ageProperty) == BerryBlock.FRUIT_AGE) {
                         if (!ateBerry) {
                             List<ItemStack> mergedStacks = berryBlockEntity.berryAndGrowthPoint$common().stream()
                                     .collect(Collectors.groupingBy(
@@ -212,13 +215,48 @@ public class GardeningStationBlockEntity extends StationBaseBlockEntity implemen
                         } else {
                             this.level.playSound(null, this.getBlockPos(), CobblemonSounds.BERRY_EAT, SoundSource.BLOCKS, 0.4F, 1.0F);
                         }
-                        level.setBlock(pos, berryBlockEntity.getBlockState().setValue(BlockStateProperties.AGE_5, BerryBlock.MATURE_AGE), 2);
+                        level.setBlock(pos, berryState.setValue(ageProperty, BerryBlock.MATURE_AGE), 2);
                         return;
                     }
                 }
 
             }
         }
+    }
+
+    /** Water type: keeps farmland in range fully hydrated (replaces the Growth Edition dependency of the original). */
+    private void moistenNearbyFarmland(int radius) {
+        boolean watered = false;
+        for (BlockPos pos : getBetween(this.getBlockPos(), radius, MAX_Y_RADIUS)) {
+            BlockState state = this.level.getBlockState(pos);
+            if (state.getBlock() instanceof net.minecraft.world.level.block.FarmBlock
+                    && state.getValue(net.minecraft.world.level.block.FarmBlock.MOISTURE) < 7) {
+                this.level.setBlock(pos.immutable(), state.setValue(net.minecraft.world.level.block.FarmBlock.MOISTURE, 7), 2);
+                watered = true;
+            }
+        }
+        if (watered) {
+            this.level.playSound(null, this.getBlockPos(), net.minecraft.sounds.SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.5F, 1.2F);
+            if (this.level instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH, this.getBlockPos().getX() + 0.5, this.getBlockPos().getY() + 1.0, this.getBlockPos().getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.1);
+            }
+        }
+    }
+
+    /** Grass type: bonemeals up to (radius) unripe crops in range (replaces the Growth Edition dependency of the original). */
+    private void growNearbyCrops(int radius) {
+        int budget = Math.max(1, radius);
+        ServerLevel serverLevel = (ServerLevel) this.level;
+        for (BlockPos pos : getBetween(this.getBlockPos(), radius, MAX_Y_RADIUS)) {
+            if (budget <= 0) break;
+            BlockState state = serverLevel.getBlockState(pos);
+            if (state.getBlock() instanceof net.minecraft.world.level.block.CropBlock crop && !crop.isMaxAge(state)) {
+                crop.growCrops(serverLevel, pos.immutable(), state);
+                serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 4, 0.25, 0.25, 0.25, 0.0);
+                budget--;
+            }
+        }
+        this.level.playSound(null, this.getBlockPos(), CobblemonSounds.IMPACT_GRASS, SoundSource.BLOCKS, 0.4F, 1.0F);
     }
 
     private void generateExp(int radius) {
@@ -240,7 +278,11 @@ public class GardeningStationBlockEntity extends StationBaseBlockEntity implemen
         int radius = this.getAoeRadius();
         // The grass (grow crops) and water (moisten farmland) actions need the optional 1.20.1-only
         // "Sturdy Farmland - Growth Edition" mod in the original; it has no 1.21.1 build, so they stay disabled here too.
-        if (actionType.equals(types.getFLYING())) {
+        if (actionType.equals(types.getWATER())) {
+            moistenNearbyFarmland(radius);
+        } else if (actionType.equals(types.getGRASS())) {
+            growNearbyCrops(radius);
+        } else if (actionType.equals(types.getFLYING())) {
             harvestNearbyBerries(radius);
         } else if (actionType.equals(types.getNORMAL())) {
             harvestFromRanchingStation(radius, false);
@@ -264,7 +306,7 @@ public class GardeningStationBlockEntity extends StationBaseBlockEntity implemen
 
     private int getActionTime(ElementalType type) {
         ElementalTypes types = ElementalTypes.INSTANCE;
-        if (CobblemonFarmers.GROWTH_EDITION_INSTALLED && type.equals(types.getGRASS())) return 24000;
+        if (type.equals(types.getGRASS())) return 2400;
         if (type.equals(types.getWATER())) return 600;
         if (type.equals(types.getNORMAL())) return 300;
         if (type.equals(types.getFAIRY())) return 800;
@@ -276,7 +318,7 @@ public class GardeningStationBlockEntity extends StationBaseBlockEntity implemen
     public Stats getScalingStat(ElementalType type) {
         if (type == null) return null;
         ElementalTypes types = ElementalTypes.INSTANCE;
-        if (CobblemonFarmers.GROWTH_EDITION_INSTALLED && type.equals(types.getGRASS())) return Stats.SPEED;
+        if (type.equals(types.getGRASS())) return Stats.SPEED;
         if (type.equals(types.getWATER())) return Stats.SPECIAL_ATTACK;
         if (type.equals(types.getNORMAL())) return Stats.SPEED;
         if (type.equals(types.getFAIRY())) return Stats.SPECIAL_ATTACK;

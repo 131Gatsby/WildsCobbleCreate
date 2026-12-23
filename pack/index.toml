@@ -235,7 +235,7 @@ metafile = true
 
 [[files]]
 file = "mods/cobblemon-farmers.pw.toml"
-hash = "6c212ef21ef9d796d079a1b1b79f031d18f658d735d947406d07d2a70c6ad5fc"
+hash = "37e3ad5d04acc913757849b8208ccf9837ee1f2f89b4c2e94ce2bddb61fd7ed9"
 metafile = true
 
 [[files]]

@@ -201,6 +201,12 @@ public class RanchingStationBlockEntity extends StationBaseBlockEntity implement
 
     public void handleInteraction(Level level, ServerPlayer pPlayer, BlockPos pPos, Item item) {
         if (this.hasWorker()) {
+            if (isHungry(level) && (item.getDefaultInstance().is(CobblemonFarmersTags.MAGIC_SHEARS_RANCHING_STATION) || item.getDefaultInstance().is(CobblemonFarmersTags.MILKS_RANCHING_STATION))) {
+                pPlayer.displayClientMessage(
+                        Component.translatable("message.cobblemon_farmers.ranching_station.hungry").withStyle(ChatFormatting.RED),
+                        true
+                );
+            }
             if (!isHungry(level)) {
                 if (item == Items.AIR && canForageToday(level) && hasForageRecipe()) {
                     if (harvestForage(level, null, null)) return;

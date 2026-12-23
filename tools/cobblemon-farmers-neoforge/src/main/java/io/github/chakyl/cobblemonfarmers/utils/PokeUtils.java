@@ -27,6 +27,7 @@ import com.cobblemon.mod.common.item.components.PokemonItemComponent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -136,7 +137,12 @@ public class PokeUtils {
         Pokemon newWorkerPokemon = null;
         ItemStack oldWorker = workerSlot.getItem().copy();
         boolean noWorker = oldWorker.isEmpty();
-        if (noWorker && (!publicContract && !hasWorkerSlot(player))) return;
+        if (noWorker && (!publicContract && !hasWorkerSlot(player))) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer sp && partySlot.getItem().is(CobblemonItems.POKEMON_MODEL)) {
+                sp.displayClientMessage(Component.translatable("message.cobblemon_farmers.no_free_worker_slot").withStyle(net.minecraft.ChatFormatting.RED), true);
+            }
+            return;
+        }
         Pokemon oldWorkerPokemon = null;
         if (!oldWorker.isEmpty()) {
             oldWorkerPokemon = PokeUtils.getItemFormPokemon(oldWorker, level);

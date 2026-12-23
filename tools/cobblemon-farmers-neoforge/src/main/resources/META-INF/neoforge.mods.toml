@@ -4,7 +4,7 @@ license = "MIT"
 
 [[mods]]
 modId = "cobblemon_farmers"
-version = "2.5.0-nf2"
+version = "2.5.0-nf3"
 displayName = "Cobblemon Farmers (NeoForge 1.21.1 port)"
 logoFile = "logo.png"
 authors = "Chakyl (original mod), NeoForge 1.21.1 port by the WildLands server"

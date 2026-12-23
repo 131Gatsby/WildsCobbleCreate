@@ -93,6 +93,8 @@
     "message.cobblemon_farmers.ranching_station.cannot_be_magic_sheared": "This Pokémon has no drops!",
     "message.cobblemon_farmers.ranching_station.cannot_be_milked": "This Pokémon cannot be milked!",
     "message.cobblemon_farmers.ranching_station.too_soon": "This Pokémon needs some time to rest",
+    "message.cobblemon_farmers.ranching_station.hungry": "This Pokémon is hungry! Put a berry in the station, then try again.",
+    "message.cobblemon_farmers.no_free_worker_slot": "You have no free worker slots! Retrieve a worker or use a Worker Permit.",
     "message.cobblemon_farmers.ranching_station.needs_hearts": "This Pokémon doesn't trust you enough...",
 
     "info.cobblemon_farmers.craft_station.type.normal": "Can't work here",
