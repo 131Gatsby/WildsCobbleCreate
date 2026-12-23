@@ -5,5 +5,7 @@
   "wildsintro.configuration.enableIntro": "Video intro (restart needed)",
   "wildsintro.configuration.enableIntro.tooltip": "ON: the WildLands video and music play while the game loads (after the server has supplied them once). OFF: the normal loading screen. Takes effect the next time you start the game.",
   "wildsintro.configuration.scene": "Scene (set by the server)",
-  "wildsintro.configuration.scene.tooltip": "Which downloaded scene is used for the loading screen. Leave as loading-intro."
+  "wildsintro.configuration.scene.tooltip": "Which downloaded scene is used for the loading screen. Leave as loading-intro.",
+  "wildsintro.configuration.introVolume": "Intro volume",
+  "wildsintro.configuration.introVolume.tooltip": "Loudness of the loading-screen music, 0-100%. 100% is full loudness, 0% is silent. The first time it plays at 100%, after that at 25% unless you choose another value. Takes effect the next time you start the game."
 }

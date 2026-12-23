@@ -12,6 +12,8 @@ import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ServerData;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.api.distmarker.Dist;
@@ -45,12 +47,52 @@ public class WildsIntro {
             .comment("Name of the scene folder (wildscenes/<name>) used for the loading screen. The server supplies it; leave as is unless told otherwise.")
             .translation("wildsintro.configuration.scene")
             .define("scene", "loading-intro");
+    static final ModConfigSpec.IntValue VOLUME = B
+            .comment("Loudness of the intro music, 0-100 (percent). First play: 100. After the first play it drops to 25 unless you pick a value yourself. Applies the next time the game starts.")
+            .translation("wildsintro.configuration.introVolume")
+            .defineInRange("introVolume", 100, 0, 100);
     static final ModConfigSpec SPEC = B.build();
 
+    static final Path STATE = FMLPaths.GAMEDIR.get().resolve("config").resolve("wildsintro-state");
+    static volatile long ignoreReloadUntil;
+    static volatile boolean appliedDrop;
+
     public WildsIntro(IEventBus bus, ModContainer container) {
+        upgradeCheck();
         container.registerConfig(ModConfig.Type.CLIENT, SPEC);
+        bus.addListener(WildsIntro::onReload);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         NeoForge.EVENT_BUS.addListener(WildsIntro::onLogin);
+        NeoForge.EVENT_BUS.addListener(WildsIntro::onTick);
+    }
+
+    /** Before the config exists: a config file from the old version (no introVolume) means the intro was already heard, so mark it played (the early library then uses 25%). */
+    static void upgradeCheck() {
+        try {
+            Path cfg = FMLPaths.CONFIGDIR.get().resolve("wildsintro-client.toml");
+            if (Files.isRegularFile(cfg) && !Files.readString(cfg, StandardCharsets.UTF_8).contains("introVolume")) {
+                Files.createDirectories(STATE); Files.write(STATE.resolve("played"), new byte[]{'1'});
+            }
+        } catch (Throwable ex) { System.out.println("[wildsintro] upgrade check skipped: " + ex); }
+    }
+
+    /** The player changed settings in the Config screen (not our own write): the volume value is theirs from now on, whatever it is. */
+    static void onReload(ModConfigEvent.Reloading e) {
+        if (e.getConfig().getSpec() != SPEC || System.currentTimeMillis() < ignoreReloadUntil) return;
+        try { Files.createDirectories(STATE); Files.write(STATE.resolve("volume-chosen"), new byte[]{'1'}); } catch (Throwable ignored) {}
+    }
+
+    /** Once the intro has played and the player never picked a volume, show 25 in the slider (written by this mod, the only writer of the config). */
+    static int tickCount;
+    static void onTick(ClientTickEvent.Post e) {
+        if (appliedDrop || ++tickCount % 40 != 0) return;
+        try {
+            if (Files.exists(STATE.resolve("volume-chosen"))) { appliedDrop = true; return; }
+            if (Files.exists(STATE.resolve("played"))) {
+                appliedDrop = true;
+                if (VOLUME.get() != 25) { ignoreReloadUntil = System.currentTimeMillis() + 4000; VOLUME.set(25); SPEC.save(); }
+            }
+        } catch (Throwable ex) { System.out.println("[wildsintro] could not store the 25% volume: " + ex); }
     }
 
     static volatile boolean syncing;

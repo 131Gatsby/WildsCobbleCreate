@@ -850,12 +850,12 @@ file = "mods/wildsguide-1.1.0.jar"
 hash = "24d7fa6a6f42bec12313234d7950f6eac6707965e61609c2a6fd7360cfc5f284"
 
 [[files]]
-file = "mods/wildsintro-2.0.0.jar"
-hash = "d24bcbf204cbd32f95b1576d667ebe2a5c94ac6a2f608d9cf7a129a039b16a44"
+file = "mods/wildsintro-2.1.0.jar"
+hash = "6ea837cd710514f15d2ddb4a465bf6e90fd64c4e44352f1f7b029cddb9c16db6"
 
 [[files]]
-file = "mods/wildsloadsound-2.0.0.jar"
-hash = "b9a77a67c38320d82f1a9062c7f5bb5f22acb0d5c26393b1dc329a5cba20b084"
+file = "mods/wildsloadsound-2.1.0.jar"
+hash = "d7dda39de963a2f818a6043b4cdbb8741b835bae0463c075fa33df9d537341c1"
 
 [[files]]
 file = "mods/wildsnames-1.0.0.jar"

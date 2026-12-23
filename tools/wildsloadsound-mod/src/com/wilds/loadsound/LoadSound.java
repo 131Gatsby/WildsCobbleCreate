@@ -84,7 +84,10 @@ public class LoadSound implements GraphicsBootstrapper {
         System.out.println("[wildsloadsound] early window = " + want + (enabled ? "" : " (intro switched off)"));
         if (!on || scene.audio == null) return;
         final java.nio.file.Path audio = scene.audio;
-        Thread t = new Thread(() -> run(audio), "wildsloadsound");
+        final int vol = introVolume(cfg);
+        System.out.println("[wildsloadsound] intro volume " + vol + "%");
+        if (vol <= 0) return; // silent: do not use up the first play
+        Thread t = new Thread(() -> run(audio, vol), "wildsloadsound");
         t.setDaemon(true);
         t.start();
     }
@@ -111,29 +114,72 @@ public class LoadSound implements GraphicsBootstrapper {
         return n > baseline;
     }
 
-    private static void run(java.nio.file.Path audio) {
+    private static final java.nio.file.Path STATE = GAME.resolve("config").resolve("wildsintro-state");
+
+    /**
+     * Intro volume in percent, from the raw wildsintro-client.toml (read before NeoForge loads configs; never throws).
+     * No config file: first install -> 100. File without introVolume: upgraded from the old version, already heard -> 25.
+     * Player picked a value (marker "volume-chosen" written by wildsintro) -> that value. Otherwise, once the intro has played
+     * (marker "played" written below) -> 25, else the configured value (100 by default).
+     */
+    static int introVolume(String cfg) {
+        try {
+            if (cfg == null) return 100;
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?m)^\\s*introVolume\\s*=\\s*(\\d{1,4})\\s*(#.*)?$").matcher(cfg);
+            if (!m.find()) return 25;
+            int v = Math.max(0, Math.min(100, Integer.parseInt(m.group(1))));
+            if (java.nio.file.Files.exists(STATE.resolve("volume-chosen"))) return v;
+            if (java.nio.file.Files.exists(STATE.resolve("played"))) return 25;
+            return v;
+        } catch (Throwable t) { return 25; }
+    }
+
+    private static void markPlayed() {
+        try { java.nio.file.Files.createDirectories(STATE); java.nio.file.Files.write(STATE.resolve("played"), new byte[]{'1'}); } catch (Throwable ignored) {}
+    }
+
+    /** Streams the scene audio to the sound card, scaled by vol percent (sample scaling, no MASTER_GAIN needed); stops with a fade when the menu is reached. */
+    private static void run(java.nio.file.Path audio, int vol) {
+        SourceDataLine line = null;
         try (InputStream in = java.nio.file.Files.newInputStream(audio)) {
-            AudioInputStream ais = AudioSystem.getAudioInputStream(new BufferedInputStream(in));
-            Clip clip = AudioSystem.getClip();
-            clip.open(ais);
+            AudioInputStream raw = AudioSystem.getAudioInputStream(new BufferedInputStream(in));
+            AudioFormat f = raw.getFormat();
+            AudioFormat pcm = new AudioFormat(AudioFormat.Encoding.PCM_SIGNED, f.getSampleRate(), 16, f.getChannels(), f.getChannels() * 2, f.getSampleRate(), false);
+            AudioInputStream ais = AudioSystem.getAudioInputStream(pcm, raw);
+            byte[] all = ais.readAllBytes();
+            line = AudioSystem.getSourceDataLine(pcm);
+            line.open(pcm, 16384);
+            line.start();
             long t0 = System.currentTimeMillis();
-            clip.start();
             System.out.println("[wildsloadsound] started");
-            while (clip.isRunning()) {
-                if (loadingDone()) {
+            final int chunk = pcm.getFrameSize() * 2205; // ~100 ms
+            double base = vol / 100.0, fade = 1.0; int fadeLeft = -1;
+            byte[] buf = new byte[chunk];
+            boolean started = true;
+            for (int pos = 0; pos < all.length; pos += chunk) {
+                int n = Math.min(chunk, all.length - pos);
+                if (fadeLeft < 0 && loadingDone()) {
                     System.out.println("[wildsloadsound] loading done after " + (System.currentTimeMillis() - t0) + " ms, fading out");
-                    try {
-                        FloatControl g = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
-                        float from = g.getValue(), to = g.getMinimum();
-                        for (int i = 1; i <= 15; i++) { g.setValue(from + (to - from) * i / 15f); Thread.sleep(100); }
-                    } catch (Exception ignored) {}
-                    break;
+                    if (started) markPlayed();
+                    fadeLeft = 15;
                 }
-                Thread.sleep(100);
+                double g = base * (fadeLeft < 0 ? 1.0 : (double) fadeLeft / 15.0);
+                if (fadeLeft == 0) break;
+                if (fadeLeft > 0) fadeLeft--;
+                for (int i = 0; i + 1 < n; i += 2) {
+                    int sample = (short) ((all[pos + i] & 0xff) | (all[pos + i + 1] << 8));
+                    int o = (int) Math.round(sample * g);
+                    buf[i] = (byte) o; buf[i + 1] = (byte) (o >> 8);
+                }
+                line.write(buf, 0, n);
             }
-            clip.stop(); clip.close();
+            if (fadeLeft < 0) { // clip ended before loading did; remember the first play once the menu is reached
+                while (!loadingDone()) Thread.sleep(200);
+                markPlayed();
+            }
+            line.drain();
         } catch (Throwable e) {
             System.out.println("[wildsloadsound] disabled: " + e);
-        }
+        } finally { try { if (line != null) { line.stop(); line.close(); } } catch (Throwable ignored) {} }
     }
 }
