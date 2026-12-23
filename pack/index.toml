@@ -846,8 +846,8 @@ hash = "2279da8b0ca769d7f00f294a49800e47325555b19536d760c6cf6af5a10629a9"
 metafile = true
 
 [[files]]
-file = "mods/wildsguide-1.1.0.jar"
-hash = "24d7fa6a6f42bec12313234d7950f6eac6707965e61609c2a6fd7360cfc5f284"
+file = "mods/wildsguide-1.2.0.jar"
+hash = "98572bd43ddb7943f0b9b6821a485f3309d69146eb83b8c6da1cc9c77c61f985"
 
 [[files]]
 file = "mods/wildsintro-2.1.0.jar"
