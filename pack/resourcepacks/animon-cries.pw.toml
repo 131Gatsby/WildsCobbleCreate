@@ -1,0 +1,13 @@
+name = "Cobblemon Animon (anime Pokemon cries)"
+filename = "Animon.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/yjNxo1Br/versions/xYTxYNMU/Animon.zip"
+hash-format = "sha512"
+hash = "f1bd8764939c9d5dbeffbf9552b506812ab32ec99cc43ffb0dfbbbef33be9ca53c1c73b2b221b182579e649abc496064034ddd7418b44f1768a955f577f0f407"
+
+[update]
+[update.modrinth]
+mod-id = "yjNxo1Br"
+version = "xYTxYNMU"

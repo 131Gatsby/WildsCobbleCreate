@@ -140,7 +140,15 @@ public final class Merge {
             if (SKIP.contains(plain)) return;
             Entry before = prev.get(key), now = cur.get(key);
             if (before != null && before.value.equals(wanted.value)) return; // default unchanged
-            if (now == null) {
+            if (plain.equals("resourcePacks") && sep == ':' && now != null && before != null && !now.value.equals(before.value)) {
+                // The player's list differs from the old default (the game adds its own entries), so merge by entry:
+                // packs the pack newly enables are added once, packs it dropped are removed, everything else is theirs.
+                String merged = mergeList(before.value, wanted.value, now.value);
+                if (merged != null && !merged.equals(now.value)) {
+                    edits.add(Map.entry(now, merged));
+                    System.out.println("[wildsdefaults] " + name + ": " + plain + " " + now.value + " -> " + merged);
+                }
+            } else if (now == null) {
                 if (appendMissing) added.add(plain + sep + wanted.value);
             } else if (before != null && now.value.equals(before.value)) {
                 edits.add(Map.entry(now, wanted.value));
@@ -160,6 +168,26 @@ public final class Merge {
         mine.addAll(added);
         String eol = c.contains("\r\n") ? "\r\n" : "\n";
         return String.join(eol, mine) + eol;
+    }
+
+    /** Entry-wise three-way merge of a JSON string list; null when a value is not a plain list. */
+    private static String mergeList(String before, String wanted, String now) {
+        try {
+            List<String> b = strings(before), w = strings(wanted), out = strings(now);
+            for (String e : b) if (!w.contains(e)) out.remove(e);
+            for (String e : w) if (!b.contains(e) && !out.contains(e)) out.add(e);
+            com.google.gson.JsonArray a = new com.google.gson.JsonArray();
+            out.forEach(a::add);
+            return a.toString();
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    private static List<String> strings(String json) {
+        List<String> l = new ArrayList<>();
+        JsonParser.parseString(json).getAsJsonArray().forEach(x -> l.add(x.getAsString()));
+        return l;
     }
 
     private static String json(String p, String n, String c, String name) {

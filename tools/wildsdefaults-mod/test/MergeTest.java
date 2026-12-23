@@ -36,6 +36,18 @@ public class MergeTest {
         put("options.txt", "key_a:key.keyboard.h\n");
         Merge.run(game);
         check("options.txt", "key_a:key.keyboard.h");
+        // resourcePacks list: a new pack is added once to a player's own list, and not forced back after they turn it off
+        game = Files.createTempDirectory("merge4");
+        put("wildsdefaults/options.txt", "resourcePacks:[\"vanilla\",\"mod_resources\"]\n");
+        put("options.txt", "resourcePacks:[\"vanilla\",\"mod_resources\",\"moonlight:merged_pack\"]\n");
+        Merge.run(game);
+        put("wildsdefaults/options.txt", "resourcePacks:[\"vanilla\",\"mod_resources\",\"file/Animon.zip\"]\n");
+        Merge.run(game);
+        check("options.txt", "resourcePacks:[\"vanilla\",\"mod_resources\",\"moonlight:merged_pack\",\"file/Animon.zip\"]");
+        put("options.txt", "resourcePacks:[\"vanilla\",\"mod_resources\"]\n"); // player turns it off
+        Merge.run(game);
+        check("options.txt", "resourcePacks:[\"vanilla\",\"mod_resources\"]");
+        System.out.println("ok resourcePacks list");
         // a file shipped for the first time, with the mod's own untouched defaults as baseline: the untouched value updates
         game = Files.createTempDirectory("merge2");
         put("config/entityculling.json", Merge.class.getResourceAsStream("/baseline/config/entityculling.json") == null ? "{}" : new String(Merge.class.getResourceAsStream("/baseline/config/entityculling.json").readAllBytes()));
