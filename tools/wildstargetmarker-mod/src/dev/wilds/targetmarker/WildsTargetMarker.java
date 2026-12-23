@@ -133,40 +133,72 @@ public class WildsTargetMarker {
                     speaker = t;
                 }
             }
-            List<String> need = new ArrayList<>();
-            if (speaker != null) {
-                TrainerMobData d = RCTMod.getInstance().getTrainerManager().getData(speaker.getTrainerId());
-                if (d != null) {
-                    d.getMissingRequirements(state.getDefeatedTrainerIds()).forEach(id -> {
-                        String cur = id;
-                        TrainerMobData rd = RCTMod.getInstance().getTrainerManager().getData(cur);
-                        // follow the chain back to the first trainer the player can actually battle now
-                        for (int depth = 0; rd != null && depth < 30; depth++) {
-                            String prev = rd.getMissingRequirements(state.getDefeatedTrainerIds()).findFirst().orElse(null);
-                            if (prev == null) {
-                                break;
-                            }
-                            cur = prev;
-                            rd = RCTMod.getInstance().getTrainerManager().getData(cur);
-                        }
-                        if (rd != null) {
-                            need.add(describe(rd, cur));
-                        }
-                    });
-                }
+            String shown = beatFirst(speaker, player, state);
+            if (shown != null) {
+                event.setMessage(event.getMessage().copy().append(Component.literal(" Beat first: " + shown + ".").withStyle(ChatFormatting.GOLD)));
             }
-            List<String> names = new ArrayList<>(new LinkedHashSet<>(need));
-            if (names.isEmpty()) {
-                names = nextTrainers(player, state);
-            }
-            if (names.isEmpty()) {
-                return;
-            }
-            String shown = String.join(" or ", names.subList(0, Math.min(2, names.size())));
-            event.setMessage(event.getMessage().copy().append(Component.literal(" Beat first: " + shown + ".").withStyle(ChatFormatting.GOLD)));
         } catch (Throwable t) {
             LOG.error("Required trainer hint failed", t);
         }
+    }
+
+    private Object lastBubble;
+    private Object lastSeen;
+
+    /** Trainers talk in speech bubbles, not chat. When one refuses because of a missing trainer, also say who in chat. */
+    private void watchBubbles(LocalPlayer player, ClientLevel level, PlayerState state) {
+        for (Entity e : level.entitiesForRendering()) {
+            if (!(e instanceof TrainerMob t) || t.distanceToSqr(player) > 400) {
+                continue;
+            }
+            TrainerMob.Message m = t.getActiveMessage();
+            if (m != null && m != lastSeen && m.langKey() != null) {
+                lastSeen = m;
+                LOG.info("Trainer {} says {}", t.getTrainerId(), m.langKey());
+            }
+            if (m == null || m == lastBubble || m.langKey() == null || !m.langKey().contains("missing_required_trainer")) {
+                continue;
+            }
+            lastBubble = m;
+            String shown = beatFirst(t, player, state);
+            if (shown != null) {
+                Minecraft.getInstance().gui.getChat().addMessage(Component.literal("[WildLands] Beat first: " + shown + ".").withStyle(ChatFormatting.GOLD));
+                LOG.info("Refusal by {}: beat first {}", t.getTrainerId(), shown);
+            }
+        }
+    }
+
+    /** Which trainer (and biomes) the player must beat before this one will battle: the first fightable one in the requirement chain. */
+    private String beatFirst(TrainerMob speaker, LocalPlayer player, PlayerState state) {
+        List<String> need = new ArrayList<>();
+        if (speaker != null) {
+            TrainerMobData d = RCTMod.getInstance().getTrainerManager().getData(speaker.getTrainerId());
+            if (d != null) {
+                d.getMissingRequirements(state.getDefeatedTrainerIds()).forEach(id -> {
+                    String cur = id;
+                    TrainerMobData rd = RCTMod.getInstance().getTrainerManager().getData(cur);
+                    for (int depth = 0; rd != null && depth < 30; depth++) {
+                        String prev = rd.getMissingRequirements(state.getDefeatedTrainerIds()).findFirst().orElse(null);
+                        if (prev == null) {
+                            break;
+                        }
+                        cur = prev;
+                        rd = RCTMod.getInstance().getTrainerManager().getData(cur);
+                    }
+                    if (rd != null) {
+                        need.add(describe(rd, cur));
+                    }
+                });
+            }
+        }
+        List<String> names = new ArrayList<>(new LinkedHashSet<>(need));
+        if (names.isEmpty()) {
+            names = nextTrainers(player, state);
+        }
+        if (names.isEmpty()) {
+            return null;
+        }
+        return String.join(" or ", names.subList(0, Math.min(2, names.size())));
     }
 
     /** Every few minutes with no key trainer nearby, tell the player which one to look for next and in which biomes. */
@@ -209,6 +241,11 @@ public class WildsTargetMarker {
         if (player != null && level != null) {
             PlayerState state = PlayerState.get(player);
             if (state != null && !state.isLoading()) {
+                try {
+                    watchBubbles(player, level, state);
+                } catch (Throwable t) {
+                    LOG.error("Bubble watch failed", t);
+                }
                 double bestDist = Double.MAX_VALUE;
                 for (Entity e : level.entitiesForRendering()) {
                     if (e instanceof TrainerMob t && t.isAlive() && state.isKeyTrainer(t.getTrainerId())
