@@ -70,6 +70,11 @@ hash = "b5162c58bdc8a85e6a7124c6a0b6d849528e24defb99d6080671992e7f879290"
 preserve = true
 
 [[files]]
+file = "config/soundculling.json"
+hash = "3b88dc7fc9c4d97fadcbff2b8642ec3423ec4417456b6d4f3018b53372349ce3"
+preserve = true
+
+[[files]]
 file = "config/voicechat/voicechat-client.properties"
 hash = "bf5926af7e8950d27c76a4882d17aa93a35c7e3a8ffad7872068e58c838e0599"
 preserve = true
@@ -753,6 +758,11 @@ hash = "6f316d52fbc40ac84d89c417675d65892c70a95818769d53668ed3b7255d3ffc"
 metafile = true
 
 [[files]]
+file = "mods/sound-culling.pw.toml"
+hash = "9d28ec6172af011f3630c85775e04ccdb9443f1949c92c21061cbb8b8c2074f0"
+metafile = true
+
+[[files]]
 file = "mods/sound-physics-remastered.pw.toml"
 hash = "63eeeb6266ee35ddc518c48ff10e46918e9f947ff484c73c40b529aeb0e985ee"
 metafile = true
@@ -959,6 +969,10 @@ hash = "0179495a5d1ccbfef1dd1235248a0efb1332d4d449095b50de681964b200d2c9"
 [[files]]
 file = "wildsdefaults/config/sound_physics_remastered/soundphysics.properties"
 hash = "b5162c58bdc8a85e6a7124c6a0b6d849528e24defb99d6080671992e7f879290"
+
+[[files]]
+file = "wildsdefaults/config/soundculling.json"
+hash = "3b88dc7fc9c4d97fadcbff2b8642ec3423ec4417456b6d4f3018b53372349ce3"
 
 [[files]]
 file = "wildsdefaults/config/voicechat/voicechat-client.properties"

@@ -119,3 +119,7 @@ Prism starts offline accounts with `-Dminecraft.api.services.host=https://nope.i
 ## Cry pack (pack 1.49.0)
 
 Pokémon cries now come from the server-sent resource pack (`WildsCriesOwn.zip`, held only on the server, not in this repo) with Cobblemon's own cries as the fallback. Animon is removed from the pack, and so is its entry in `options.txt`. `wildscriesclient` (source in `tools/wildscriesclient-mod/`, jar in `pack/mods/`, client-only) plays the cry sound for species whose Cobblemon model has no cry animation (Slugma, Shuckle, Heracross and others), when the server asks the Pokémon to cry on send-out or in battle. Species whose animation already cries are left alone, so nothing plays twice. Wild Pokémon cries are sent by the server as a plain sound and do not need the mod.
+
+## Sound Culling (pack 1.50.0)
+
+Dynamic Sound Culling 2.1.0 (client-only, from Modrinth) turns down a sound when many of the same kind play close together, instead of a whole volume slider. One cow stays at normal volume; a pen of cows gets quieter. It counts per sound and per 16-block area over one second: up to 3 animal sounds are untouched, extra ones are dampened, and sounds beyond 10 in total are dropped. Everything in the `cobblemon` namespace (Pokémon cries, battle and move sounds) has the rule `cobblemon:*` = `NEVER_CULL`, so Pokémon are never turned down. Defaults are in `config/soundculling.json` (`limitNeutral` 3; change it in the game under Mods, Dynamic Sound Culling). Tested on staging with one, three and six cows and twelve Slugma cries.
