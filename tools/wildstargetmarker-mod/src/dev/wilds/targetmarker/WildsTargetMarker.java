@@ -52,7 +52,6 @@ public class WildsTargetMarker {
         NeoForge.EVENT_BUS.addListener(this::onChat);
     }
 
-    private int hintCooldown = 20;
 
     private static String pretty(String tag) {
         String t = tag.contains(":") ? tag.substring(tag.indexOf(':') + 1) : tag;
@@ -201,22 +200,53 @@ public class WildsTargetMarker {
         return String.join(" or ", names.subList(0, Math.min(2, names.size())));
     }
 
-    /** Every few minutes with no key trainer nearby, tell the player which one to look for next and in which biomes. */
-    private void maybeHint(LocalPlayer player, PlayerState state) {
-        if (--hintCooldown > 0) {
+    private static final ResourceLocation CARD = ResourceLocation.fromNamespaceAndPath("rctmod", "trainer_card");
+    private int holdTicks;
+    private boolean holding;
+    private Component holdText;
+    private int holdRefresh;
+
+    private static boolean isCard(net.minecraft.world.item.ItemStack stack) {
+        return !stack.isEmpty() && CARD.equals(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()));
+    }
+
+    /** While the Trainer Card is in either hand, keep the next-trainer hint on the overlay line; clear it when the card is put away. */
+    private void cardHint() {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        boolean now = player != null && mc.level != null && (isCard(player.getMainHandItem()) || isCard(player.getOffhandItem()));
+        if (!now) {
+            if (holding) {
+                holding = false;
+                mc.gui.setOverlayMessage(Component.empty(), false);
+            }
             return;
         }
-        hintCooldown = 300;
-        List<String> next = nextTrainers(player, state);
-        LOG.info("Next trainer hint candidates (series {}): {}", state.getCurrentSeries(), next);
-        if (next.isEmpty()) {
-            return;
+        if (!holding || --holdRefresh <= 0) {
+            holdRefresh = 4;
+            PlayerState state = PlayerState.get(player);
+            if (state != null && !state.isLoading()) {
+                List<String> next = nextTrainers(player, state);
+                holdText = next.isEmpty() ? Component.literal("Next trainer: none left to find").withStyle(ChatFormatting.GOLD)
+                        : Component.literal("Next trainer to find: " + String.join("  |  ", next.subList(0, Math.min(2, next.size())))).withStyle(ChatFormatting.GOLD);
+            }
         }
-        String shown = String.join("  |  ", next.subList(0, Math.min(2, next.size())));
-        Minecraft.getInstance().gui.setOverlayMessage(Component.literal("Next trainer to find: " + shown).withStyle(ChatFormatting.GOLD), false);
+        holding = true;
+        if (holdText != null) {
+            mc.gui.setOverlayMessage(holdText, false);
+        }
     }
 
     private void onTick(ClientTickEvent.Post event) {
+        if (++holdTicks >= 10) {
+            holdTicks = 0;
+            try {
+                cardHint();
+            } catch (Throwable t) {
+                LOG.error("Trainer card hint failed", t);
+                holdText = null;
+            }
+        }
         if (failed || ++ticks < INTERVAL) {
             return;
         }
@@ -270,17 +300,6 @@ public class WildsTargetMarker {
         }
         ThirdPartyWaypoints waypoints = manager.get(ORIGIN);
         if (best == null) {
-            if (player != null && level != null) {
-                PlayerState hs = PlayerState.get(player);
-                if (hs != null && !hs.isLoading()) {
-                    try {
-                        maybeHint(player, hs);
-                    } catch (Throwable t) {
-                        hintCooldown = 6000;
-                        LOG.error("Next trainer hint failed", t);
-                    }
-                }
-            }
             if (shown) {
                 LOG.info("Next battle marker cleared");
                 shown = false;
