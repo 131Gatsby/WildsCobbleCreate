@@ -837,6 +837,10 @@ file = "mods/wildsclick-1.0.1.jar"
 hash = "efd04b43f537231ef8baa9b1e94ded3f0c84d8fabc14b225ff3b713d0a333a00"
 
 [[files]]
+file = "mods/wildscriesclient-1.0.0.jar"
+hash = "0286c6a812b8ed00296a19ea111278451732106bbd0d1f438dfac257eccb3438"
+
+[[files]]
 file = "mods/wildsdefaults-1.0.5.jar"
 hash = "7f81e48f1adfd9a42657c3744c33673c9ee23740d94c4212680f7094b2115b5c"
 
@@ -896,13 +900,8 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "68727f5e8fa26b28146f13aa47c4221e9ac308c25fe86c8fc1cf580b92d5c27c"
+hash = "44a9ceab07d6de69b6600f8572a00bb9778171dccb1a6873789c2ad9d046331a"
 preserve = true
-
-[[files]]
-file = "resourcepacks/animon-cries.pw.toml"
-hash = "d1196aabd457903d0a7e4cd32073da2c7e0a3b8fa6b9a33492c976a2fa14bb25"
-metafile = true
 
 [[files]]
 file = "servers.dat"
@@ -979,4 +978,4 @@ hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
 
 [[files]]
 file = "wildsdefaults/options.txt"
-hash = "68727f5e8fa26b28146f13aa47c4221e9ac308c25fe86c8fc1cf580b92d5c27c"
+hash = "44a9ceab07d6de69b6600f8572a00bb9778171dccb1a6873789c2ad9d046331a"

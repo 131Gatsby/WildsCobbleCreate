@@ -16,7 +16,7 @@ entityShadows:false
 maxFps:120
 enableVsync:false
 graphicsMode:0
-resourcePacks:["vanilla","mod_resources","fabric","file/Animon.zip"]
+resourcePacks:["vanilla","mod_resources","fabric"]
 key_key.socialInteractions:key.keyboard.unknown
 key_key.cobblemon.summary:key.keyboard.p
 key_gui.xaero_minimap_settings:key.keyboard.unknown

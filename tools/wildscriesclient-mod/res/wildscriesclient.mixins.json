@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.wilds.criesclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["AnimHandlerMixin", "DelegateCryMixin", "SoundEngineMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

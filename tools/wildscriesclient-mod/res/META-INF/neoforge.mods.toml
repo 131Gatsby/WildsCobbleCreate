@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildscriesclient"
+version="1.0.0"
+displayName="WildLands Cries (client)"
+description="Client only. Plays a Pokemon's cry for species whose model has no cry animation, when the server asks the Pokemon to cry (send-out, battle, evolution). Species whose animation already cries are left alone."
+
+[[mixins]]
+config="wildscriesclient.mixins.json"
+
+[[dependencies.wildscriesclient]]
+modId="cobblemon"
+type="required"
+versionRange="[1.8,)"
+ordering="AFTER"
+side="CLIENT"

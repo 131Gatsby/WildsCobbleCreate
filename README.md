@@ -115,3 +115,7 @@ While you hold the Trainer Card in either hand, the next trainer to find and the
 ## Skin fix (pack 1.48.0)
 
 Prism starts offline accounts with `-Dminecraft.api.services.host=https://nope.invalid`. The game then cannot fetch Mojang's public key, treats every signed skin (SkinsRestorer's) as insecure and shows other players as the default skin, while your own skin looks right. `wilds-servicesfix` (source in `servicesfix/` of the server tools, jar in `pack/mods/`) runs before the game reads that setting and, only when it is `nope.invalid`, points the services host at `https://api.minecraftservices.com`. Auth, session and account hosts, chat and login are untouched. Client-only: it is not in the server's `mods/` folder. Needs internet access to api.minecraftservices.com.
+
+## Cry pack (pack 1.49.0)
+
+Pokémon cries now come from the server-sent resource pack (`WildsCriesOwn.zip`, held only on the server, not in this repo) with Cobblemon's own cries as the fallback. Animon is removed from the pack, and so is its entry in `options.txt`. `wildscriesclient` (source in `tools/wildscriesclient-mod/`, jar in `pack/mods/`, client-only) plays the cry sound for species whose Cobblemon model has no cry animation (Slugma, Shuckle, Heracross and others), when the server asks the Pokémon to cry on send-out or in battle. Species whose animation already cries are left alone, so nothing plays twice. Wild Pokémon cries are sent by the server as a plain sound and do not need the mod.
