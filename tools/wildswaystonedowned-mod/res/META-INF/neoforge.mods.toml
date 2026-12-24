@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildswaystonedowned"
+version="1.0.0"
+displayName="WildLands Waystones Blocked While Downed"
+description="Waystones, warp stones and scrolls do not work while a player is downed."
+
+[[dependencies.wildswaystonedowned]]
+modId="incapacitated"
+type="required"
+versionRange="[1,)"
+ordering="AFTER"
+side="SERVER"
+
+[[dependencies.wildswaystonedowned]]
+modId="waystones"
+type="required"
+versionRange="[1,)"
+ordering="AFTER"
+side="SERVER"

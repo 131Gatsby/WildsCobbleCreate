@@ -1,0 +1,3 @@
+wildswaystonedowned 1.0.1: the jar is authoritative. src/ still holds the 1.0.0 source (waystone teleports only);
+1.0.1 additionally cancels /home /spawn /back /tpa... commands, ender pearl and chorus fruit teleports while downed.
+Rebuilding from src would drop that; update src before running build.sh.
