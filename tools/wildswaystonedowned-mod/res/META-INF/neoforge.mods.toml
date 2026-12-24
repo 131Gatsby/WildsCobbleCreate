@@ -5,8 +5,8 @@ license="MIT"
 [[mods]]
 modId="wildswaystonedowned"
 version="1.0.0"
-displayName="WildLands Waystones Blocked While Downed"
-description="Waystones, warp stones and scrolls do not work while a player is downed."
+displayName="WildLands No Escape While Downed"
+description="While downed: no waystones, no self-teleport commands, no ender pearls or chorus fruit."
 
 [[dependencies.wildswaystonedowned]]
 modId="incapacitated"
