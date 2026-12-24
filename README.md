@@ -111,3 +111,7 @@ Pack 1.46.2: guide (still 1.3.0) "Downed, Not Dead" now says a downed player has
 ## Trainer Card hint (pack 1.47.0)
 
 While you hold the Trainer Card in either hand, the next trainer to find and their biomes stay on screen above the hotbar. Put the card away and the line disappears. This replaces the old hint that popped up every few minutes. The "Beat first" line after a refusal is unchanged.
+
+## Skin fix (pack 1.48.0)
+
+Prism starts offline accounts with `-Dminecraft.api.services.host=https://nope.invalid`. The game then cannot fetch Mojang's public key, treats every signed skin (SkinsRestorer's) as insecure and shows other players as the default skin, while your own skin looks right. `wilds-servicesfix` (source in `servicesfix/` of the server tools, jar in `pack/mods/`) runs before the game reads that setting and, only when it is `nope.invalid`, points the services host at `https://api.minecraftservices.com`. Auth, session and account hosts, chat and login are untouched. Client-only: it is not in the server's `mods/` folder. Needs internet access to api.minecraftservices.com.

@@ -1,0 +1,12 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildsservicesfix"
+version="1.0.0"
+displayName="WildLands Skin Fix"
+description="Lets Prism offline accounts see other players' skins by correcting the services host before the game reads it."
+
+[[mixins]]
+config="wildsservicesfix.mixins.json"
