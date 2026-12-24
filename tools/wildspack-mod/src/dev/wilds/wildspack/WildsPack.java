@@ -21,8 +21,9 @@ import java.util.stream.Stream;
 
 public final class WildsPack extends JavaPlugin implements Listener {
     private Path packsDir, mergedFile;
-    private volatile PackMerger.Result result;
-    private volatile byte[] zipBytes;
+    /** The pack players get: result and bytes always belong together and are swapped in one step, so a join during a rebuild sees the old pack or the new pack, never a mix. */
+    private static final class Built { final PackMerger.Result result; final byte[] zip; Built(PackMerger.Result r, byte[] z) { result = r; zip = z; } }
+    private volatile Built built;
     private HttpServer http;
 
     @Override public void onEnable() {
@@ -46,9 +47,9 @@ public final class WildsPack extends JavaPlugin implements Listener {
             try (Stream<Path> s = Files.list(packsDir)) { s.filter(p -> p.getFileName().toString().toLowerCase().endsWith(".zip")).sorted().forEach(all::add); }
             for (String n : order) { Path p = packsDir.resolve(n); if (all.remove(p)) packs.add(p); else getLogger().warning("order lists missing pack: " + n); }
             packs.addAll(all);
-            if (packs.isEmpty()) { getLogger().warning("no packs in " + packsDir + "; nothing will be sent"); result = null; zipBytes = null; return false; }
+            if (packs.isEmpty()) { getLogger().warning("no packs in " + packsDir + "; nothing will be sent"); built = null; return false; }
             PackMerger.Result r = PackMerger.merge(packs, mergedFile, getLogger());
-            zipBytes = Files.readAllBytes(mergedFile); result = r;
+            built = new Built(r, Files.readAllBytes(mergedFile));
             getLogger().info("merged " + packs.size() + " packs -> " + r.files + " files, " + r.size / 1024 + " KiB, sha1 " + hex(r.sha1) + ", " + r.conflicts + " overridden duplicate files");
             return true;
         } catch (Exception e) { getLogger().severe("merge failed: " + e); e.printStackTrace(); return false; }
@@ -132,7 +133,7 @@ public final class WildsPack extends JavaPlugin implements Listener {
                 try { if (!serveScene(ex, path)) ex.sendResponseHeaders(404, -1); } catch (IOException e) { throw e; } catch (Exception e) { getLogger().warning("scene request failed: " + e); ex.sendResponseHeaders(500, -1); }
                 return;
             }
-            byte[] z = zipBytes;
+            Built b = built; byte[] z = b == null ? null : b.zip;
             if (z == null || !path.equals("/pack.zip")) { ex.sendResponseHeaders(404, -1); return; }
             boolean head = ex.getRequestMethod().equalsIgnoreCase("HEAD");
             ex.getResponseHeaders().set("Content-Type", "application/zip");
@@ -143,7 +144,7 @@ public final class WildsPack extends JavaPlugin implements Listener {
     }
 
     private String url() {
-        return "http://" + getConfig().getString("http.public-host") + ":" + getConfig().getInt("http.port", 25576) + "/pack.zip?v=" + hex(result.sha1).substring(0, 8);
+        return "http://" + getConfig().getString("http.public-host") + ":" + getConfig().getInt("http.port", 25576) + "/pack.zip?v=" + hex(built.result.sha1).substring(0, 8);
     }
 
     @EventHandler public void onJoin(PlayerJoinEvent e) {
@@ -154,7 +155,7 @@ public final class WildsPack extends JavaPlugin implements Listener {
 
     @SuppressWarnings("deprecation")
     private void send(Player p) {
-        PackMerger.Result r = result; if (r == null) return;
+        Built b = built; if (b == null) return; PackMerger.Result r = b.result;
         UUID id = UUID.nameUUIDFromBytes(r.sha1); // new id whenever the content changes
         getLogger().info("sending pack to " + p.getName());
         p.setResourcePack(id, url(), r.sha1, getConfig().getString("send.prompt", ""), getConfig().getBoolean("send.required", false));
@@ -162,10 +163,14 @@ public final class WildsPack extends JavaPlugin implements Listener {
 
     @Override public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
         if (a.length == 0 || a[0].equalsIgnoreCase("status")) {
-            PackMerger.Result r = result;
+            PackMerger.Result r = built == null ? null : built.result;
             s.sendMessage(r == null ? "WildsPack: no pack built" : "WildsPack: " + r.files + " files, " + r.size / 1024 + " KiB, sha1 " + hex(r.sha1) + " at " + url());
         } else if (a[0].equalsIgnoreCase("rebuild")) {
-            reloadConfig(); s.sendMessage(rebuild() ? "WildsPack: rebuilt (players get the new pack on next join)" : "WildsPack: rebuild failed, see console");
+            reloadConfig(); s.sendMessage("WildsPack: rebuilding in the background (the server keeps running; players get the new pack on next join)");
+            getServer().getScheduler().runTaskAsynchronously(this, () -> {
+                boolean ok = rebuild();
+                getServer().getScheduler().runTask(this, () -> s.sendMessage(ok ? "WildsPack: rebuilt (players get the new pack on next join)" : "WildsPack: rebuild failed, see console"));
+            });
         } else return false;
         return true;
     }
