@@ -63,5 +63,74 @@ public class MergeTest {
         String got = Files.readString(game.resolve("config/entityculling.json"));
         if (!got.contains("\"tickCulling\": false") || !got.contains("\"tracingDistance\": 64")) throw new AssertionError("player value lost");
         System.out.println("ok baseline keeps player changes");
+        // 1.51.0: ParCool camera animation (never shipped, stock baseline), ParCool key, Aero tilt Rotate Camera
+        String stockPc = new String(Merge.class.getResourceAsStream("/baseline/config/parcool-animation.toml").readAllBytes());
+        if (!stockPc.contains("enable_camera_animation = true")) throw new AssertionError("baseline camera animation should be stock true");
+        String newPc = stockPc.replace("enable_camera_animation = true", "enable_camera_animation = false");
+        game = Files.createTempDirectory("merge5");
+        put("config/parcool-animation.toml", stockPc);
+        put("wildsdefaults/config/parcool-animation.toml", newPc);
+        put("options.txt", "key_key.parcool.enable:key.keyboard.unknown\nkey_key.parcool.other:key.keyboard.h\n");
+        put("wildsdefaults/options.txt", "key_key.parcool.enable:key.keyboard.p:CONTROL\nkey_key.parcool.other:key.keyboard.h\n");
+        put("wildsdefaults/config/aero.toml", "[general]\n\trotateCamera = false\n");
+        put("config/aero.toml", "[general]\n\trotateCamera = false\n");
+        // earlier release: state recorded with the old values
+        put("wildsdefaults/options.txt", "key_key.parcool.enable:key.keyboard.unknown\nkey_key.parcool.other:key.keyboard.h\n");
+        Merge.run(game);
+        put("wildsdefaults/options.txt", "key_key.parcool.enable:key.keyboard.p:CONTROL\nkey_key.parcool.other:key.keyboard.h\n");
+        put("wildsdefaults/config/aero.toml", "[general]\n\trotateCamera = true\n");
+        Merge.run(game);
+        check("options.txt", "key_key.parcool.enable:key.keyboard.p:CONTROL\nkey_key.parcool.other:key.keyboard.h");
+        check("config/aero.toml", "[general]\n\trotateCamera = true");
+        if (!Files.readString(game.resolve("config/parcool-animation.toml")).contains("enable_camera_animation = false")) throw new AssertionError("camera animation not turned off");
+        System.out.println("ok 1.51.0 untouched files and key update");
+        // player rebound the key and set rotateCamera by hand: both kept
+        game = Files.createTempDirectory("merge6");
+        put("options.txt", "key_key.parcool.enable:key.keyboard.k\n");
+        put("wildsdefaults/options.txt", "key_key.parcool.enable:key.keyboard.unknown\n");
+        put("config/aero.toml", "[general]\n\trotateCamera = false\n");
+        put("wildsdefaults/config/aero.toml", "[general]\n\trotateCamera = false\n");
+        Merge.run(game);
+        put("wildsdefaults/options.txt", "key_key.parcool.enable:key.keyboard.p:CONTROL\n");
+        put("wildsdefaults/config/aero.toml", "[general]\n\trotateCamera = true\n");
+        put("config/aero.toml", "[general]\n\trotateCamera = false\n\t#mine\n"); // edited (still false by hand: indistinguishable from untouched in value, so only an edited value elsewhere is kept)
+        put("config/aero.toml", "[general]\n\trotateCamera = 5\n");
+        Merge.run(game);
+        check("options.txt", "key_key.parcool.enable:key.keyboard.k");
+        check("config/aero.toml", "[general]\n\trotateCamera = 5");
+        System.out.println("ok 1.51.0 player changes kept");
+        // 1.51.0: Catch Rate HUD on by default; the key is unbound; players who rebound the key keep their setting
+        String crOff = new String(Merge.class.getResourceAsStream("/baseline/config/catchrate-display.json").readAllBytes());
+        if (!crOff.contains("\"hudEnabled\": false")) throw new AssertionError("catchrate baseline should be stock false");
+        String crOn = crOff.replace("\"hudEnabled\": false", "\"hudEnabled\": true");
+        String[][] cases = {
+            // key now, hud now, wanted key, wanted hud
+            {"key.keyboard.k", "false", "key.keyboard.unknown", "true"},   // stock key, display off: key unbound and display on
+            {"key.keyboard.k", "true", "key.keyboard.unknown", "true"},    // stock key, display already on: unchanged
+            {"key.keyboard.h", "false", "key.keyboard.h", "false"},        // rebound key, display off: both untouched
+            {"key.keyboard.h", "true", "key.keyboard.h", "true"},
+        };
+        for (String[] c : cases) {
+            game = Files.createTempDirectory("merge7");
+            put("options.txt", "key_key.catchrate.toggle_hud:" + c[0] + "\nkey_key.cobblemon.hideparty:key.keyboard.o\n");
+            put("wildsdefaults/options.txt", "key_key.catchrate.toggle_hud:key.keyboard.k\nkey_key.cobblemon.hideparty:key.keyboard.o\n");
+            put("config/catchrate-display.json", crOff.replace("\"hudEnabled\": false", "\"hudEnabled\": " + c[1]));
+            Merge.run(game); // 1.50.0: state recorded for options only (file never shipped)
+            put("wildsdefaults/options.txt", "key_key.catchrate.toggle_hud:key.keyboard.unknown\nkey_key.cobblemon.hideparty:key.keyboard.unknown\n");
+            put("wildsdefaults/config/catchrate-display.json", crOn);
+            Merge.run(game);
+            check("options.txt", "key_key.catchrate.toggle_hud:" + c[2] + "\nkey_key.cobblemon.hideparty:key.keyboard.unknown");
+            if (!Files.readString(game.resolve("config/catchrate-display.json")).contains("\"hudEnabled\": " + c[3])) throw new AssertionError("catchrate case " + String.join(",", c));
+            Merge.run(game); // a later launch changes nothing
+            check("options.txt", "key_key.catchrate.toggle_hud:" + c[2] + "\nkey_key.cobblemon.hideparty:key.keyboard.unknown");
+            if (!Files.readString(game.resolve("config/catchrate-display.json")).contains("\"hudEnabled\": " + c[3])) throw new AssertionError("catchrate relaunch " + String.join(",", c));
+            // the player switches the display off later: not forced back on
+            if (c[3].equals("true")) {
+                put("config/catchrate-display.json", crOff);
+                Merge.run(game);
+                if (!Files.readString(game.resolve("config/catchrate-display.json")).contains("\"hudEnabled\": false")) throw new AssertionError("forced back on");
+            }
+            System.out.println("ok catchrate " + String.join(",", c));
+        }
     }
 }

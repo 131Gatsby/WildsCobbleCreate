@@ -14,7 +14,19 @@ Simple Voice Chat is set up before the first launch, so nobody sees its setup sc
 
 ## ParCool toggle key
 
-The Enable/Disable ParCool key is unbound by default, so ParCool cannot be switched off by accident. Set a key in Options > Controls > ParCool if you want one.
+The Enable/Disable ParCool key is Ctrl+P by default (Options > Controls > ParCool). Plain P (Cobblemon summary) and Alt+P (ParCool skill tree) are separate keys. `wildsdefaults` gives the new default to players who never changed this key; anyone who bound it to something else keeps their own choice.
+
+## ParCool camera animation
+
+`config/parcool-animation.toml` ships with `enable_camera_animation = false`, so ParCool no longer moves the camera. Everything else in that file is ParCool's stock default. `wildsdefaults` (its stock copy of the file is in `res/baseline/`) turns it off for players who still have the stock `true`; anyone who set it themselves keeps their value.
+
+## Player tilt camera
+
+Aeronautics Player Tilt's `Rotate Camera` (`config/aero_player_tilt-client.toml`, `rotateCamera`) is now on by default, so the camera tilts with the body on a ship deck. The shipped default was `false` before; `wildsdefaults` 1.0.6 turns it on for players who had not changed it, and anyone who set it themselves keeps their value. Players can switch it off in the mod's settings window.
+
+## Party and Catch Rate HUD keys
+
+The Hide Party key (was O) and the Catch Rate Display Toggle HUD key (was K) are unbound by default. The party is always shown; Cobblemon only remembers hide/show for the current session, so nothing is saved. `config/catchrate-display.json` ships with `hudEnabled = true`, so the catch rate HUD is on. `wildsdefaults` 1.0.6 does this for existing players too: if they still use the stock K key, the key is unbound and the HUD is switched on once (also if they had switched it off by accident); if they rebound the key themselves, both the key and the setting are left alone. Players who want the displays off again: bind Hide Party / Toggle HUD to a key in Options > Controls, or set `"hudEnabled": false` in `config/catchrate-display.json`. The mod has no in-game settings screen. Nobody has to do anything by hand. Its stock copy is in `tools/wildsdefaults-mod/res/baseline/`.
 
 ## Wild Pokemon aggression
 

@@ -24,6 +24,19 @@ public final class Merge {
 
     private Merge() {}
 
+    /**
+     * Files whose first update (from the stock baseline) only applies while the player still has the stock key:
+     * {file, options key, stock key value}. A player who rebound the key chose how to handle the setting.
+     */
+    private static final String[][] GATES = {{"config/catchrate-display.json", "key_key.catchrate.toggle_hud", "key.keyboard.k"}};
+
+    private static Optional<String> optionValue(Path options, String key) {
+        try {
+            for (String line : Files.readAllLines(options)) if (line.startsWith(key + ":")) return Optional.of(line.substring(key.length() + 1).strip());
+        } catch (IOException e) { /* no options.txt yet */ }
+        return Optional.empty();
+    }
+
     public static void run(Path game) throws IOException {
         Path shipped = game.resolve("wildsdefaults"), state = game.resolve("wildsdefaults-state");
         if (!Files.isDirectory(shipped)) return;
@@ -31,13 +44,18 @@ public final class Merge {
         try (Stream<Path> s = Files.walk(shipped)) {
             files = s.filter(Files::isRegularFile).toList();
         }
+        // Read before options.txt is merged: which gated keys are still at the stock key.
+        Map<String, Boolean> stockKey = new HashMap<>();
+        for (String[] g : GATES) stockKey.put(g[0], optionValue(game.resolve("options.txt"), g[1]).map(v -> v.equals(g[2])).orElse(true));
         for (Path next : files) {
             Path rel = shipped.relativize(next);
             Path previous = state.resolve(rel), current = game.resolve(rel);
             try {
                 // Players who never ran an earlier version of this mod: compare against the stock defaults shipped as
                 // /baseline/<file> (options.txt: pack 1.16.0; other files: the mod's own untouched defaults).
+                boolean gatedOut = false;
                 if (!Files.exists(previous) && Files.exists(current)) {
+                    for (String[] g : GATES) if (g[0].equals(rel.toString().replace('\\', '/')) && !stockKey.get(g[0])) gatedOut = true;
                     try (InputStream in = Merge.class.getResourceAsStream("/baseline/" + rel.toString().replace('\\', '/'))) {
                         if (in != null) {
                             Files.createDirectories(previous.getParent());
@@ -46,7 +64,8 @@ public final class Merge {
                     }
                 }
                 // No record yet (first run): remember today's defaults and change nothing.
-                if (Files.exists(previous) && Files.exists(current) && Files.mismatch(previous, next) >= 0) {
+                if (gatedOut) System.out.println("[wildsdefaults] " + rel + ": key was rebound, setting left alone");
+                if (!gatedOut && Files.exists(previous) && Files.exists(current) && Files.mismatch(previous, next) >= 0) {
                     apply(previous, next, current, rel.toString().replace('\\', '/'));
                 }
                 Files.createDirectories(previous.getParent());

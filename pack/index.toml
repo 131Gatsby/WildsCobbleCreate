@@ -17,12 +17,17 @@ preserve = true
 
 [[files]]
 file = "config/aero_player_tilt-client.toml"
-hash = "29a6c2edd2b77754f6c9347886e00122d36e413cacdef618843a8dcbc8c757bd"
+hash = "e1d3833b58e208529418502b478b81c1c95602dc11a859222eea0ce532316c20"
 preserve = true
 
 [[files]]
 file = "config/aeroweather-client.toml"
 hash = "fd2de949cd9b7ce573c25248f3527f2aeb94ffc0de5ee4e16254aec1fab1118b"
+preserve = true
+
+[[files]]
+file = "config/catchrate-display.json"
+hash = "58ef6267cb77a541130f858dcb25533161b0d322bc7aaf31010e1ee18fd3af16"
 preserve = true
 
 [[files]]
@@ -47,6 +52,11 @@ preserve = true
 [[files]]
 file = "config/lambdynlights.toml"
 hash = "83b8c0bbd7c92d6e668155d49f5266a1537988d76866e16ff310e2faa07ad2e3"
+preserve = true
+
+[[files]]
+file = "config/parcool-animation.toml"
+hash = "81a6f2fbe2bb810e1a70772074acd15b30323938c0fd23db8d5e876b15729c81"
 preserve = true
 
 [[files]]
@@ -851,8 +861,8 @@ file = "mods/wildscriesclient-1.0.0.jar"
 hash = "0286c6a812b8ed00296a19ea111278451732106bbd0d1f438dfac257eccb3438"
 
 [[files]]
-file = "mods/wildsdefaults-1.0.5.jar"
-hash = "7f81e48f1adfd9a42657c3744c33673c9ee23740d94c4212680f7094b2115b5c"
+file = "mods/wildsdefaults-1.0.6.jar"
+hash = "35f740a01c3abd7ee6170d32207ec1c3c23a1dd6d4764e330676a91c820eb803"
 
 [[files]]
 file = "mods/wildsffmpeg-1.0.0.jar"
@@ -910,7 +920,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "44a9ceab07d6de69b6600f8572a00bb9778171dccb1a6873789c2ad9d046331a"
+hash = "dbdb3d5f200737e3b1603fbef4dda8727358734f1b10c86a02ac5120a7e77ddc"
 preserve = true
 
 [[files]]
@@ -932,11 +942,15 @@ hash = "43c766c084c6919984fbc5975c47e8565297781dd7f661503f59829cd3fc00fb"
 
 [[files]]
 file = "wildsdefaults/config/aero_player_tilt-client.toml"
-hash = "29a6c2edd2b77754f6c9347886e00122d36e413cacdef618843a8dcbc8c757bd"
+hash = "e1d3833b58e208529418502b478b81c1c95602dc11a859222eea0ce532316c20"
 
 [[files]]
 file = "wildsdefaults/config/aeroweather-client.toml"
 hash = "fd2de949cd9b7ce573c25248f3527f2aeb94ffc0de5ee4e16254aec1fab1118b"
+
+[[files]]
+file = "wildsdefaults/config/catchrate-display.json"
+hash = "58ef6267cb77a541130f858dcb25533161b0d322bc7aaf31010e1ee18fd3af16"
 
 [[files]]
 file = "wildsdefaults/config/create_submarine-client.toml"
@@ -953,6 +967,10 @@ hash = "4ebc508e9fb04e025c6ee4701ba4e573a00234fb964c892fb3119b5872a50f88"
 [[files]]
 file = "wildsdefaults/config/lambdynlights.toml"
 hash = "83b8c0bbd7c92d6e668155d49f5266a1537988d76866e16ff310e2faa07ad2e3"
+
+[[files]]
+file = "wildsdefaults/config/parcool-animation.toml"
+hash = "81a6f2fbe2bb810e1a70772074acd15b30323938c0fd23db8d5e876b15729c81"
 
 [[files]]
 file = "wildsdefaults/config/parcool-client.toml"
@@ -992,4 +1010,4 @@ hash = "8d13c5f398016036aa4fdefb366ef3926d89f96ca104155bc9f6e5a7ec682ecd"
 
 [[files]]
 file = "wildsdefaults/options.txt"
-hash = "44a9ceab07d6de69b6600f8572a00bb9778171dccb1a6873789c2ad9d046331a"
+hash = "dbdb3d5f200737e3b1603fbef4dda8727358734f1b10c86a02ac5120a7e77ddc"

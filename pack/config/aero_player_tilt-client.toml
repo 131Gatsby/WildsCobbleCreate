@@ -12,7 +12,7 @@ configSchemaVersion = 7
 	playerTilt = true
 	#Rotate Camera. Tilts the camera with the body. Off keeps the camera
 	#aligned with the world.
-	rotateCamera = false
+	rotateCamera = true
 	#Max Tilt Threshold. The steepest floor you can still stand on.
 	#
 	#Past 37° you slide off. Turn on "Sticky tilt" below.

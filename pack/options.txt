@@ -140,7 +140,7 @@ key_lambdynlights.key.toggle_fps_dynamic_lighting:key.keyboard.unknown
 key_key.modernfix.config:key.keyboard.unknown
 key_iris.keybind.wireframe:key.keyboard.unknown
 key_key.exposure.camera_controls:key.keyboard.unknown
-key_key.cobblemon.hideparty:key.keyboard.o
+key_key.cobblemon.hideparty:key.keyboard.unknown
 key_key.cobblemon.downshiftparty:key.keyboard.x
 key_key.cobblemon.upshiftparty:key.keyboard.z
 key_key.cobblemon.ridingfreelook:key.keyboard.left.alt
@@ -245,7 +245,7 @@ key_simulated.keyinfo.rotate_mode:key.keyboard.tab
 key_simulated.keyinfo.scroll_up:key.keyboard.unknown
 key_simulated.keyinfo.scroll_down:key.keyboard.unknown
 key_key.carry.desc:key.keyboard.unknown
-key_key.catchrate.toggle_hud:key.keyboard.k
+key_key.catchrate.toggle_hud:key.keyboard.unknown
 key_key.catchrate.show_comparison:key.keyboard.left.bracket
 key_key.catchrate.reset_position:key.keyboard.unknown
 key_key.catchrate.move_up:key.keyboard.unknown
@@ -292,7 +292,7 @@ key_key.parcool.breakfall:key.keyboard.r
 key_key.parcool.horizontal_wall_run:key.keyboard.r
 key_key.parcool.hide_in_block:key.keyboard.semicolon
 key_key.parcool.open_setting_skilltree:key.keyboard.p:ALT
-key_key.parcool.enable:key.keyboard.unknown
+key_key.parcool.enable:key.keyboard.p:CONTROL
 key_create_radar.key.binocular.use:key.keyboard.right.bracket
 key_create_radar.key.binocular.fire:key.mouse.left
 key_key.dashpanels.hold_to_open_wiki:key.keyboard.unknown
