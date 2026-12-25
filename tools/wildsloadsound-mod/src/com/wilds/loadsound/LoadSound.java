@@ -114,6 +114,9 @@ public class LoadSound implements GraphicsBootstrapper {
         return n > baseline;
     }
 
+    /** The slider's 100% is this fraction of full scale: real amplitude = slider / 100 * MAX_LEVEL (0.5 = half of the original maximum, -6 dB). */
+    static final double MAX_LEVEL = 0.5;
+
     private static final java.nio.file.Path STATE = GAME.resolve("config").resolve("wildsintro-state");
 
     /**
@@ -150,10 +153,12 @@ public class LoadSound implements GraphicsBootstrapper {
             line = AudioSystem.getSourceDataLine(pcm);
             line.open(pcm, 16384);
             line.start();
+            String gate = System.getProperty("wildsloadsound.gate"); // test hook only: hold the music until this file exists (lets a test route the stream first)
+            if (gate != null) for (int w = 0; w < 300 && !java.nio.file.Files.exists(java.nio.file.Paths.get(gate)); w++) Thread.sleep(100);
             long t0 = System.currentTimeMillis();
             System.out.println("[wildsloadsound] started");
             final int chunk = pcm.getFrameSize() * 2205; // ~100 ms
-            double base = vol / 100.0, fade = 1.0; int fadeLeft = -1;
+            double base = vol / 100.0 * MAX_LEVEL, fade = 1.0; int fadeLeft = -1;
             byte[] buf = new byte[chunk];
             boolean started = true;
             for (int pos = 0; pos < all.length; pos += chunk) {
