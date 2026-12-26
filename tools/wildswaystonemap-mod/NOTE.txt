@@ -1,0 +1,6 @@
+wildswaystonemap 1.0.0 (client + server, NeoForge 21.1.268, Waystones 21.1.48, Xaero's Minimap 26.6.0).
+The jar here is authoritative; the Java source was written outside this repository and is not committed yet.
+Server: every 20 ticks, per player with the mod, sends (only on change) the Waystones targets of type waystone with Visibility TEAM.
+Client: turns them into in-memory Xaero third-party waypoints (origin wildswaystonemap:team_waystones, symbol W, aqua) for the current dimension.
+Logs "[wildswaystonemap] N team waystone waypoint(s) on the minimap in <dim>: [names]" on the client whenever the set of waystones changes.
+sha256 d6cdc7cf8dbd820b573afccf85d23b1486896474d8db5578237166392a418ad6
