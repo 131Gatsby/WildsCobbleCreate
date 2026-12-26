@@ -1,0 +1,10 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildsdhreset"
+version="1.0.0"
+displayName="WildLands Distant Horizons Reset"
+description="One-time clear of stale client Distant Horizons data for this server's Nether and End."
+displayTest="IGNORE_ALL_VERSION"

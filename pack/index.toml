@@ -865,6 +865,10 @@ file = "mods/wildsdefaults-1.0.6.jar"
 hash = "35f740a01c3abd7ee6170d32207ec1c3c23a1dd6d4764e330676a91c820eb803"
 
 [[files]]
+file = "mods/wildsdhreset-1.0.0.jar"
+hash = "b3d2ca8493a2ded49d97315f8ed62f9438ddacc7a7c3e6323ead66f3b78553d5"
+
+[[files]]
 file = "mods/wildsffmpeg-1.0.0.jar"
 hash = "09a34a400ea4555b2e19bca43115bbf461a78de5efe1f529944f5d98a14156e3"
 
