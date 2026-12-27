@@ -1,0 +1,4 @@
+wildsbacktanks 1.0.0 (client + server, NeoForge 1.21.1, needs Create 6.0.10+). sha256 1110fc82900f66b257a78bbf0df109fb09007f88725c48ffbe22ce6071b4c04e
+1. Create Submarine's diving chestplate lets copper backtanks in the inventory/offhand count as worn; this adds netherite backtanks to that (BacktankUtil.addBacktankSupplier), so the potato cannon, diving helmet etc. also draw on them.
+2. A netherite backtank holds 2x Create's base air (1800 instead of 900; the Capacity enchantment still adds +300 per level on top), as an item and as a placed block.
+Source: wildlands-server-tools/wildsbacktanks on the server machine.
