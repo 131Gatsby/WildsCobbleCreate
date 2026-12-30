@@ -1,0 +1,16 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="wildswaystonelevels"
+version="1.0.0"
+displayName="WildLands Waystone Exact Level Cost"
+description="The Waystones list shows the exact level cost for costs above 3 (an orb with the real number) instead of a 3 icon with a plus."
+
+[[dependencies.wildswaystonelevels]]
+modId="waystones"
+type="required"
+versionRange="[1,)"
+ordering="AFTER"
+side="CLIENT"

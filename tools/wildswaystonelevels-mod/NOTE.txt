@@ -1,0 +1,4 @@
+wildswaystonelevels 1.0.0 (client only, NeoForge 21.1.268, Waystones 21.1.48).
+Re-registers the client renderer for ExperienceLevelRequirement (RequirementClientRegistry.registerRenderer in FMLLoadCompleteEvent.enqueueWork): cost 1 to 3 delegates to the original renderer, cost 4 and up draws an experience orb sprite plus the exact level number (green, red if unaffordable) instead of the "3+" icon.
+Source in src/, res/ has mods.toml; build.sh PRISM_DIR rebuilds the jar (needs the Waystones jar from the server mods folder).
+sha256 460fa7e24ed9b7c71d3db1cea40f47a0cc7c0e14c831ba5e0fa83e7cad534d8b
