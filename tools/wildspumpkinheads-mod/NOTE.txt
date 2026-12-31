@@ -1,0 +1,4 @@
+wildspumpkinheads 1.0.0 (client + server, NeoForge 1.21.1, needs Chipped). sha256 e3268530b9e086746327920ec06e79769dfa43f2f549ba753edd97f3bd92803e
+1. Chipped's carved pumpkin and jack o'lantern variants (44 items) had the face on the wrong side when worn on the head; item model overrides (display.head rotation 270) put it on the front.
+2. They stop endermen from getting angry when the wearer looks at them (EnderManAngerEvent), like the vanilla carved pumpkin.
+Source: tools/wildspumpkinheads-mod (src, res, build.sh SERVER_DIR with JDK_BIN set).
