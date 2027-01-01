@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="wildspumpkinheads"
-version="1.0.0"
+version="1.0.1"
 displayName="WildLands Pumpkin Heads"
 description="Chipped carved pumpkins and jack o'lanterns face the right way on the head and stop endermen from getting angry, like the vanilla carved pumpkin."
 
