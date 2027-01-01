@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.entity.living.EnderManAngerEvent;
 @Mod("wildspumpkinheads")
 @EventBusSubscriber(modid = "wildspumpkinheads")
 public class WildsPumpkinHeads {
-    static boolean isFaceBlock(ItemStack s) {
+    public static boolean isFaceBlock(ItemStack s) {
         if (s.isEmpty()) return false;
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(s.getItem());
         return id.getNamespace().equals("chipped")

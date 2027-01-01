@@ -898,8 +898,8 @@ file = "mods/wildsnames-1.0.0.jar"
 hash = "7fa3205795608cb2d6107baf8b1ecc491e9301acdf95faa08e057d90fb65d4c4"
 
 [[files]]
-file = "mods/wildspumpkinheads-1.0.1.jar"
-hash = "eb371f14f89a68bbb7b1c31d67754e7c7ce1558f5b33a88741a197a43c4df2f4"
+file = "mods/wildspumpkinheads-1.1.0.jar"
+hash = "34558120b53ae2fbec1bd6f8c29e2afdec8f35a21087c597523431d9d3d7bdb6"
 
 [[files]]
 file = "mods/wildstargetmarker-1.2.0.jar"
